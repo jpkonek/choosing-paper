@@ -837,15 +837,15 @@ Note that the notion of conditionalisation plan which we give is stronger than t
 	on $\FAP$ for each $w\in W$.
 	
 	Suppose also that every $\theta\in\FAP$ has an open neighbourhood
-	$U$ and a positive $k\in\mathbb K$ such that, for every
-	$p\in U\cap\FSP$, there is some $w\in\supp(p)$ with
+	$U$ and a positive $k\in\mathbb K$ such that
 	\[
-	L(s(p),w)\leq L(m^*,w)-k.
+	\max_{w\in\supp(p)}\{L(m^*,w)-L(s(p),w)\}\geq k
+	\qquad\text{for every }p\in U\cap\FSP.
 	\]
 	
 	Then there are $\theta'\in\FAP$ and $\epsilon>0$ such that
 	\[
-	L(s(\theta'),w)\leq L(m^*,w)-\epsilon
+	L(m^*,w)-L(s(\theta'),w)\geq\epsilon
 	\qquad\text{for every }w\in W.
 	\]
 \end{theorem}
@@ -853,21 +853,23 @@ Note that the notion of conditionalisation plan which we give is stronger than t
 \begin{proof}
 	By compactness of $\FAP$, finitely many of the neighbourhoods
 	in the hypothesis cover $\FAP$. Let $\epsilon$ be the minimum
-	of their associated positive bounds. Then for every $p\in\FSP$
-	there is some $w\in\supp(p)$ with
-	$L(s(p),w)\leq L(m^*,w)-\epsilon$.
+	of their associated positive bounds. Then
+	\[
+	\max_{w\in\supp(p)}\{L(m^*,w)-L(s(p),w)\}\geq\epsilon
+	\qquad\text{for every }p\in\FSP.
+	\]
 	
 	For each $w\in W$, put
 	\[
 	\phi(w)=
-	\{\theta\in\FAP:
-	L(s(\theta),w)\leq L(m^*,w)-\epsilon\}.
+	\{\theta\in\FAP:L(s(\theta),w)\leq L(m^*,w)-\epsilon\}.
 	\]
-	Each $\phi(w)$ is closed by lower semicontinuity, and the preceding
-	observation gives the KKM covering condition. By the KKM lemma,
-	there is some $\theta'\in\bigcap_{w\in W}\phi(w)$.
+	Each $\phi(w)$ is closed by lower semicontinuity. For every
+	$p\in\FSP$, any $w\in\supp(p)$ attaining the maximum above
+	satisfies $p\in\phi(w)$. Thus the KKM covering condition holds.
+	By the KKM lemma, there is some
+	$\theta'\in\bigcap_{w\in W}\phi(w)$, as required.
 \end{proof}
-	
 	\paragraph{Equivalent formulations.}
 	By compactness of $\FAP$, the local lower-bound condition is
 	equivalent to the existence of a single $\epsilon>0$ such that
