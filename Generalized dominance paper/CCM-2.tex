@@ -739,23 +739,81 @@ Note that the notion of conditionalisation plan which we give is stronger than t
 %This can be proved by the open KKM. 
 
 
-
 \begin{theorem}
-
 	
-	Suppose $L$ is lower semi-continuous, taking values in a linearly ordered abelian group $(\mathbb{K},+)$.
 	
-	Fix $m^*\notin R$.
+	Suppose $L$ takes values in a linearly ordered abelian group $(\mathbb{K},+)$. 
+	
+	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
+	
+	Suppose \[\{\theta\given L(m^*,w)\leq L(s(\theta),w)\}\] is closed for each $w\in W$.
 	
 	For $p\in\FSP$, let \[F(p)=\max_{w\in\supp(p)}(L(m^*,w)-L(s(p),w))\]
 	
-	Assume that there is a lower semicontinuous $G:\FAP\to \mathbb{K}$ such that $G(p)\leq F(p)$ on $\FSP$ and that $G(\theta)>0$ everywhere.
+	Suppose that $F(p)\geq 0$ for all $p\in \FSP$. 
 	
-	If $W$ is finite, this is just that $F(p)>0$ everywhere. 
+	Then, $m^*$ is at best everywhere-tied with some $s(\theta)$. 
 	
-	For infinite $W$, an equivalent assumption (given that we assumed $L$ to be lower semicts) is that $$\liminf\limits_{\substack{p\rightarrow\theta\\p\in\FSP}} F(p)>0$$ for all $\theta\in\FAP$.
+	If there can be no everywehere-ties between objects in $R$ and outside of $R$, then $m^*$ is weakly dominated. 
+\end{theorem}
+
+\begin{theorem}
 	
-	Then, $m^*$ is uniformly dominated (by some $s(p)$ for $p\in\FAP$). 	
+	Suppose $L:M\times W\to \mathbb{K}$, which is a linearly ordered abelian group $(\mathbb{K},+)$. Let $R\subseteq M$.
+	
+	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
+	
+	Suppose \[\theta\mapsto L(s(\theta),w)\] is lower-semi-continuous on $\FAP$ for each $w\in W$. 
+	
+	For $p\in\FSP$, let \[F(p)=\max_{w\in\supp(p)}(L(m^*,w)-L(s(p),w))\]
+	
+	Assume:
+	\begin{itemize}
+		\item There is a lower semicontinuous $G:\FAP\to \mathbb{K}$ such that $G(p)\leq F(p)$ on $\FSP$ and that $G(\theta)>0$ everywhere.
+		\item Equivalently: $$\liminf\limits_{\substack{p\rightarrow\theta\\p\in\FSP}} F(p)>0\quad \text{for all $\theta\in\FAP$.}$$ 
+		That is, for all $\theta\in\FAP$ there is some $k>0$ and $U$ open containing $\theta$ such that for all $p\in U$, $F(p)\geq k$. 
+		\item For finite $W$, if $L$ is continuous, it suffices that $F(p)>0$ everywhere. 
+		\item A version of quasi-propriety for an evaluator (such as $\Exp$ or $RExp$) suffices: 
+		
+		$V_\theta(g)\in \mathbb{K}$ defined for all $\theta\in \FAP$ and all $\mathbb{K}$-valued gambles $g:W\to \mathbb{K}$. 
+		
+		We put \[G(\theta)=V_\theta(L(m^*))-V_\theta(L(s(\theta)))\]
+		
+		$G(p)\leq F(p)$ on $\FSP$ when:
+		\begin{itemize}
+			\item $f\leq g$ on $\supp(p)$ implies $V_p(f)\leq V_p(g)$
+			\item $V_p(g+k)=V_p(g)+k$ for $k$ constant. 
+		\end{itemize}
+		
+		We know that $G$ is lsc if 
+		\begin{itemize}
+			\item For all $m$, $\theta\mapsto V_\theta(L(m))$ is continuous
+			\item  $V_\theta(s(\theta))\geq V_\theta(m)$ for all $m$ (weak-propriety)
+		\end{itemize}
+		
+		If also  $V_\theta(s(\theta))> V_\theta(m^*)$ (quasi-strict propriety), then we have $G(\theta)>0$ on $\FAP$. 
+		
+		\begin{proof}
+			Then\footnote{Following Nielson} 
+			
+			$F(p)\leq G(p)$:
+			\begin{align}
+				L(m^*,w)&\leq L(s(p),w)+F(p)\text{ for $w\in\supp(p)$}&&\text{definition $F$}\\
+				V_p(L(m^*))&\leq V_p(L(s(p))+F(p))\\
+				&=V_p(L(s(p)))+F(p)
+			\end{align}
+			
+			lsc of $G$:
+			\begin{align}
+				 G(\theta_\alpha) &=V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta_\alpha)))\\
+				&\geq V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta^*)))&&\text{propriety}\\
+				&\longrightarrow V_{\theta^*}(L(m^*))-V_{\theta^*}(L(s(\theta^*)))=G(\theta^*)&&\text{cty of $V_\theta$}
+			\end{align}
+			So if $G(\theta_\alpha)\leq r$ for all $\alpha$, and they converge to $\theta^*$, then $G(\theta^*)\leq r$. This is lsc. 
+		\end{proof}  
+	\end{itemize}
+	
+	Then, $m^*$ is uniformly dominated (by some $s(\theta)$ for $\theta\in\FAP$). 	
 \end{theorem}
 \begin{proof}
 
@@ -769,30 +827,128 @@ Note that the notion of conditionalisation plan which we give is stronger than t
 	
 \end{proof}
 
-\begin{lemma}
-	TFAE \begin{enumerate}
-			\item there is a lower semicontinuous $G$ on $\FAP$ such that $G(p)\leq F(p)$ on $\FSP$ and that $G(\theta)>0$ everywhere. 
-			\item that $$\liminf\limits_{\substack{p\rightarrow\theta\\p\in\FSP}} F(p)>0$$ for all $\theta\in\FAP$.
-		\end{enumerate}
-\end{lemma}
-\begin{proof}
-	Let $H(\theta)=\liminf\limits_{\substack{p\rightarrow\theta\\p\in\FSP}} F(p)$.
+\begin{AIwritten}
+\begin{theorem}[Uniform dominance]
+	Let $L:M\times W\to\mathbb K$, where $\mathbb K$ is a linearly
+	ordered abelian group with its order topology. Let $R\subseteq M$,
+	let $s:\FAP\to R$, and fix $m^*\in M\setminus R$.
 	
-	$\implies$
+	Suppose that $\theta\mapsto L(s(\theta),w)$ is lower semicontinuous
+	on $\FAP$ for each $w\in W$.
 	
-	$G(p)$
-\end{proof}
+	Suppose also that every $\theta\in\FAP$ has an open neighbourhood
+	$U$ and a positive $k\in\mathbb K$ such that, for every
+	$p\in U\cap\FSP$, there is some $w\in\supp(p)$ with
+	\[
+	L(s(p),w)\leq L(m^*,w)-k.
+	\]
+	
+	Then there are $\theta'\in\FAP$ and $\epsilon>0$ such that
+	\[
+	L(s(\theta'),w)\leq L(m^*,w)-\epsilon
+	\qquad\text{for every }w\in W.
+	\]
+\end{theorem}
 
-\begin{proposition}
-	If $L$ is quasi-strictly proper, then $G(\theta)=\Exp_\theta[L(m^*)-L(s(p))]$ is as required for the theorem.
-\end{proposition}
 \begin{proof}
-	By characteristic properties of expectation $G(p)\geq F(p)$ on $\FSP$.
+	By compactness of $\FAP$, finitely many of the neighbourhoods
+	in the hypothesis cover $\FAP$. Let $\epsilon$ be the minimum
+	of their associated positive bounds. Then for every $p\in\FSP$
+	there is some $w\in\supp(p)$ with
+	$L(s(p),w)\leq L(m^*,w)-\epsilon$.
 	
-	Strict propriety gives that it is $>0$. 
-	
-	Lower semi-continuity of $L$ and continuity of expectations gives that $G$ is lower semi-continuous. 
+	For each $w\in W$, put
+	\[
+	\phi(w)=
+	\{\theta\in\FAP:
+	L(s(\theta),w)\leq L(m^*,w)-\epsilon\}.
+	\]
+	Each $\phi(w)$ is closed by lower semicontinuity, and the preceding
+	observation gives the KKM covering condition. By the KKM lemma,
+	there is some $\theta'\in\bigcap_{w\in W}\phi(w)$.
 \end{proof}
+	
+	\paragraph{Equivalent formulations.}
+	By compactness of $\FAP$, the local lower-bound condition is
+	equivalent to the existence of a single $\epsilon>0$ such that
+	\[
+	\max_{w\in\supp(p)}
+	\{L(m^*,w)-L(s(p),w)\}\geq\epsilon
+	\qquad\text{for every }p\in\FSP.
+	\]
+	It is also equivalent to the existence of a lower semicontinuous
+	$G:\FAP\to\mathbb K$ that is everywhere positive and satisfies
+	\[
+	G(p)\leq
+	\max_{w\in\supp(p)}
+	\{L(m^*,w)-L(s(p),w)\}
+	\qquad\text{for every }p\in\FSP.
+	\]
+	Indeed, such a $G$ attains a positive minimum on $\FAP$,
+	which can serve as $\epsilon$. Conversely, a uniform bound
+	$\epsilon>0$ gives a constant $G$ with the required properties.
+	
+	\paragraph{The finite case.}
+	If $W$ is finite and $p\mapsto L(s(p),w)$ is continuous for
+	each $w\in W$, it suffices that
+	\[
+	\max_{w\in\supp(p)}
+	\{L(m^*,w)-L(s(p),w)\}>0
+	\qquad\text{for every }p\in\FSP.
+	\]
+	Indeed, $\FAP=\FSP$ in this case. Fix $p$ and choose a world
+	$w\in\supp(p)$ attaining the maximum. In a neighbourhood of $p$,
+	the world $w$ remains in the support and, by continuity, the
+	gap $L(m^*,w)-L(s(q),w)$ is bounded below by some $k>0$.
+	The maximum over $\supp(q)$ is therefore at least $k$
+	throughout that neighbourhood.
+	
+	\paragraph{Quasi-strict propriety.}
+	Write $L_m$ for the gamble $w\mapsto L(m,w)$. For each
+	$\theta\in\FAP$, let $V_\theta$ be a $\mathbb K$-valued
+	evaluator of $\mathbb K$-valued gambles. Suppose that for each
+	$p\in\FSP$,
+	\begin{itemize}
+		\item $f\leq g$ on $\supp(p)$ implies $V_p(f)\leq V_p(g)$,
+		\item $V_p(g+k)=V_p(g)+k$ for each constant $k\in\mathbb K$.
+	\end{itemize}
+	Suppose also that
+	\begin{itemize}
+		\item for each $m\in M$, the map
+		$\theta\mapsto V_\theta(L_m)$ is continuous,
+		\item $V_\theta(L_{s(\theta)})\leq V_\theta(L_m)$
+		for every $\theta\in\FAP$ and $m\in M$,
+		\item $V_\theta(L_{s(\theta)})<V_\theta(L_{m^*})$
+		for every $\theta\in\FAP$.
+	\end{itemize}
+	Then the theorem applies with
+	\[
+	G(\theta)=V_\theta(L_{m^*})-V_\theta(L_{s(\theta)}).
+	\]
+	
+	To verify the bound on $\FSP$, 
+	\[
+	F(p)=\max_{w\in\supp(p)}
+	\{L(m^*,w)-L(s(p),w)\}.
+	\]
+	Then $L_{m^*}\leq L_{s(p)}+F(p)$ on $\supp(p)$, so
+	\[
+	V_p(L_{m^*})
+	\leq V_p(L_{s(p)}+F(p))
+	=V_p(L_{s(p)})+F(p).
+	\]
+	Hence $G(p)\leq F(p)$.
+	
+	By weak propriety,
+	\[
+	G(\theta)=\sup_{m\in M}
+	\{V_\theta(L_{m^*})-V_\theta(L_m)\},
+	\]
+	where the supremum is attained at $s(\theta)$. Thus $G$ is
+	lower semicontinuous as a pointwise supremum of continuous
+	functions. The strict inequality for $m^*$ gives
+	$G(\theta)>0$ everywhere.
+\end{AIwritten}
 
 
 \newpage\color{red}
