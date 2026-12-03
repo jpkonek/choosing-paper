@@ -809,6 +809,8 @@ This is because we can select some $\eta>0$ so that $$L(s(p),w)+\eta\leq L(m^*,w
 
 \subsubsection{Evaluations}
 
+We will tend to check for the $\epsilon$ by using something like strict propriety. Let's talk through how that works:
+
 $V_\theta$ is an evaluator depending on $\theta\in\FAP$, assigning a $K$-value to every $L(m)$, along with $L(m)+\epsilon$. 
 
 A core example is \[V_\theta=\Exp_\theta\]
@@ -818,6 +820,10 @@ We will need that these evaluators commutes with shifts and respect pointwise in
 It then suffices that we have some $\epsilon>0$ where 
 \begin{equation}\label{eq:1}
 	V_p[L(s(p))]+\epsilon\leq V_p[L(m^*)]
+\end{equation}
+as that ensures that there is some $w\in\supp(p)$ where 
+\begin{equation}
+	L(s(p),w)+\epsilon\leq L(m^*,w)
 \end{equation}
 
 If $V_p[L(s(p))]$ is finite, which we will generally be imposing, then this can be rephrased as:
@@ -831,47 +837,47 @@ Define \[H(\theta):=\inf_{m\in M} V_\theta[L(m)]\]
 
 When $L$ is a proper scoring rule, $H$ is the generalised entropy. We will assume that it is always finite. 
 
-Define the divergence: 
-\[D(\theta \| m)=V_\theta[L(m)]-H(\theta)\]
+Define the divergence, or the excess risk of reporting $m$ according to $\theta$ as:
+\[D(\theta \,\|\, m)=V_\theta[L(m)]-H(\theta)\]
 
 That is, 
-\[D(\theta \| m)=\sup_{m'\in M}(V_\theta[L(m)]-V_\theta[L(m')])\]
+\[D(\theta \,\|\, m)=\sup_{m'\in M}(V_\theta[L(m)]-V_\theta[L(m')])\]
 
 
 This allows us to see \cref{eq:1} in a new light: 
 \begin{align}
 	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]\\
-	&=D(p\|m^*)-D(p\|s(p))
+	&=D(p\,\|\,m^*)-D(p\,\|\,s(p))
 \end{align}
 
 \subsubsection{Quasi-strict propriety}
 
 If we are imposing some form of propriety, where $p$ evaluates $s(p)$ as optimal: it is Bayes for $p$. This gives 
-$$D(p\| s(p))=0.$$ 
+$$D(p\,\|\, s(p))=0.$$ 
 
-If this is the case, then  rephrasing of the evaluation criterion is that we can fix an $\epsilon>0$ so that for all $p\in\FSP$,  \[D(p\| m^*)\geq \epsilon\]
+If this is the case, then  rephrasing of the evaluation criterion is that we can fix an $\epsilon>0$ so that for all $p\in\FSP$,  \[D(p\,\|\, m^*)\geq \epsilon\]
 
 If for each $L(m)$ we have $\theta\mapsto V_\theta(L(m))$ being continuous, (as for example holds when $L(m)$ is bounded and $V$ is expectation) then 
-\[D(\theta \| m^*)=\sup_{m\in M}(V_\theta[L(m^*)]-V_\theta[L(m)])\]
+\[D(\theta \,\|\, m^*)=\sup_{m\in M}(V_\theta[L(m^*)]-V_\theta[L(m)])\]
 is lower semicontinuous as a function of $\theta$, as it is the supremum of a set of continuous functions. 
 It therefore attains a minimum on $\Theta$ compact. We can then let $\epsilon$ be this minimum. 
 
-If we have quasi-strict propriety, then $D(\theta\|m^*)>0$ for all $\theta$, so $\epsilon>0$. 
+If we have quasi-strict propriety, then $D(\theta\,\|\,m^*)>0$ for all $\theta$, so $\epsilon>0$. 
 
 \subsubsection{Approximate quasi-strict propriety}
 
-For the conditionalisation argument, $s(p)$ is not actually something which is Bayes for $p$. It may sometimes be that \[D(p\|s(p))>0\]
+For the conditionalisation argument, $s(p)$ is not actually something which is Bayes for $p$. It may sometimes be that \[D(p\,\|\,s(p))>0\]
 
-However, we can choose $s$ (using a threshold) to make $D(p\|s(p))$ arbitrarily small, uniformly over $\FSP$. 
+However, we can choose $s$ (using a threshold) to make $D(p\,\|\,s(p))$ arbitrarily small, uniformly over $\FSP$. 
 
-We still have $\epsilon>0$  to minimise $D(\theta \| m^*)$ (This will apply when $m^*$ is not Bayes, which is when it is not even almost a conditionalisation plan). 
+We still have $\epsilon>0$  to minimise $D(\theta \,\|\, m^*)$ (This will apply when $m^*$ is not Bayes, which is when it is not even almost a conditionalisation plan). 
 We then just choose an appropriate threshold so that we have 
-\[D(p\|s(p))\leq \frac{\epsilon}{2}\text{ for all $p\in\FSP$}\]
+\[D(p\,\|\,s(p))\leq \frac{\epsilon}{2}\text{ for all $p\in\FSP$}\]
 We will then have 
 
 \begin{align}
 	& V_p[L(m^*)]-V_p[L(s(p))]
-	=D(p\|m^*)-D(p\|s(p))\\
+	=D(p\,\|\,m^*)-D(p\,\|\,s(p))\\
 	&\geq \epsilon-\frac{\epsilon}{2}=\frac{\epsilon}{2}
 \end{align}
 Giving our required bound. 
