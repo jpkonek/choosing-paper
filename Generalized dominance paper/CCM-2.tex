@@ -396,7 +396,7 @@ defined as a subset of $\mathrm{FSP}$, we have
 \subsubsection{Mathematical theorem}
 
 Using compactness, the following extension of the KKM result applies in infinite settings:
-\begin{theorem}
+\begin{theorem}\label{thm:KKM}
 	Suppose $W$ is a nonempty set, and $\Theta$ is a compact space with $\sigma:\FSP\to \Theta$ continuous on each $\Delta_F$. 
 	
 	Suppose $\psi:W\rightrightarrows \Theta$ satisfies:\begin{itemize}
@@ -442,7 +442,7 @@ Using compactness, the following extension of the KKM result applies in infinite
 	\end{tikzpicture}
 \end{center}
 
-\begin{corollary}
+\begin{corollary}\label{thm:KKM dom}
 	Suppose $W$ is a nonempty set, and $\Theta$ is a compact space with $\sigma:\FSP\to \Theta$ continuous on each $\Delta_F$. 
 	
 	Suppose $M$ is a nonempty set and $c:\Theta\to M$. We have $\succeq_w$ is a comparative relation on a nonempty set $M$, for each $w\in W$. 
@@ -472,6 +472,8 @@ Using compactness, the following extension of the KKM result applies in infinite
 
 Propriety is used to get KKM covering. Importantly, then, we see that it is only needed for finitely-supported probabilities. 
 
+
+\todo[inline]{I'm not really sure we need to characterise the two different versions? It's all getting a bit cumbersome...}
 
 
 \subsubsection{Version via $M$}
@@ -697,6 +699,8 @@ We then have all the resources for the theorem.
 
 \subsection{Unbounded gambles}
 
+Now the closed convex hulls aren't characterised by $\FAP$ but we need to work directly. 
+
 \subsection{Risk-weighted expectations}
 
 Map finitely supported probabilities to risk-weighted expected values. 
@@ -723,238 +727,157 @@ Note that the notion of conditionalisation plan which we give is stronger than t
 
 
 
-\newpage
-\section{Uniform (and strict) dominance}
+\newpage\section{Uniform and strict dominance}
 
-%
-%\begin{theorem}
-%	Suppose that $W$ is finite. 
-%	
-%	Fix $m^*\notin R$.
-%	
-%	...
-%	
-%\end{theorem}
-%
-%This can be proved by the open KKM. 
-
-
-\begin{theorem}
+\begin{center}
+	\begin{tikzpicture}[
+		map/.style={-{Stealth}, thick},
+		caption/.style={font=\small, text=black!65}
+		]
+		
+		\node (fsp) at (0,0) {$\FSP$};
+		\node (theta) at (4,1.5)
+		{$\Theta$};
+		\node (m) at (8,0) {$M$};
+		\node[caption, below=4pt] at (fsp)
+		{Fin supp probs};
+		\node[caption, above=4pt] at (theta)
+		{Compact space};
+		\node[caption, below=4pt] at (m)
+		{Models};
+		
+		\draw[map] (fsp) -- node[above, sloped]
+		{$\sigma$ cts} (theta);
+		\draw[map] (theta) -- node[above, sloped]
+		{$c$}  (m);
+		\draw[map,black!60] (fsp) -- node[below]
+		{$s=c\circ \sigma$}  (m);
+		
+	\end{tikzpicture}
+\end{center}
+\begin{corollary}\label{thm:KKM unif dom}
+	Suppose $W$ is a nonempty set, and $\Theta$ is a compact space with $\sigma:\FSP\to \Theta$ continuous on each $\Delta_F$. 
 	
+	Suppose $M$ is a nonempty set with $R\subseteq M$ and $c:\Theta\to R$. 
 	
-	Suppose $L$ takes values in a linearly ordered abelian group $(\mathbb{K},+)$. 
+	Suppose we have a loss function $L:M\times W\to K$, where $K$ is an ordered set with $+$ and $0$.
 	
-	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
-	
-	Suppose \[\{\theta\given L(m^*,w)\leq L(s(\theta),w)\}\] is closed for each $w\in W$.
-	
-	For $p\in\FSP$, let \[F(p)=\max_{w\in\supp(p)}(L(m^*,w)-L(s(p),w))\]
-	
-	Suppose that $F(p)\geq 0$ for all $p\in \FSP$. 
-	
-	Then, $m^*$ is at best everywhere-tied with some $s(\theta)$. 
-	
-	If there can be no everywehere-ties between objects in $R$ and outside of $R$, then $m^*$ is weakly dominated. 
-\end{theorem}
-
-\begin{theorem}
-	
-	Suppose $L:M\times W\to \mathbb{K}$, which is a linearly ordered abelian group $(\mathbb{K},+)$. Let $R\subseteq M$.
-	
-	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
-	
-	Suppose \[\theta\mapsto L(s(\theta),w)\] is lower-semi-continuous on $\FAP$ for each $w\in W$. 
-	
-	For $p\in\FSP$, let \[F(p)=\max_{w\in\supp(p)}(L(m^*,w)-L(s(p),w))\]
-	
-	Assume:
+	Suppose $m^*\notin R$.
 	\begin{itemize}
-		\item There is a lower semicontinuous $G:\FAP\to \mathbb{K}$ such that $G(p)\leq F(p)$ on $\FSP$ and that $G(\theta)>0$ everywhere.
-		\item Equivalently: $$\liminf\limits_{\substack{p\rightarrow\theta\\p\in\FSP}} F(p)>0\quad \text{for all $\theta\in\FAP$.}$$ 
-		That is, for all $\theta\in\FAP$ there is some $k>0$ and $U$ open containing $\theta$ such that for all $p\in U$, $F(p)\geq k$. 
-		\item For finite $W$, if $L$ is continuous, it suffices that $F(p)>0$ everywhere. 
-		\item A version of quasi-propriety for an evaluator (such as $\Exp$ or $RExp$) suffices: 
-		
-		$V_\theta(g)\in \mathbb{K}$ defined for all $\theta\in \FAP$ and all $\mathbb{K}$-valued gambles $g:W\to \mathbb{K}$. 
-		
-		We put \[G(\theta)=V_\theta(L(m^*))-V_\theta(L(s(\theta)))\]
-		
-		$G(p)\leq F(p)$ on $\FSP$ when:
-		\begin{itemize}
-			\item $f\leq g$ on $\supp(p)$ implies $V_p(f)\leq V_p(g)$
-			\item $V_p(g+k)=V_p(g)+k$ for $k$ constant. 
-		\end{itemize}
-		
-		We know that $G$ is lsc if 
-		\begin{itemize}
-			\item For all $m$, $\theta\mapsto V_\theta(L(m))$ is continuous
-			\item  $V_\theta(s(\theta))\geq V_\theta(m)$ for all $m$ (weak-propriety)
-		\end{itemize}
-		
-		If also  $V_\theta(s(\theta))> V_\theta(m^*)$ (quasi-strict propriety), then we have $G(\theta)>0$ on $\FAP$. 
-		
-		\begin{proof}
-			Then\footnote{Following Nielson} 
-			
-			$F(p)\leq G(p)$:
-			\begin{align}
-				L(m^*,w)&\leq L(s(p),w)+F(p)\text{ for $w\in\supp(p)$}&&\text{definition $F$}\\
-				V_p(L(m^*))&\leq V_p(L(s(p))+F(p))\\
-				&=V_p(L(s(p)))+F(p)
-			\end{align}
-			
-			lsc of $G$:
-			\begin{align}
-				 G(\theta_\alpha) &=V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta_\alpha)))\\
-				&\geq V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta^*)))&&\text{propriety}\\
-				&\longrightarrow V_{\theta^*}(L(m^*))-V_{\theta^*}(L(s(\theta^*)))=G(\theta^*)&&\text{cty of $V_\theta$}
-			\end{align}
-			So if $G(\theta_\alpha)\leq r$ for all $\alpha$, and they converge to $\theta^*$, then $G(\theta^*)\leq r$. This is lsc. 
-		\end{proof}  
+		\item \textbf{Closed} For every  $w$ (and $\epsilon$ and $k$) \[\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq k\}\] is closed\\In fact, we only need this for $k=L(m^*,w)$, where $\epsilon$ is chosen in KKM covering assumption.
+		\item \textbf{KKM covering} There is an $\epsilon>0$ such that for every $p\in \FSP$, there is some $w\in\supp(p)$ such that
+		 $$ L(s(p),w)+\epsilon\leq L(m^*,w)$$
 	\end{itemize}
-	
-	Then, $m^*$ is uniformly dominated (by some $s(\theta)$ for $\theta\in\FAP$). 	
-\end{theorem}
+	Then there is some $\theta\in\Theta$ such that 
+	\[
+	L(c(\theta),w)+\epsilon\leq L(m^*,w)
+	\text{ for every }w\in W
+	\] 
+	That is, it uniformly dominates $m^*$
+	Moreover, the set of such $\theta$ is compact.
+\end{corollary}
 \begin{proof}
-
-	By lower semicontinuity of $G$ and compactness of $\FAP$, we take some $\theta^*$ minimising $G$, giving $\epsilon:=G(\theta^*)>0$. 
-
-	We then have that $F(p)\geq \epsilon$ for all $p\in\FSP$, as required. 
-
-	Then taking $$\phi(w)=\{\theta\in \FAP\given L(\theta,w)\leq L(m^*,w)+\epsilon\}$$ satisfies the assumptions of the KKM lemma. In particular, that these are closed sets, and that for any $p\in\FSP$, there is some $w\in\supp(p)$ such that  $ L(p,w)\leq L(m^*,w)+\epsilon$ (as $F(p)\geq \epsilon$).
-	
-	The KKM lemma will then provide our required $\theta'\in\FAP$ such that $ L(\theta,w)\leq L(m^*,w)+\epsilon$ for all $w$. 
-	
+	Immediate from \cref{thm:KKM} letting \[\phi(w):=\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq L(m,w)\}\]
 \end{proof}
 
-\begin{AIwritten}
-\begin{theorem}[Uniform dominance]
-	Let $L:M\times W\to\mathbb K$, where $\mathbb K$ is a linearly
-	ordered abelian group with its order topology. Let $R\subseteq M$,
-	let $s:\FAP\to R$, and fix $m^*\in M\setminus R$.
-	
-	Suppose that $\theta\mapsto L(s(\theta),w)$ is lower semicontinuous
-	on $\FAP$ for each $w\in W$.
-	
-	Suppose also that every $\theta\in\FAP$ has an open neighbourhood
-	$U$ and a positive $k\in\mathbb K$ such that
-	\[
-	\max_{w\in\supp(p)}\{L(m^*,w)-L(s(p),w)\}\geq k
-	\qquad\text{for every }p\in U\cap\FSP.
-	\]
-	
-	Then there are $\theta'\in\FAP$ and $\epsilon>0$ such that
-	\[
-	L(m^*,w)-L(s(\theta'),w)\geq\epsilon
-	\qquad\text{for every }w\in W.
-	\]
-\end{theorem}
+\begin{remark}
+	We usually get Closed by assuming that $L$ is a lower semicontinuous loss function and that $c$ is continuous.
+\end{remark}
 
-\begin{proof}
-	By compactness of $\FAP$, finitely many of the neighbourhoods
-	in the hypothesis cover $\FAP$. Let $\epsilon$ be the minimum
-	of their associated positive bounds. Then
-	\[
-	\max_{w\in\supp(p)}\{L(m^*,w)-L(s(p),w)\}\geq\epsilon
-	\qquad\text{for every }p\in\FSP.
-	\]
-	
-	For each $w\in W$, put
-	\[
-	\phi(w)=
-	\{\theta\in\FAP:L(s(\theta),w)\leq L(m^*,w)-\epsilon\}.
-	\]
-	Each $\phi(w)$ is closed by lower semicontinuity. For every
-	$p\in\FSP$, any $w\in\supp(p)$ attaining the maximum above
-	satisfies $p\in\phi(w)$. Thus the KKM covering condition holds.
-	By the KKM lemma, there is some
-	$\theta'\in\bigcap_{w\in W}\phi(w)$, as required.
-\end{proof}
-	\paragraph{Equivalent formulations.}
-	By compactness of $\FAP$, the local lower-bound condition is
-	equivalent to the existence of a single $\epsilon>0$ such that
-	\[
-	\max_{w\in\supp(p)}
-	\{L(m^*,w)-L(s(p),w)\}\geq\epsilon
-	\qquad\text{for every }p\in\FSP.
-	\]
-	It is also equivalent to the existence of a lower semicontinuous
-	$G:\FAP\to\mathbb K$ that is everywhere positive and satisfies
-	\[
-	G(p)\leq
-	\max_{w\in\supp(p)}
-	\{L(m^*,w)-L(s(p),w)\}
-	\qquad\text{for every }p\in\FSP.
-	\]
-	Indeed, such a $G$ attains a positive minimum on $\FAP$,
-	which can serve as $\epsilon$. Conversely, a uniform bound
-	$\epsilon>0$ gives a constant $G$ with the required properties.
-	
-	\paragraph{The finite case.}
-	If $W$ is finite and $p\mapsto L(s(p),w)$ is continuous for
-	each $w\in W$, it suffices that
-	\[
-	\max_{w\in\supp(p)}
-	\{L(m^*,w)-L(s(p),w)\}>0
-	\qquad\text{for every }p\in\FSP.
-	\]
-	Indeed, $\FAP=\FSP$ in this case. Fix $p$ and choose a world
-	$w\in\supp(p)$ attaining the maximum. In a neighbourhood of $p$,
-	the world $w$ remains in the support and, by continuity, the
-	gap $L(m^*,w)-L(s(q),w)$ is bounded below by some $k>0$.
-	The maximum over $\supp(q)$ is therefore at least $k$
-	throughout that neighbourhood.
-	
-	\paragraph{Quasi-strict propriety.}
-	Write $L_m$ for the gamble $w\mapsto L(m,w)$. For each
-	$\theta\in\FAP$, let $V_\theta$ be a $\mathbb K$-valued
-	evaluator of $\mathbb K$-valued gambles. Suppose that for each
-	$p\in\FSP$,
-	\begin{itemize}
-		\item $f\leq g$ on $\supp(p)$ implies $V_p(f)\leq V_p(g)$,
-		\item $V_p(g+k)=V_p(g)+k$ for each constant $k\in\mathbb K$.
-	\end{itemize}
-	Suppose also that
-	\begin{itemize}
-		\item for each $m\in M$, the map
-		$\theta\mapsto V_\theta(L_m)$ is continuous,
-		\item $V_\theta(L_{s(\theta)})\leq V_\theta(L_m)$
-		for every $\theta\in\FAP$ and $m\in M$,
-		\item $V_\theta(L_{s(\theta)})<V_\theta(L_{m^*})$
-		for every $\theta\in\FAP$.
-	\end{itemize}
-	Then the theorem applies with
-	\[
-	G(\theta)=V_\theta(L_{m^*})-V_\theta(L_{s(\theta)}).
-	\]
-	
-	To verify the bound on $\FSP$, 
-	\[
-	F(p)=\max_{w\in\supp(p)}
-	\{L(m^*,w)-L(s(p),w)\}.
-	\]
-	Then $L_{m^*}\leq L_{s(p)}+F(p)$ on $\supp(p)$, so
-	\[
-	V_p(L_{m^*})
-	\leq V_p(L_{s(p)}+F(p))
-	=V_p(L_{s(p)})+F(p).
-	\]
-	Hence $G(p)\leq F(p)$.
-	
-	By weak propriety,
-	\[
-	G(\theta)=\sup_{m\in M}
-	\{V_\theta(L_{m^*})-V_\theta(L_m)\},
-	\]
-	where the supremum is attained at $s(\theta)$. Thus $G$ is
-	lower semicontinuous as a pointwise supremum of continuous
-	functions. The strict inequality for $m^*$ gives
-	$G(\theta)>0$ everywhere.
-\end{AIwritten}
+
+For the KKM covering point, we need to find a fixed $\epsilon$: A uniform bound (depending on $m^*$). 
+
+\subsection{Checking KKM covering}
+
+
+\subsubsection{Local margins}
+Instead of focusing on a single $\epsilon$, we can use the compactness of $\Theta$ and check if there are local margins:
+
+It suffices that for each $\theta\in\Theta$ has an open neighbourhood $U$ and $\eta>0$ such that for $p\in U\cap\FSP$, there is some $w\in\supp(p)$ such that $$L(s(p),w)+\eta\leq L(m^*,w)$$
+
+We can then just take a finite subcover and choose the smallest $\eta$ to be our $\epsilon$. 
+
+Put another way, for every $w$, if $L(s(p),w)$ is finite then
+\[\liminf_{\substack{p\in \FSP\\p\rightarrow \theta}}\;L(m^*,w)-L(s(p),w)>0\]
+
+\subsubsection{Finite $W$}
+
+If $L$ is in fact continuous for each $w$ (we need upper semicontinuous), then it suffices that for every $p$ there is some $w\in\supp(p)$ with $$L(s(p),w)< L(m^*,w)$$
+
+This is because we can select some $\eta>0$ so that $$L(s(p),w)+\eta\leq L(m^*,w)$$ Then continuity gives that the $\eta$ bound persists in a neighbourhood of $p$ (which we can also choose to ensure that the specified $w$ also stays in the support)
+
+
+\subsubsection{Evaluations}
+
+$V_\theta$ is an evaluator depending on $\theta\in\FAP$, assigning a $K$-value to every $L(m)$, along with $L(m)+\epsilon$. 
+
+A core example is \[V_\theta=\Exp_\theta\]
+
+We will need that these evaluators commutes with shifts and respect pointwise inequalities on $\supp(p)$. 
+
+It then suffices that we have some $\epsilon>0$ where 
+\begin{equation}\label{eq:1}
+	V_p[L(s(p))]+\epsilon\leq V_p[L(m^*)]
+\end{equation}
+
+If $V_p[L(s(p))]$ is finite, which we will generally be imposing, then this can be rephrased as:
+\begin{align}
+	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]
+\end{align}
+
+\subsubsection{Bayes risk and divergence}
+
+Define \[H(\theta):=\inf_{m\in M} V_\theta[L(m)]\]
+
+When $L$ is a proper scoring rule, $H$ is the generalised entropy. We will assume that it is always finite. 
+
+Define the divergence: 
+\[D(\theta \| m)=V_\theta[L(m)]-H(\theta)\]
+
+That is, 
+\[D(\theta \| m)=\sup_{m'\in M}(V_\theta[L(m)]-V_\theta[L(m')])\]
+
+
+This allows us to see \cref{eq:1} in a new light: 
+\begin{align}
+	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]\\
+	&=D(p\|m^*)-D(p\|s(p))
+\end{align}
+
+\subsubsection{Quasi-strict propriety}
+
+If we are imposing some form of propriety, where $p$ evaluates $s(p)$ as optimal: it is Bayes for $p$. This gives 
+$$D(p\| s(p))=0.$$ 
+
+If this is the case, then  rephrasing of the evaluation criterion is that we can fix an $\epsilon>0$ so that for all $p\in\FSP$,  \[D(p\| m^*)\geq \epsilon\]
+
+If for each $L(m)$ we have $\theta\mapsto V_\theta(L(m))$ being continuous, (as for example holds when $L(m)$ is bounded and $V$ is expectation) then 
+\[D(\theta \| m^*)=\sup_{m\in M}(V_\theta[L(m^*)]-V_\theta[L(m)])\]
+is lower semicontinuous as a function of $\theta$, as it is the supremum of a set of continuous functions. 
+It therefore attains a minimum on $\Theta$ compact. We can then let $\epsilon$ be this minimum. 
+
+If we have quasi-strict propriety, then $D(\theta\|m^*)>0$ for all $\theta$, so $\epsilon>0$. 
+
+\subsubsection{Approximate quasi-strict propriety}
+
+For the conditionalisation argument, $s(p)$ is not actually something which is Bayes for $p$. It may sometimes be that \[D(p\|s(p))>0\]
+
+However, we can choose $s$ (using a threshold) to make $D(p\|s(p))$ arbitrarily small, uniformly over $\FSP$. 
+
+We still have $\epsilon>0$  to minimise $D(\theta \| m^*)$ (This will apply when $m^*$ is not Bayes, which is when it is not even almost a conditionalisation plan). 
+We then just choose an appropriate threshold so that we have 
+\[D(p\|s(p))\leq \frac{\epsilon}{2}\text{ for all $p\in\FSP$}\]
+We will then have 
+
+\begin{align}
+	& V_p[L(m^*)]-V_p[L(s(p))]
+	=D(p\|m^*)-D(p\|s(p))\\
+	&\geq \epsilon-\frac{\epsilon}{2}=\frac{\epsilon}{2}
+\end{align}
+Giving our required bound. 
 
 
 \newpage\color{red}
-
 
 
 
@@ -1448,7 +1371,7 @@ We get strict domination for plans that fail to conditionalise on positive-proba
 	Suppose:
 	\begin{itemize}
 		\item For each $m^*$, $\{m \text{ conditionalisation plan} : m\succeq_w m^*\}$ is closed
-		\item For each probabilistic $p$ on $\Omega$, if $m$ is a conditionalisation plan for $p$, then for every $m^*$ there is some $w$ such that $m\succeq_w m^*$. 
+		\item For each probabilistic $p$ on $\Omega$, if $m_p$ is a conditionalisation plan for $p$, then for every $m^*$ there is some $w$ such that $m_p\succeq_w m^*$. 
 		\begin{itemize}
 			\item conditionalisation plans for $p$ are not strictly dominated on $\supp(p)$. 
 		\end{itemize}
@@ -1698,6 +1621,308 @@ We then seem to use divergence stuff to get the uniform dominance stuff...
 \section{Quantifying over different orderings}
 
 Suppose we have some setup like this. But we have a set of different orderings. 
+
+
+
+
+\section{Uniform (and strict) dominance}
+
+%
+%\begin{theorem}
+%	Suppose that $W$ is finite. 
+%	
+%	Fix $m^*\notin R$.
+%	
+%	...
+%	
+%\end{theorem}
+%
+%This can be proved by the open KKM. 
+
+
+\begin{theorem}
+	
+	
+	Suppose $L$ takes values in a linearly ordered abelian group $(\mathbb{K},+)$. 
+	
+	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
+	
+	Suppose \[\{\theta\given L(m^*,w)\leq L(s(\theta),w)\}\] is closed for each $w\in W$.
+	
+	For $p\in\FSP$, let \[F(p)=\max_{w\in\supp(p)}(L(m^*,w)-L(s(p),w))\]
+	
+	Suppose that $F(p)\geq 0$ for all $p\in \FSP$. 
+	
+	Then, $m^*$ is at best everywhere-tied with some $s(\theta)$. 
+	
+	If there can be no everywehere-ties between objects in $R$ and outside of $R$, then $m^*$ is weakly dominated. 
+\end{theorem}
+
+\begin{theorem}
+	
+	Suppose $L:M\times W\to \mathbb{K}$, which is a linearly ordered abelian group $(\mathbb{K},+)$. Let $R\subseteq M$.
+	
+	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
+	
+	Suppose \[\theta\mapsto L(s(\theta),w)\] is lower-semi-continuous on $\FAP$ for each $w\in W$. 
+	
+	For $p\in\FSP$, let \[F(p)=\max_{w\in\supp(p)}(L(m^*,w)-L(s(p),w))\]
+	
+	Assume:
+	\begin{itemize}
+		\item There is a lower semicontinuous $G:\FAP\to \mathbb{K}$ such that $G(p)\leq F(p)$ on $\FSP$ and that $G(\theta)>0$ everywhere.
+		\item Equivalently: $$\liminf\limits_{\substack{p\rightarrow\theta\\p\in\FSP}} F(p)>0\quad \text{for all $\theta\in\FAP$.}$$ 
+		That is, for all $\theta\in\FAP$ there is some $k>0$ and $U$ open containing $\theta$ such that for all $p\in U$, $F(p)\geq k$. 
+		\item For finite $W$, if $L$ is continuous, it suffices that $F(p)>0$ everywhere. 
+		\item A version of quasi-propriety for an evaluator (such as $\Exp$ or $RExp$) suffices: 
+		
+		$V_\theta(g)\in \mathbb{K}$ defined for all $\theta\in \FAP$ and all $\mathbb{K}$-valued gambles $g:W\to \mathbb{K}$. 
+		
+		We put \[G(\theta)=V_\theta(L(m^*))-V_\theta(L(s(\theta)))\]
+		
+		$G(p)\leq F(p)$ on $\FSP$ when:
+		\begin{itemize}
+			\item $f\leq g$ on $\supp(p)$ implies $V_p(f)\leq V_p(g)$
+			\item $V_p(g+k)=V_p(g)+k$ for $k$ constant. 
+		\end{itemize}
+		
+		We know that $G$ is lsc if 
+		\begin{itemize}
+			\item For all $m$, $\theta\mapsto V_\theta(L(m))$ is continuous
+			\item  $V_\theta(s(\theta))\geq V_\theta(m)$ for all $m$ (weak-propriety)
+		\end{itemize}
+		
+		If also  $V_\theta(s(\theta))> V_\theta(m^*)$ (quasi-strict propriety), then we have $G(\theta)>0$ on $\FAP$. 
+		
+		\begin{proof}
+			Then\footnote{Following Nielson} 
+			
+			$F(p)\leq G(p)$:
+			\begin{align}
+				L(m^*,w)&\leq L(s(p),w)+F(p)\text{ for $w\in\supp(p)$}&&\text{definition $F$}\\
+				V_p(L(m^*))&\leq V_p(L(s(p))+F(p))\\
+				&=V_p(L(s(p)))+F(p)
+			\end{align}
+			
+			lsc of $G$:
+			\begin{align}
+				G(\theta_\alpha) &=V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta_\alpha)))\\
+				&\geq V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta^*)))&&\text{propriety}\\
+				&\longrightarrow V_{\theta^*}(L(m^*))-V_{\theta^*}(L(s(\theta^*)))=G(\theta^*)&&\text{cty of $V_\theta$}
+			\end{align}
+			So if $G(\theta_\alpha)\leq r$ for all $\alpha$, and they converge to $\theta^*$, then $G(\theta^*)\leq r$. This is lsc. 
+		\end{proof}  
+	\end{itemize}
+	
+	Then, $m^*$ is uniformly dominated (by some $s(\theta)$ for $\theta\in\FAP$). 	
+\end{theorem}
+\begin{proof}
+	
+	By lower semicontinuity of $G$ and compactness of $\FAP$, we take some $\theta^*$ minimising $G$, giving $\epsilon:=G(\theta^*)>0$. 
+	
+	We then have that $F(p)\geq \epsilon$ for all $p\in\FSP$, as required. 
+	
+	Then taking $$\phi(w)=\{\theta\in \FAP\given L(\theta,w)\leq L(m^*,w)+\epsilon\}$$ satisfies the assumptions of the KKM lemma. In particular, that these are closed sets, and that for any $p\in\FSP$, there is some $w\in\supp(p)$ such that  $ L(p,w)\leq L(m^*,w)+\epsilon$ (as $F(p)\geq \epsilon$).
+	
+	The KKM lemma will then provide our required $\theta'\in\FAP$ such that $ L(\theta,w)\leq L(m^*,w)+\epsilon$ for all $w$. 
+	
+\end{proof}
+
+
+\begin{AIwritten}
+	\section{Uniform and strict dominance}
+	
+	\begin{corollary}[Uniform dominance]\label{thm:KKM unif dom}
+		Suppose $W$ is a nonempty set and $\Theta$ is a compact space
+		with $\sigma:\FSP\to\Theta$ continuous on each $\Delta_F$.
+		
+		Suppose $M$ is a nonempty set with $R\subseteq M$ and
+		$c:\Theta\to R$. Let $L:M\times W\to K$, where $K$ is a
+		partially ordered set equipped with a binary operation $+$
+		and a distinguished element $0$. Assume that
+		$x<x+k$ whenever $k>0$.
+		
+		Fix $m^*\in M\setminus R$. Suppose there is an $\epsilon>0$
+		such that:
+		\begin{itemize}
+			\item \textbf{Closed.} For every $w\in W$, the set
+			\[
+			\{\theta\in\Theta\given
+			L(c(\theta),w)+\epsilon\leq L(m^*,w)\}
+			\]
+			is closed.
+			
+			\item \textbf{KKM covering.} For every $p\in\FSP$, there
+			is some $w\in\supp(p)$ such that
+			\[
+			L(c(\sigma(p)),w)+\epsilon\leq L(m^*,w).
+			\]
+		\end{itemize}
+		Then there is some $\theta\in\Theta$ such that
+		\[
+		L(c(\theta),w)+\epsilon\leq L(m^*,w)
+		\qquad\text{for every }w\in W.
+		\]
+		Thus $c(\theta)$ uniformly and strictly dominates $m^*$.
+		Moreover, the set of such $\theta$ is compact.
+	\end{corollary}
+	
+	\begin{proof}
+		Apply \cref{thm:KKM} with
+		\[
+		\phi(w)=\{\theta\in\Theta\given
+		L(c(\theta),w)+\epsilon\leq L(m^*,w)\}.
+		\]
+		The covering assumption gives
+		$\sigma(p)\in\bigcup_{w\in\supp(p)}\phi(w)$ for every $p\in\FSP$.
+		Hence $\bigcap_{w\in W}\phi(w)$ is nonempty. It is a closed
+		subset of the compact space $\Theta$, so it is compact.
+	\end{proof}
+	
+	\paragraph{Checking closedness.}
+	Suppose $K$ is a linearly ordered abelian group with its order
+	topology. The set $\phi(w)$ can be written as
+	\[
+	\{\theta\in\Theta\given
+	L(c(\theta),w)\leq L(m^*,w)-\epsilon\}.
+	\]
+	It is therefore closed if $\theta\mapsto L(c(\theta),w)$ is
+	lower semicontinuous. For example, this holds if $M$ carries a
+	topology, $c$ is continuous as a map into $M$, and
+	$L(\cdot,w)$ is lower semicontinuous for each $w$.
+	
+	\subsection{Checking the covering condition}
+	
+	For the following criteria, suppose $K$ is a linearly ordered
+	abelian group with its order topology. For $p\in\FSP$, write
+	\[
+	F(p)=\max_{w\in\supp(p)}
+	\{L(m^*,w)-L(c(\sigma(p)),w)\}.
+	\]
+	The covering condition is that $F(p)\geq\epsilon$ for every
+	$p\in\FSP$, for some $\epsilon>0$.
+	
+	\paragraph{Local bounds.}
+	It suffices that every $\theta\in\Theta$ has an open neighbourhood
+	$U$ and an associated $k>0$ such that
+	\[
+	F(p)\geq k
+	\qquad\text{whenever }\sigma(p)\in U.
+	\]
+	Take a finite subcover of $\Theta$ and let $\epsilon$ be the
+	minimum of the corresponding positive bounds. The converse is
+	immediate by taking $U=\Theta$ and $k=\epsilon$. One can also
+	apply the entire corollary with $\Theta$ replaced by
+	$\overline{\sigma(\FSP)}$.
+	
+	\paragraph{Lower semicontinuous bounds.}
+	Equivalently, there is a lower semicontinuous
+	$G:\Theta\to K$ such that $G(\theta)>0$ for every $\theta$ and
+	\[
+	G(\sigma(p))\leq F(p)
+	\qquad\text{for every }p\in\FSP.
+	\]
+	Indeed, $G$ attains a positive minimum on the compact space
+	$\Theta$. Conversely, a uniform bound $\epsilon>0$ gives such a
+	$G$ by taking it to be constant.
+	
+	\paragraph{Finite $W$.}
+	Suppose $W$ is finite and, for each $w\in W$, the map
+	\[
+	p\longmapsto L(m^*,w)-L(c(\sigma(p)),w)
+	\]
+	is lower semicontinuous on $\Delta_W$. Then it suffices to check
+	that $F(p)>0$ for every $p\in\Delta_W$. To see this, for each
+	$a\in K$ we have
+	\[
+	\{p\in\Delta_W\given F(p)>a\}
+	=
+	\bigcup_{w\in W}
+	\left(
+	\{p\in\Delta_W\given p(w)>0\}
+	\cap
+	\{p\in\Delta_W\given
+	L(m^*,w)-L(c(\sigma(p)),w)>a\}
+	\right).
+	\]
+	Thus $F$ is lower semicontinuous on the compact simplex
+	$\Delta_W$ and attains a positive minimum. Continuity of the
+	composite losses suffices both here and for closedness.
+	
+	\paragraph{Regret bounds.}
+	Write $L_m$ for the gamble $w\mapsto L(m,w)$. For each
+	$\theta\in\Theta$, let $V_\theta$ be a $K$-valued evaluator
+	defined on the loss gambles and their translates by constants.
+	Suppose that for each $p\in\FSP$:
+	\begin{itemize}
+		\item $f\leq g$ on $\supp(p)$ implies
+		$V_{\sigma(p)}(f)\leq V_{\sigma(p)}(g)$.
+		\item $V_{\sigma(p)}(g+k)=V_{\sigma(p)}(g)+k$ for each
+		constant $k\in K$.
+	\end{itemize}
+	For every $p\in\FSP$, the definition of $F(p)$ gives
+	$L_{m^*}\leq L_{c(\sigma(p))}+F(p)$ on $\supp(p)$. Hence
+	\[
+	V_{\sigma(p)}(L_{m^*})-
+	V_{\sigma(p)}(L_{c(\sigma(p))})
+	\leq F(p).
+	\]
+	
+	\paragraph{Quasi-strict propriety.}
+	Suppose further that for each $m\in M$,
+	$\theta\mapsto V_\theta(L_m)$ is continuous, and that for
+	every $\theta\in\Theta$:
+	\begin{itemize}
+		\item $V_\theta(L_{c(\theta)})\leq V_\theta(L_m)$ for
+		every $m\in M$.
+		\item $V_\theta(L_{c(\theta)})<V_\theta(L_{m^*})$.
+	\end{itemize}
+	Then the regret
+	\[
+	D(\theta\mid m^*)
+	=
+	V_\theta(L_{m^*})-V_\theta(L_{c(\theta)})
+	=
+	\sup_{m\in M}
+	\{V_\theta(L_{m^*})-V_\theta(L_m)\}
+	\]
+	is positive everywhere and lower semicontinuous, since it is
+	a pointwise supremum of continuous functions. The regret bound
+	gives $D(\sigma(p)\mid m^*)\leq F(p)$, so we can take
+	$G=D(\cdot\mid m^*)$.
+	
+	\paragraph{Approximately optimal candidates.}
+	Suppose instead that the optimal regret
+	\[
+	D(\theta\mid m^*)
+	=
+	\sup_{m\in M}
+	\{V_\theta(L_{m^*})-V_\theta(L_m)\}
+	\]
+	exists in $K$ and is everywhere positive and lower
+	semicontinuous. Put $\nu=\min_{\theta\in\Theta}D(\theta\mid m^*)$.
+	If there are $a\geq 0$ and $\epsilon>0$ with
+	$a+\epsilon\leq\nu$ such that, for every $p\in\FSP$,
+	\[
+	V_{\sigma(p)}(L_{c(\sigma(p))})
+	-
+	\inf_{m\in M}V_{\sigma(p)}(L_m)
+	\leq a,
+	\]
+	then
+	\[
+	F(p)
+	\geq V_{\sigma(p)}(L_{m^*})-
+	V_{\sigma(p)}(L_{c(\sigma(p))})
+	\geq D(\sigma(p)\mid m^*)-a
+	\geq\epsilon.
+	\]
+	Thus approximate optimality suffices whenever its uniform error
+	leaves a positive margin below the minimum optimal regret.
+\end{AIwritten}
+
+
+\newpage\color{red}
 
 
 
