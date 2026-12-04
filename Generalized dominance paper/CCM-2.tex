@@ -48,6 +48,13 @@
 \usetikzlibrary{arrows.meta}
 
 
+
+\renewcommand{\phi}{\varphi}
+\renewcommand{\emptyset}{\varnothing}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+
+
 \newcommand{\given}{\,:\,}
 
 
@@ -605,7 +612,7 @@ If $W$ is finite, then this reduces to the special case, putting $\Theta=\FSP$, 
 	\end{tikzpicture}
 \end{center}
 
-\section{Uniform and strict dominance}
+	\section{Uniform and strict dominance}
 
 \begin{center}
 	\begin{tikzpicture}[
@@ -638,24 +645,24 @@ If $W$ is finite, then this reduces to the special case, putting $\Theta=\FSP$, 
 	
 	Suppose $M$ is a nonempty set with $R\subseteq M$ and $c:\Theta\to R$. 
 	
-	Suppose we have a loss function $L:M\times W\to K$, where $K$ is an ordered set with $+$ and $0$.
+	Suppose we have a loss function $L:M\times W\to K$, where $K$ with $+$ and $0$ a linearly ordered abelian group.\footnote{In fact, much of what we say will apply in other cases, in particular the extended reals, which we deal with in \cref{sec:extended reals}}
 	
 	Suppose $m^*\notin R$.
 	\begin{itemize}
-		\item \textbf{Closed} For every  $w$ (and $\epsilon$ and $k$) \[\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq k\}\] is closed\\In fact, we only need this for $k=L(m^*,w)$, where $\epsilon$ is chosen in KKM covering assumption.
+		\item \textbf{Closed} For every $w$ and $k$, \[\{\theta\in\Theta\given L(c(\theta),w)\leq k\}\] is closed. In fact, we only need this for $k=L(m^*,w)-\epsilon$, where $\epsilon$ is chosen in KKM covering assumption.
 		\item \textbf{KKM covering} There is an $\epsilon>0$ such that for every $p\in \FSP$, there is some $w\in\supp(p)$ such that
-		$$ L(s(p),w)+\epsilon\leq L(m^*,w)$$
+		$$ L(s(p),w)\leq L(m^*,w)-\epsilon$$
 	\end{itemize}
 	Then there is some $\theta\in\Theta$ such that 
 	\[
-	L(c(\theta),w)+\epsilon\leq L(m^*,w)
+	L(c(\theta),w)\leq L(m^*,w)-\epsilon
 	\text{ for every }w\in W
 	\] 
 	That is, it uniformly dominates $m^*$
 	Moreover, the set of such $\theta$ is compact.
 \end{corollary}
 \begin{proof}
-	Immediate from \cref{thm:KKM} letting \[\phi(w):=\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq L(m,w)\}\]
+	Immediate from \cref{thm:KKM} letting \[\phi(w):=\{\theta\in\Theta\given L(c(\theta),w)\leq L(m^*,w)-\epsilon\}\]
 \end{proof}
 
 \begin{remark}
@@ -671,7 +678,7 @@ For the KKM covering point, we need to find a fixed $\epsilon$: A uniform bound 
 \subsubsection{Local margins}
 Instead of focusing on a single $\epsilon$, we can use the compactness of $\Theta$ and check if there are local margins:
 
-It suffices that for each $\theta\in\Theta$ has an open neighbourhood $U$ and $\eta>0$ such that for $p\in U\cap\FSP$, there is some $w\in\supp(p)$ such that $$L(s(p),w)+\eta\leq L(m^*,w)$$
+It suffices that for each $\theta\in\Theta$ has an open neighbourhood $U$ and $\eta>0$ such that for $p\in U\cap\FSP$, there is some $w\in\supp(p)$ such that $$L(s(p),w)\leq L(m^*,w)-\eta$$
 
 We can then just take a finite subcover and choose the smallest $\eta$ to be our $\epsilon$. 
 
@@ -682,83 +689,123 @@ Put another way, for every $w$, if $L(s(p),w)$ is finite then
 
 If $L$ is in fact continuous for each $w$ (we need upper semicontinuous), then it suffices that for every $p$ there is some $w\in\supp(p)$ with $$L(s(p),w)< L(m^*,w)$$
 
-This is because we can select some $\eta>0$ so that $$L(s(p),w)+\eta\leq L(m^*,w)$$ Then continuity gives that the $\eta$ bound persists in a neighbourhood of $p$ (which we can also choose to ensure that the specified $w$ also stays in the support)
+This is because we can select some $\eta>0$ so that $$L(s(p),w)\leq L(m^*,w)-\eta$$ Then continuity gives that the $\eta$ bound persists in a neighbourhood of $p$ (which we can also choose to ensure that the specified $w$ also stays in the support)
 
 
-\subsubsection{Evaluations}
+\subsubsection{Evaluations and Divergences}
 
 We will tend to check for the $\epsilon$ by using something like strict propriety. Let's talk through how that works:
 
-$V_\theta$ is an evaluator depending on $\theta\in\FAP$, assigning a $K$-value to every $L(m)$, along with $L(m)+\epsilon$. 
+$E_\theta$ is an evaluator depending on $\theta\in\FAP$, assigning a $K$-value to every $L(m)$, along with $L(m)+\epsilon$. 
 
-A core example is \[V_\theta=\Exp_\theta\]
+A core example is \[E_\theta=\Exp_\theta\]
 
-We will need that these evaluators commutes with shifts and respect pointwise inequalities on $\supp(p)$. 
+But risk-weighted expectations will work equally well. 
 
-It then suffices that we have some $\epsilon>0$ where 
+We will need that these evaluators commutes with shifts and respect pointwise inequalities on $\supp(p)$ and that they are continuous functions of $\theta$ for $L(m)$.
+
+It then suffices that we have some $\epsilon>0$ where, for all $p\in\FSP$,
 \begin{equation}\label{eq:1}
-	V_p[L(s(p))]+\epsilon\leq V_p[L(m^*)]
+	E_p[L(s(p))]\leq E_p[L(m^*)]-\epsilon
 \end{equation}
-as that ensures that there is some $w\in\supp(p)$ where 
+as that ensures that for all $p\in\FSP$ there is some $w\in\supp(p)$ where 
 \begin{equation}
-	L(s(p),w)+\epsilon\leq L(m^*,w)
+	L(s(p),w)\leq L(m^*,w)-\epsilon
 \end{equation}
 
-If $V_p[L(s(p))]$ is finite, which we will generally be imposing, then this can be rephrased as:
-\begin{align}
-	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]
-\end{align}
 
-\subsubsection{Bayes risk and divergence}
 
-Define \[H(\theta):=\inf_{m\in M} V_\theta[L(m)]\]
+%\subsubsection{Bayes risk and divergence}
+
+
+Define \[H(\theta):=\inf_{m\in M} E_\theta[L(m)]\]
 
 When $L$ is a proper scoring rule, $H$ is the generalised entropy. We will assume that it is always finite. 
 
 Define the divergence, or the excess risk of reporting $m$ according to $\theta$ as:
-\[D(\theta \,\|\, m)=V_\theta[L(m)]-H(\theta)\]
+\[D(\theta \,\|\, m)=E_\theta[L(m)]-H(\theta)\]
 
 That is, 
-\[D(\theta \,\|\, m)=\sup_{m'\in M}(V_\theta[L(m)]-V_\theta[L(m')])\]
+\[D(\theta \,\|\, m)=\sup_{m'\in M}(E_\theta[L(m)]-E_\theta[L(m')])\]
 
+This is $\geq 0$ for all $m$, by definition and is $=0$ just if $m$ is evaluated as optimal according to $\theta$, that is, it is Bayes for $\theta$ (in the extended sense, using the evaluation $E$)
 
-This allows us to see \cref{eq:1} in a new light: 
+This allows us to see \cref{eq:1} in a new light: we should find $\epsilon$ where:
 \begin{align}
-	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]\\
+	0<\epsilon&\leq E_p[L(m^*)]-E_p[L(s(p))]\\
 	&=D(p\,\|\,m^*)-D(p\,\|\,s(p))
 \end{align}
+Can such an $\epsilon>0$ be found?
 
-\subsubsection{Quasi-strict propriety}
+If $D(p\,\|\, m^*)=0$ for some $p$ then $m^*$ is evaluated as optimal according to $p$, and we will not be able to find such a $\epsilon>0$. 
 
-If we are imposing some form of propriety, where $p$ evaluates $s(p)$ as optimal: it is Bayes for $p$. This gives 
-$$D(p\,\|\, s(p))=0.$$ 
+The candidate $m^*$ which our theorem will apply to are those where \[D(\theta\,\|\, m^*)>0\text{ for all $\theta\in\Theta$}\]
+That is, those which are not Bayes for any probability, including those which are in $\FAP$, or in general $\Theta$, along with those in $\FSP$ itself.
 
-If this is the case, then  rephrasing of the evaluation criterion is that we can fix an $\epsilon>0$ so that for all $p\in\FSP$,  \[D(p\,\|\, m^*)\geq \epsilon\]
-
-If for each $L(m)$ we have $\theta\mapsto V_\theta(L(m))$ being continuous, (as for example holds when $L(m)$ is bounded and $V$ is expectation) then 
-\[D(\theta \,\|\, m^*)=\sup_{m\in M}(V_\theta[L(m^*)]-V_\theta[L(m)])\]
+If for each $L(m)$ we have $\theta\mapsto E_\theta(L(m))$ being continuous, (as for example holds when $L(m)$ is bounded and $V$ is expectation) then 
+\[D(\theta \,\|\, m^*)=\sup_{m\in M}(E_\theta[L(m^*)]-E_\theta[L(m)])\]
 is lower semicontinuous as a function of $\theta$, as it is the supremum of a set of continuous functions. 
-It therefore attains a minimum on $\Theta$ compact. We can then let $\epsilon$ be this minimum. 
+It therefore attains a minimum on $\Theta$ compact. We can then let $\eta$ be this minimum. 
 
-If we have quasi-strict propriety, then $D(\theta\,\|\,m^*)>0$ for all $\theta$, so $\epsilon>0$. 
+This will ensure that \[D(p\,\|\,m^*)\geq \eta>0\text{ for all $p\in\FSP$.}\]
 
-\subsubsection{Approximate quasi-strict propriety}
 
-For the conditionalisation argument, $s(p)$ is not actually something which is Bayes for $p$. It may sometimes be that \[D(p\,\|\,s(p))>0\]
+If we have that $s(p)$ is optimal for every $p\in\FSP$, that is to say that 
+\[D(p\,\|\,s(p))=0\]
+Then we can put $\epsilon=\eta$ and obtain 
+\begin{equation}
+	D(p\,\|\,m^*)-D(p\,\|\,s(p))\geq \epsilon>0
+\end{equation}
+and so our KKM-covering condition will be satisfied.
 
-However, we can choose $s$ (using a threshold) to make $D(p\,\|\,s(p))$ arbitrarily small, uniformly over $\FSP$. 
+This is essentially what quasi-strict propriety gives us.
+Quasi strict propriety ($s$ and $E$) could in general be stated as:
+\begin{itemize}
+	\item For all $m^*\in M\setminus R$ and all $\theta\in\Theta$, $D(\theta \,\|\, m^*)>0$.
+	\item $D(p\,\|\,s(p))=0$ for all $p\in\FSP$.
+\end{itemize}
+This will give our $\epsilon$ bound satisfying the KKM covering condition. We then just also need that $\theta\mapsto L(c(\theta),w)$ is lsc for each $w$, then we have the sets are closed and we have a uniform domination argument for being a member of $R$. 
 
-We still have $\epsilon>0$  to minimise $D(\theta \,\|\, m^*)$ (This will apply when $m^*$ is not Bayes, which is when it is not even almost a conditionalisation plan). 
-We then just choose an appropriate threshold so that we have 
-\[D(p\,\|\,s(p))\leq \frac{\epsilon}{2}\text{ for all $p\in\FSP$}\]
-We will then have 
+\paragraph{Approximate optimality of $s(p)$}
 
+For the conditionalisation result in order for our selection of $s(p)$ to be continuous, we cannot pick $s(p)$ to be Bayes for $p$. The selection of $s$ is not a philosohically motivated one, but is simply part of the proof. 
+So we do not in general have that $D(p\,\|\,s(p))=0$. 
+
+However, we can choose $s(p)$ so that there is arbitrarily small uniform bound on $D(p\,\|\,s(p))$. 
+We will be able to choose it so that $D(p\,\|\,s(p))\leq\frac{\eta}{2}$ for all $p\in\FSP$.
+
+We can then set $\epsilon=\frac{\eta}{2}$ and we will have:
 \begin{align}
-	& V_p[L(m^*)]-V_p[L(s(p))]
-	=D(p\,\|\,m^*)-D(p\,\|\,s(p))\\
-	&\geq \epsilon-\frac{\epsilon}{2}=\frac{\epsilon}{2}
+	D(p\,\|\,m^*)-D(p\,\|\,s(p))\geq \eta-\frac{\eta}{2}=\epsilon>0
 \end{align}
-Giving our required bound. 
+
+
+
+\subsection{Extended-real losses}
+
+
+Suppose $L$ takes values in $\R\cup\{+\infty\}$. As, for example, the log score. 
+
+This is not an Abelian group, but most of what we said still applies. 
+
+We will need to make sure that the $\epsilon$ we choose is finite, which will hold if we assume that $H(\theta)$ is finite for all $\theta$. 
+
+Then everything goes through fine, except note that the conclusion of the argument doesn't get strict dominance because both $L(s(\theta),w)$ and $L(m^*,w)$ might be infinite. 
+
+To obtain strict dominance we will need to ensure that we choose $\theta$ so that $L(s(\theta),w)$ is finite in every world. 
+
+We will be able to do this.
+
+We will select a finite $\epsilon>0$ and \emph{finite} $k_w$ for each $w$ so that \[k_w\leq L(m^*,w)-\epsilon\]
+
+Then apply KKM to \[\phi(w)=\{\theta\in\Theta\given L(c(\theta),w)\leq k_w\}\]
+This will already be closed by our assumptions, we just need to make sure we choose $\epsilon$ and $k_w$ cleverly enough that the KKM covering assumption holds. 
+
+
+We need that for each $p\in\FSP$ there is some $w\in\supp(p)$ with $L(s(p),w)\leq k_w$. We then get some $\theta\in\Theta$ such that $L(c(\theta),w)\leq k_w$ for every $w$. So $c(\theta)$ has finite loss everywhere and improves on $m^*$ by at least $\epsilon$ wherever $m^*$ has finite loss.
+
+
+
 
 \part{Applications}
 Our different applications are simply identifying particular $M$ and criteria on the ordering which imply the existence of a suitable $s$ supporting a dominance argument for various rationality criteria. 
@@ -1683,23 +1730,23 @@ Suppose we have some setup like this. But we have a set of different orderings.
 		\item For finite $W$, if $L$ is continuous, it suffices that $F(p)>0$ everywhere. 
 		\item A version of quasi-propriety for an evaluator (such as $\Exp$ or $RExp$) suffices: 
 		
-		$V_\theta(g)\in \mathbb{K}$ defined for all $\theta\in \FAP$ and all $\mathbb{K}$-valued gambles $g:W\to \mathbb{K}$. 
+		$E_\theta(g)\in \mathbb{K}$ defined for all $\theta\in \FAP$ and all $\mathbb{K}$-valued gambles $g:W\to \mathbb{K}$. 
 		
-		We put \[G(\theta)=V_\theta(L(m^*))-V_\theta(L(s(\theta)))\]
+		We put \[G(\theta)=E_\theta(L(m^*))-E_\theta(L(s(\theta)))\]
 		
 		$G(p)\leq F(p)$ on $\FSP$ when:
 		\begin{itemize}
-			\item $f\leq g$ on $\supp(p)$ implies $V_p(f)\leq V_p(g)$
-			\item $V_p(g+k)=V_p(g)+k$ for $k$ constant. 
+			\item $f\leq g$ on $\supp(p)$ implies $E_p(f)\leq E_p(g)$
+			\item $E_p(g+k)=E_p(g)+k$ for $k$ constant. 
 		\end{itemize}
 		
 		We know that $G$ is lsc if 
 		\begin{itemize}
-			\item For all $m$, $\theta\mapsto V_\theta(L(m))$ is continuous
-			\item  $V_\theta(s(\theta))\geq V_\theta(m)$ for all $m$ (weak-propriety)
+			\item For all $m$, $\theta\mapsto E_\theta(L(m))$ is continuous
+			\item  $E_\theta(s(\theta))\geq E_\theta(m)$ for all $m$ (weak-propriety)
 		\end{itemize}
 		
-		If also  $V_\theta(s(\theta))> V_\theta(m^*)$ (quasi-strict propriety), then we have $G(\theta)>0$ on $\FAP$. 
+		If also  $E_\theta(s(\theta))> E_\theta(m^*)$ (quasi-strict propriety), then we have $G(\theta)>0$ on $\FAP$. 
 		
 		\begin{proof}
 			Then\footnote{Following Nielson} 
@@ -1707,15 +1754,15 @@ Suppose we have some setup like this. But we have a set of different orderings.
 			$F(p)\leq G(p)$:
 			\begin{align}
 				L(m^*,w)&\leq L(s(p),w)+F(p)\text{ for $w\in\supp(p)$}&&\text{definition $F$}\\
-				V_p(L(m^*))&\leq V_p(L(s(p))+F(p))\\
-				&=V_p(L(s(p)))+F(p)
+				E_p(L(m^*))&\leq E_p(L(s(p))+F(p))\\
+				&=E_p(L(s(p)))+F(p)
 			\end{align}
 			
 			lsc of $G$:
 			\begin{align}
-				G(\theta_\alpha) &=V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta_\alpha)))\\
-				&\geq V_{\theta_\alpha}(L(m^*))-V_{\theta_\alpha}(L(s(\theta^*)))&&\text{propriety}\\
-				&\longrightarrow V_{\theta^*}(L(m^*))-V_{\theta^*}(L(s(\theta^*)))=G(\theta^*)&&\text{cty of $V_\theta$}
+				G(\theta_\alpha) &=E_{\theta_\alpha}(L(m^*))-E_{\theta_\alpha}(L(s(\theta_\alpha)))\\
+				&\geq E_{\theta_\alpha}(L(m^*))-E_{\theta_\alpha}(L(s(\theta^*)))&&\text{propriety}\\
+				&\longrightarrow E_{\theta^*}(L(m^*))-E_{\theta^*}(L(s(\theta^*)))=G(\theta^*)&&\text{cty of $E_\theta$}
 			\end{align}
 			So if $G(\theta_\alpha)\leq r$ for all $\alpha$, and they converge to $\theta^*$, then $G(\theta^*)\leq r$. This is lsc. 
 		\end{proof}  
@@ -1858,40 +1905,40 @@ Suppose we have some setup like this. But we have a set of different orderings.
 	
 	\paragraph{Regret bounds.}
 	Write $L_m$ for the gamble $w\mapsto L(m,w)$. For each
-	$\theta\in\Theta$, let $V_\theta$ be a $K$-valued evaluator
+	$\theta\in\Theta$, let $E_\theta$ be a $K$-valued evaluator
 	defined on the loss gambles and their translates by constants.
 	Suppose that for each $p\in\FSP$:
 	\begin{itemize}
 		\item $f\leq g$ on $\supp(p)$ implies
-		$V_{\sigma(p)}(f)\leq V_{\sigma(p)}(g)$.
-		\item $V_{\sigma(p)}(g+k)=V_{\sigma(p)}(g)+k$ for each
+		$E_{\sigma(p)}(f)\leq E_{\sigma(p)}(g)$.
+		\item $E_{\sigma(p)}(g+k)=E_{\sigma(p)}(g)+k$ for each
 		constant $k\in K$.
 	\end{itemize}
 	For every $p\in\FSP$, the definition of $F(p)$ gives
 	$L_{m^*}\leq L_{c(\sigma(p))}+F(p)$ on $\supp(p)$. Hence
 	\[
-	V_{\sigma(p)}(L_{m^*})-
-	V_{\sigma(p)}(L_{c(\sigma(p))})
+	E_{\sigma(p)}(L_{m^*})-
+	E_{\sigma(p)}(L_{c(\sigma(p))})
 	\leq F(p).
 	\]
 	
 	\paragraph{Quasi-strict propriety.}
 	Suppose further that for each $m\in M$,
-	$\theta\mapsto V_\theta(L_m)$ is continuous, and that for
+	$\theta\mapsto E_\theta(L_m)$ is continuous, and that for
 	every $\theta\in\Theta$:
 	\begin{itemize}
-		\item $V_\theta(L_{c(\theta)})\leq V_\theta(L_m)$ for
+		\item $E_\theta(L_{c(\theta)})\leq E_\theta(L_m)$ for
 		every $m\in M$.
-		\item $V_\theta(L_{c(\theta)})<V_\theta(L_{m^*})$.
+		\item $E_\theta(L_{c(\theta)})<E_\theta(L_{m^*})$.
 	\end{itemize}
 	Then the regret
 	\[
 	D(\theta\mid m^*)
 	=
-	V_\theta(L_{m^*})-V_\theta(L_{c(\theta)})
+	E_\theta(L_{m^*})-E_\theta(L_{c(\theta)})
 	=
 	\sup_{m\in M}
-	\{V_\theta(L_{m^*})-V_\theta(L_m)\}
+	\{E_\theta(L_{m^*})-E_\theta(L_m)\}
 	\]
 	is positive everywhere and lower semicontinuous, since it is
 	a pointwise supremum of continuous functions. The regret bound
@@ -1904,23 +1951,23 @@ Suppose we have some setup like this. But we have a set of different orderings.
 	D(\theta\mid m^*)
 	=
 	\sup_{m\in M}
-	\{V_\theta(L_{m^*})-V_\theta(L_m)\}
+	\{E_\theta(L_{m^*})-E_\theta(L_m)\}
 	\]
 	exists in $K$ and is everywhere positive and lower
 	semicontinuous. Put $\nu=\min_{\theta\in\Theta}D(\theta\mid m^*)$.
 	If there are $a\geq 0$ and $\epsilon>0$ with
 	$a+\epsilon\leq\nu$ such that, for every $p\in\FSP$,
 	\[
-	V_{\sigma(p)}(L_{c(\sigma(p))})
+	E_{\sigma(p)}(L_{c(\sigma(p))})
 	-
-	\inf_{m\in M}V_{\sigma(p)}(L_m)
+	\inf_{m\in M}E_{\sigma(p)}(L_m)
 	\leq a,
 	\]
 	then
 	\[
 	F(p)
-	\geq V_{\sigma(p)}(L_{m^*})-
-	V_{\sigma(p)}(L_{c(\sigma(p))})
+	\geq E_{\sigma(p)}(L_{m^*})-
+	E_{\sigma(p)}(L_{c(\sigma(p))})
 	\geq D(\sigma(p)\mid m^*)-a
 	\geq\epsilon.
 	\]
