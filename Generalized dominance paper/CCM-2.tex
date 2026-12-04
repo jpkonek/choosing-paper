@@ -86,13 +86,13 @@ If $m$ is dominated on every legitimate ranking, then it is flawed and irrationa
 As defended in Konek, we will take them to be rational, at least they don't have this flaw. This does not play much of a role in the paper, as in most applications, all legitimate rankings agree about what the class of dominated models are. 
 
 
-\section{Core result}
+\part{Core result}
 
 
 
-\subsection{Finite $W$}
+\section{Finite $W$}
 
-\subsubsection{Preliminaries: Finitely Supported Probabilities}
+\subsection{Preliminaries: Finitely Supported Probabilities}
 
 \begin{definition}
 For a finite nonempty set $W$,
@@ -140,7 +140,7 @@ These are probability mass functions.
 %such $w$ belongs to $S$.
 	
 
-\subsubsection{Mathematical theorem}
+\subsection{Mathematical theorem}
 
 The following is a version of the well-known Knaster–Kuratowski–Mazurkiewicz (KKM) lemma. We have stated it directly in terms of probabilities to already be closer to our inteded domain of applications. The proof that it follows from the standard KKM lemma, along with a statement of that, is in the appendix. 
 
@@ -155,7 +155,7 @@ Then there is some $p\in \Delta_W$ such that for all $w\in W$, $p\in\psi(w)$. Mo
 
 The KKM covering condition requiring that $w\in\supp(p)$ is very important. It requires, for example, that $\delta_w\in \psi(w)$.
 
-\subsubsection{Application to dominance}
+\subsection{Application to dominance}
 
 $\succeq_w$ is a relation on some set $M$ representing  ``at least as good as in $w$''.
 the conclusion of the theorem says that for every model there is some special kind of object (those which are mapped to by the function $s$) which is guaranteed to be at least as good as it. 
@@ -296,7 +296,7 @@ the conclusion of the theorem says that for every model there is some special ki
 	\end{AIwritten}
 \end{color}
 
-\subsubsection{Generalisations}
+\subsection{Generalisations}
 \begin{theorem}
 	The selection $s(p)$ can depend on the fixed model we are considering, $m^*$: $s_{m^*}(p)$
 \end{theorem}
@@ -360,10 +360,10 @@ In \cref{thm:dom} we let $\psi_{m^*}(w)=\{p\in P:s(p)\succeq_w m^*\}$. We could 
 %\end{proof}
 
 
-\subsection{Infinite $W$}
+\section{Infinite $W$}
 
 
-\subsubsection{Preliminaries: Finitely Supported Probabilities}
+\subsection{Preliminaries: Finitely Supported Probabilities}
 \begin{definition}
 Let $W$ be a nonempty set. For $p\in[0,1]^W$, define
 $$\operatorname{supp}(p):=\{w\in W:p(w)>0\}$$ The set of finitely
@@ -393,7 +393,7 @@ defined as a subset of $\mathrm{FSP}$, we have
 \]
 \end{definition}
 
-\subsubsection{Mathematical theorem}
+\subsection{Mathematical theorem}
 
 Using compactness, the following extension of the KKM result applies in infinite settings:
 \begin{theorem}\label{thm:KKM}
@@ -411,7 +411,7 @@ Using compactness, the following extension of the KKM result applies in infinite
 	Thus, $\{\psi(w)\given w\in W\}$ is a collection of closed sets with the finite intersection property, and so has non-empty intersection by compactness. 
 \end{proof}
 
-\subsubsection{Application to dominance results}
+\subsection{Application to dominance results}
 
 
 
@@ -476,7 +476,7 @@ Propriety is used to get KKM covering. Importantly, then, we see that it is only
 \todo[inline]{I'm not really sure we need to characterise the two different versions? It's all getting a bit cumbersome...}
 
 
-\subsubsection{Version via $M$}
+\subsection{Version via $M$}
 
 
 
@@ -533,7 +533,7 @@ One version of this theorem is to identify $\Theta$ with a subspace of $M$. This
 	\end{itemize} then $m$ is in $R$ iff it is dominated, and those that are not in $R$ are dominated by something which is not itself dominated. 
 \end{corollary}
 
-\subsubsection{Version via embedding $\FSP$ in a compact space}
+\subsection{Version via embedding $\FSP$ in a compact space}
 
 Another version is where we take $\Theta$ to itself be a compact space including $\FSP$. This can either be the space of finitely additive probabilities or the space of linear previsions for bounded gambles, or the space of exteded-valued linear previsions for unbounded gambles. Then $s:\Theta\to M$. Note that it cannot be the sigma-additive probabilities, as this is not compact. 
 
@@ -586,7 +586,7 @@ Another version is where we take $\Theta$ to itself be a compact space including
 	\end{itemize} then $m$ is in $R$ iff it is dominated, and those that are not in $R$ are dominated by something which is not itself dominated. 
 \end{corollary}
 
-\subsubsection{Relation to the finite result}
+\subsection{Relation to the finite result}
 
 If $W$ is finite, then this reduces to the special case, putting $\Theta=\FSP$, which is clearly compact, and $s:\FSP\to M$.
 
@@ -605,6 +605,160 @@ If $W$ is finite, then this reduces to the special case, putting $\Theta=\FSP$, 
 	\end{tikzpicture}
 \end{center}
 
+\section{Uniform and strict dominance}
+
+\begin{center}
+	\begin{tikzpicture}[
+		map/.style={-{Stealth}, thick},
+		caption/.style={font=\small, text=black!65}
+		]
+		
+		\node (fsp) at (0,0) {$\FSP$};
+		\node (theta) at (4,1.5)
+		{$\Theta$};
+		\node (m) at (8,0) {$M$};
+		\node[caption, below=4pt] at (fsp)
+		{Fin supp probs};
+		\node[caption, above=4pt] at (theta)
+		{Compact space};
+		\node[caption, below=4pt] at (m)
+		{Models};
+		
+		\draw[map] (fsp) -- node[above, sloped]
+		{$\sigma$ cts} (theta);
+		\draw[map] (theta) -- node[above, sloped]
+		{$c$}  (m);
+		\draw[map,black!60] (fsp) -- node[below]
+		{$s=c\circ \sigma$}  (m);
+		
+	\end{tikzpicture}
+\end{center}
+\begin{corollary}\label{thm:KKM unif dom}
+	Suppose $W$ is a nonempty set, and $\Theta$ is a compact space with $\sigma:\FSP\to \Theta$ continuous on each $\Delta_F$. 
+	
+	Suppose $M$ is a nonempty set with $R\subseteq M$ and $c:\Theta\to R$. 
+	
+	Suppose we have a loss function $L:M\times W\to K$, where $K$ is an ordered set with $+$ and $0$.
+	
+	Suppose $m^*\notin R$.
+	\begin{itemize}
+		\item \textbf{Closed} For every  $w$ (and $\epsilon$ and $k$) \[\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq k\}\] is closed\\In fact, we only need this for $k=L(m^*,w)$, where $\epsilon$ is chosen in KKM covering assumption.
+		\item \textbf{KKM covering} There is an $\epsilon>0$ such that for every $p\in \FSP$, there is some $w\in\supp(p)$ such that
+		$$ L(s(p),w)+\epsilon\leq L(m^*,w)$$
+	\end{itemize}
+	Then there is some $\theta\in\Theta$ such that 
+	\[
+	L(c(\theta),w)+\epsilon\leq L(m^*,w)
+	\text{ for every }w\in W
+	\] 
+	That is, it uniformly dominates $m^*$
+	Moreover, the set of such $\theta$ is compact.
+\end{corollary}
+\begin{proof}
+	Immediate from \cref{thm:KKM} letting \[\phi(w):=\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq L(m,w)\}\]
+\end{proof}
+
+\begin{remark}
+	We usually get Closed by assuming that $L$ is a lower semicontinuous loss function and that $c$ is continuous.
+\end{remark}
+
+
+For the KKM covering point, we need to find a fixed $\epsilon$: A uniform bound (depending on $m^*$). 
+
+\subsection{Checking KKM covering}
+
+
+\subsubsection{Local margins}
+Instead of focusing on a single $\epsilon$, we can use the compactness of $\Theta$ and check if there are local margins:
+
+It suffices that for each $\theta\in\Theta$ has an open neighbourhood $U$ and $\eta>0$ such that for $p\in U\cap\FSP$, there is some $w\in\supp(p)$ such that $$L(s(p),w)+\eta\leq L(m^*,w)$$
+
+We can then just take a finite subcover and choose the smallest $\eta$ to be our $\epsilon$. 
+
+Put another way, for every $w$, if $L(s(p),w)$ is finite then
+\[\liminf_{\substack{p\in \FSP\\p\rightarrow \theta}}\;L(m^*,w)-L(s(p),w)>0\]
+
+\subsubsection{Finite $W$}
+
+If $L$ is in fact continuous for each $w$ (we need upper semicontinuous), then it suffices that for every $p$ there is some $w\in\supp(p)$ with $$L(s(p),w)< L(m^*,w)$$
+
+This is because we can select some $\eta>0$ so that $$L(s(p),w)+\eta\leq L(m^*,w)$$ Then continuity gives that the $\eta$ bound persists in a neighbourhood of $p$ (which we can also choose to ensure that the specified $w$ also stays in the support)
+
+
+\subsubsection{Evaluations}
+
+We will tend to check for the $\epsilon$ by using something like strict propriety. Let's talk through how that works:
+
+$V_\theta$ is an evaluator depending on $\theta\in\FAP$, assigning a $K$-value to every $L(m)$, along with $L(m)+\epsilon$. 
+
+A core example is \[V_\theta=\Exp_\theta\]
+
+We will need that these evaluators commutes with shifts and respect pointwise inequalities on $\supp(p)$. 
+
+It then suffices that we have some $\epsilon>0$ where 
+\begin{equation}\label{eq:1}
+	V_p[L(s(p))]+\epsilon\leq V_p[L(m^*)]
+\end{equation}
+as that ensures that there is some $w\in\supp(p)$ where 
+\begin{equation}
+	L(s(p),w)+\epsilon\leq L(m^*,w)
+\end{equation}
+
+If $V_p[L(s(p))]$ is finite, which we will generally be imposing, then this can be rephrased as:
+\begin{align}
+	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]
+\end{align}
+
+\subsubsection{Bayes risk and divergence}
+
+Define \[H(\theta):=\inf_{m\in M} V_\theta[L(m)]\]
+
+When $L$ is a proper scoring rule, $H$ is the generalised entropy. We will assume that it is always finite. 
+
+Define the divergence, or the excess risk of reporting $m$ according to $\theta$ as:
+\[D(\theta \,\|\, m)=V_\theta[L(m)]-H(\theta)\]
+
+That is, 
+\[D(\theta \,\|\, m)=\sup_{m'\in M}(V_\theta[L(m)]-V_\theta[L(m')])\]
+
+
+This allows us to see \cref{eq:1} in a new light: 
+\begin{align}
+	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]\\
+	&=D(p\,\|\,m^*)-D(p\,\|\,s(p))
+\end{align}
+
+\subsubsection{Quasi-strict propriety}
+
+If we are imposing some form of propriety, where $p$ evaluates $s(p)$ as optimal: it is Bayes for $p$. This gives 
+$$D(p\,\|\, s(p))=0.$$ 
+
+If this is the case, then  rephrasing of the evaluation criterion is that we can fix an $\epsilon>0$ so that for all $p\in\FSP$,  \[D(p\,\|\, m^*)\geq \epsilon\]
+
+If for each $L(m)$ we have $\theta\mapsto V_\theta(L(m))$ being continuous, (as for example holds when $L(m)$ is bounded and $V$ is expectation) then 
+\[D(\theta \,\|\, m^*)=\sup_{m\in M}(V_\theta[L(m^*)]-V_\theta[L(m)])\]
+is lower semicontinuous as a function of $\theta$, as it is the supremum of a set of continuous functions. 
+It therefore attains a minimum on $\Theta$ compact. We can then let $\epsilon$ be this minimum. 
+
+If we have quasi-strict propriety, then $D(\theta\,\|\,m^*)>0$ for all $\theta$, so $\epsilon>0$. 
+
+\subsubsection{Approximate quasi-strict propriety}
+
+For the conditionalisation argument, $s(p)$ is not actually something which is Bayes for $p$. It may sometimes be that \[D(p\,\|\,s(p))>0\]
+
+However, we can choose $s$ (using a threshold) to make $D(p\,\|\,s(p))$ arbitrarily small, uniformly over $\FSP$. 
+
+We still have $\epsilon>0$  to minimise $D(\theta \,\|\, m^*)$ (This will apply when $m^*$ is not Bayes, which is when it is not even almost a conditionalisation plan). 
+We then just choose an appropriate threshold so that we have 
+\[D(p\,\|\,s(p))\leq \frac{\epsilon}{2}\text{ for all $p\in\FSP$}\]
+We will then have 
+
+\begin{align}
+	& V_p[L(m^*)]-V_p[L(s(p))]
+	=D(p\,\|\,m^*)-D(p\,\|\,s(p))\\
+	&\geq \epsilon-\frac{\epsilon}{2}=\frac{\epsilon}{2}
+\end{align}
+Giving our required bound. 
 
 \part{Applications}
 Our different applications are simply identifying particular $M$ and criteria on the ordering which imply the existence of a suitable $s$ supporting a dominance argument for various rationality criteria. 
@@ -727,160 +881,7 @@ Note that the notion of conditionalisation plan which we give is stronger than t
 
 
 
-\newpage\section{Uniform and strict dominance}
-
-\begin{center}
-	\begin{tikzpicture}[
-		map/.style={-{Stealth}, thick},
-		caption/.style={font=\small, text=black!65}
-		]
-		
-		\node (fsp) at (0,0) {$\FSP$};
-		\node (theta) at (4,1.5)
-		{$\Theta$};
-		\node (m) at (8,0) {$M$};
-		\node[caption, below=4pt] at (fsp)
-		{Fin supp probs};
-		\node[caption, above=4pt] at (theta)
-		{Compact space};
-		\node[caption, below=4pt] at (m)
-		{Models};
-		
-		\draw[map] (fsp) -- node[above, sloped]
-		{$\sigma$ cts} (theta);
-		\draw[map] (theta) -- node[above, sloped]
-		{$c$}  (m);
-		\draw[map,black!60] (fsp) -- node[below]
-		{$s=c\circ \sigma$}  (m);
-		
-	\end{tikzpicture}
-\end{center}
-\begin{corollary}\label{thm:KKM unif dom}
-	Suppose $W$ is a nonempty set, and $\Theta$ is a compact space with $\sigma:\FSP\to \Theta$ continuous on each $\Delta_F$. 
-	
-	Suppose $M$ is a nonempty set with $R\subseteq M$ and $c:\Theta\to R$. 
-	
-	Suppose we have a loss function $L:M\times W\to K$, where $K$ is an ordered set with $+$ and $0$.
-	
-	Suppose $m^*\notin R$.
-	\begin{itemize}
-		\item \textbf{Closed} For every  $w$ (and $\epsilon$ and $k$) \[\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq k\}\] is closed\\In fact, we only need this for $k=L(m^*,w)$, where $\epsilon$ is chosen in KKM covering assumption.
-		\item \textbf{KKM covering} There is an $\epsilon>0$ such that for every $p\in \FSP$, there is some $w\in\supp(p)$ such that
-		 $$ L(s(p),w)+\epsilon\leq L(m^*,w)$$
-	\end{itemize}
-	Then there is some $\theta\in\Theta$ such that 
-	\[
-	L(c(\theta),w)+\epsilon\leq L(m^*,w)
-	\text{ for every }w\in W
-	\] 
-	That is, it uniformly dominates $m^*$
-	Moreover, the set of such $\theta$ is compact.
-\end{corollary}
-\begin{proof}
-	Immediate from \cref{thm:KKM} letting \[\phi(w):=\{\theta\in\Theta\given L(c(\theta),w)+\epsilon\leq L(m,w)\}\]
-\end{proof}
-
-\begin{remark}
-	We usually get Closed by assuming that $L$ is a lower semicontinuous loss function and that $c$ is continuous.
-\end{remark}
-
-
-For the KKM covering point, we need to find a fixed $\epsilon$: A uniform bound (depending on $m^*$). 
-
-\subsection{Checking KKM covering}
-
-
-\subsubsection{Local margins}
-Instead of focusing on a single $\epsilon$, we can use the compactness of $\Theta$ and check if there are local margins:
-
-It suffices that for each $\theta\in\Theta$ has an open neighbourhood $U$ and $\eta>0$ such that for $p\in U\cap\FSP$, there is some $w\in\supp(p)$ such that $$L(s(p),w)+\eta\leq L(m^*,w)$$
-
-We can then just take a finite subcover and choose the smallest $\eta$ to be our $\epsilon$. 
-
-Put another way, for every $w$, if $L(s(p),w)$ is finite then
-\[\liminf_{\substack{p\in \FSP\\p\rightarrow \theta}}\;L(m^*,w)-L(s(p),w)>0\]
-
-\subsubsection{Finite $W$}
-
-If $L$ is in fact continuous for each $w$ (we need upper semicontinuous), then it suffices that for every $p$ there is some $w\in\supp(p)$ with $$L(s(p),w)< L(m^*,w)$$
-
-This is because we can select some $\eta>0$ so that $$L(s(p),w)+\eta\leq L(m^*,w)$$ Then continuity gives that the $\eta$ bound persists in a neighbourhood of $p$ (which we can also choose to ensure that the specified $w$ also stays in the support)
-
-
-\subsubsection{Evaluations}
-
-We will tend to check for the $\epsilon$ by using something like strict propriety. Let's talk through how that works:
-
-$V_\theta$ is an evaluator depending on $\theta\in\FAP$, assigning a $K$-value to every $L(m)$, along with $L(m)+\epsilon$. 
-
-A core example is \[V_\theta=\Exp_\theta\]
-
-We will need that these evaluators commutes with shifts and respect pointwise inequalities on $\supp(p)$. 
-
-It then suffices that we have some $\epsilon>0$ where 
-\begin{equation}\label{eq:1}
-	V_p[L(s(p))]+\epsilon\leq V_p[L(m^*)]
-\end{equation}
-as that ensures that there is some $w\in\supp(p)$ where 
-\begin{equation}
-	L(s(p),w)+\epsilon\leq L(m^*,w)
-\end{equation}
-
-If $V_p[L(s(p))]$ is finite, which we will generally be imposing, then this can be rephrased as:
-\begin{align}
-	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]
-\end{align}
-
-\subsubsection{Bayes risk and divergence}
-
-Define \[H(\theta):=\inf_{m\in M} V_\theta[L(m)]\]
-
-When $L$ is a proper scoring rule, $H$ is the generalised entropy. We will assume that it is always finite. 
-
-Define the divergence, or the excess risk of reporting $m$ according to $\theta$ as:
-\[D(\theta \,\|\, m)=V_\theta[L(m)]-H(\theta)\]
-
-That is, 
-\[D(\theta \,\|\, m)=\sup_{m'\in M}(V_\theta[L(m)]-V_\theta[L(m')])\]
-
-
-This allows us to see \cref{eq:1} in a new light: 
-\begin{align}
-	\epsilon&\geq V_p[L(m^*)]-V_p[L(s(p))]\\
-	&=D(p\,\|\,m^*)-D(p\,\|\,s(p))
-\end{align}
-
-\subsubsection{Quasi-strict propriety}
-
-If we are imposing some form of propriety, where $p$ evaluates $s(p)$ as optimal: it is Bayes for $p$. This gives 
-$$D(p\,\|\, s(p))=0.$$ 
-
-If this is the case, then  rephrasing of the evaluation criterion is that we can fix an $\epsilon>0$ so that for all $p\in\FSP$,  \[D(p\,\|\, m^*)\geq \epsilon\]
-
-If for each $L(m)$ we have $\theta\mapsto V_\theta(L(m))$ being continuous, (as for example holds when $L(m)$ is bounded and $V$ is expectation) then 
-\[D(\theta \,\|\, m^*)=\sup_{m\in M}(V_\theta[L(m^*)]-V_\theta[L(m)])\]
-is lower semicontinuous as a function of $\theta$, as it is the supremum of a set of continuous functions. 
-It therefore attains a minimum on $\Theta$ compact. We can then let $\epsilon$ be this minimum. 
-
-If we have quasi-strict propriety, then $D(\theta\,\|\,m^*)>0$ for all $\theta$, so $\epsilon>0$. 
-
-\subsubsection{Approximate quasi-strict propriety}
-
-For the conditionalisation argument, $s(p)$ is not actually something which is Bayes for $p$. It may sometimes be that \[D(p\,\|\,s(p))>0\]
-
-However, we can choose $s$ (using a threshold) to make $D(p\,\|\,s(p))$ arbitrarily small, uniformly over $\FSP$. 
-
-We still have $\epsilon>0$  to minimise $D(\theta \,\|\, m^*)$ (This will apply when $m^*$ is not Bayes, which is when it is not even almost a conditionalisation plan). 
-We then just choose an appropriate threshold so that we have 
-\[D(p\,\|\,s(p))\leq \frac{\epsilon}{2}\text{ for all $p\in\FSP$}\]
-We will then have 
-
-\begin{align}
-	& V_p[L(m^*)]-V_p[L(s(p))]
-	=D(p\,\|\,m^*)-D(p\,\|\,s(p))\\
-	&\geq \epsilon-\frac{\epsilon}{2}=\frac{\epsilon}{2}
-\end{align}
-Giving our required bound. 
+\newpage
 
 
 \newpage\color{red}
