@@ -202,24 +202,24 @@ the conclusion of the theorem says that for every model there is some special ki
 	\]
 	Moreover, the set of such $p$ is compact.
 	
-	If $R\subseteq M$ is such that
+	If $C\subseteq M$ is such that
 	\begin{itemize}
-		\item $s(\Delta_W)\subseteq R$ and
-		\item There can be no everywhere-ties between members of $R$
-		and those outside of $R$:\footnote{This is like the quasi
+		\item $s(\Delta_W)\subseteq C$ and
+		\item There can be no everywhere-ties between members of $C$
+		and those outside of $C$:\footnote{This is like the quasi
 			propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in R$ and $m\in M\setminus R$, and for all $w$
+		If $r\in C$ and $m\in M\setminus C$, and for all $w$
 		$m\succeq_w r$, then there is some $w$ such that
 		$r\not\succeq_w m$.
 	\end{itemize}
-	then members outside of $R$ must be dominated.
+	then members outside of $C$ must be dominated.
 	
 	If, in addition,
 	\begin{itemize}
-		\item the objects in $R$ cannot be dominated
+		\item the objects in $C$ cannot be dominated
 	\end{itemize}
-	then $m$ is in $R$ iff it is undominated, and those that are
-	not in $R$ are dominated by something which is undominated.
+	then $m$ is in $C$ iff it is undominated, and those that are
+	not in $C$ are dominated by something which is undominated.
 \end{corollary}
 
 \begin{proposition}[Sufficient conditions for KKM covering]
@@ -236,7 +236,7 @@ the conclusion of the theorem says that for every model there is some special ki
 			For fs $p$, If $X(w)< Y(w)$ for all $w\in\supp(p)$, then $E_p[X]<E_p[Y]$. 
 		\end{itemize}
 		
-		If the loss function is \emph{strictly} $s$-proper, then putting $R=s(\Delta)$, we get everything in the theorem except closure. 
+		If the loss function is \emph{strictly} $s$-proper, then putting $C=s(\Delta)$, we get everything in the theorem except closure. 
 \end{proposition}
 
 \begin{proposition}[Sufficient condition for Closed]
@@ -254,26 +254,26 @@ the conclusion of the theorem says that for every model there is some special ki
 		\begin{corollary}
 			Suppose $W$ is a finite nonempty set.
 			
-			Suppose $M$ is a nonempty set, $R\subseteq M$, and
-			$s:\Delta_W\to M$ satisfies $s(\Delta_W)\subseteq R$.
+			Suppose $M$ is a nonempty set, $C\subseteq M$, and
+			$s:\Delta_W\to M$ satisfies $s(\Delta_W)\subseteq C$.
 			Let $\succ_w$ be a strict comparative relation on $M$ for
 			each $w\in W$.
 			
 			If
 			\begin{itemize}
-				\item \textbf{Open} For every $m\in M\setminus R$ and $w\in W$,
+				\item \textbf{Open} For every $m\in M\setminus C$ and $w\in W$,
 				\[
 				\{p\in\Delta_W\given s(p)\succ_w m\}
 				\]
 				is open in $\Delta_W$.
 				
 				\item \textbf{KKM covering} For every $p\in\Delta_W$ and
-				$m\in M\setminus R$, there is some $w\in\supp(p)$ such that
+				$m\in M\setminus C$, there is some $w\in\supp(p)$ such that
 				\[
 				s(p)\succ_w m.
 				\]
 			\end{itemize}
-			Then for every $m\in M\setminus R$, there is some
+			Then for every $m\in M\setminus C$, there is some
 			$p\in\Delta_W$ such that
 			\[
 			s(p)\succ_w m
@@ -282,23 +282,23 @@ the conclusion of the theorem says that for every model there is some special ki
 			
 			If, in addition,
 			\begin{itemize}
-				\item the objects in $R$ cannot be strictly dominated,
+				\item the objects in $C$ cannot be strictly dominated,
 			\end{itemize}
-			then $m$ is in $R$ iff it is not strictly dominated, and every
-			$m$ outside $R$ is strictly dominated by something that is
+			then $m$ is in $C$ iff it is not strictly dominated, and every
+			$m$ outside $C$ is strictly dominated by something that is
 			itself not strictly dominated.
 		\end{corollary}
 		
 		\begin{proof}
-			Fix $m\in M\setminus R$ and put
+			Fix $m\in M\setminus C$ and put
 			\[
 			U_w=\{p\in\Delta_W\given s(p)\succ_w m\}.
 			\]
 			The $U_w$ are open and satisfy the KKM covering condition.
 			By the open-set version of KKM, there is some
-			$p\in\bigcap_{w\in W}U_w$. Thus $s(p)\in R$ strictly
+			$p\in\bigcap_{w\in W}U_w$. Thus $s(p)\in C$ strictly
 			dominates $m$. The final claim follows from the additional
-			assumption on $R$.
+			assumption on $C$.
 		\end{proof}
 	\end{AIwritten}
 \end{color}
@@ -465,16 +465,16 @@ Using compactness, the following extension of the KKM result applies in infinite
 	\] 
 	Moreover, the set of such $\theta$ is compact.
 
-	If $R\subseteq M$ is such that:
+	If $C\subseteq M$ is such that:
 	\begin{itemize}
-		\item $c(\Theta)\subseteq R$ and
-		\item There can be no everywhere-ties between members of $R$ and those outside of $R$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in R$ and $m\in M\setminus R$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
-	\end{itemize}then members outside of $R$ must be dominated. 
+		\item $c(\Theta)\subseteq C$ and
+		\item There can be no everywhere-ties between members of $C$ and those outside of $C$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
+		If $r\in C$ and $m\in M\setminus C$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
+	\end{itemize}then members outside of $C$ must be dominated. 
 	
 	If, in addition, \begin{itemize}
-		\item the objects in $R$ cannot be dominated
-	\end{itemize} then $m$ is in $R$ iff it is dominated, and those that are not in $R$ are dominated by something which is not itself dominated. 
+		\item the objects in $C$ cannot be dominated
+	\end{itemize} then $m$ is in $C$ iff it is dominated, and those that are not in $C$ are dominated by something which is not itself dominated. 
 \end{corollary}
 
 Propriety is used to get KKM covering. Importantly, then, we see that it is only needed for finitely-supported probabilities. 
@@ -528,16 +528,16 @@ One version of this theorem is to identify $\Theta$ with a subspace of $M$. This
 	\] 
 	Moreover, the set of such $\theta$ is compact.
 	
-	If $R\subseteq M$ is such that:
+	If $C\subseteq M$ is such that:
 	\begin{itemize}
-		\item $\Theta\subseteq R$ and
-		\item There can be no everywhere-ties between members of $R$ and those outside of $R$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in R$ and $m\in M\setminus R$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
-	\end{itemize}then members outside osf $R$ must be dominated. 
+		\item $\Theta\subseteq C$ and
+		\item There can be no everywhere-ties between members of $C$ and those outside of $C$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
+		If $r\in C$ and $m\in M\setminus C$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
+	\end{itemize}then members outside osf $C$ must be dominated. 
 	
 	If, in addition, \begin{itemize}
-		\item the objects in $R$ cannot be dominated
-	\end{itemize} then $m$ is in $R$ iff it is dominated, and those that are not in $R$ are dominated by something which is not itself dominated. 
+		\item the objects in $C$ cannot be dominated
+	\end{itemize} then $m$ is in $C$ iff it is dominated, and those that are not in $C$ are dominated by something which is not itself dominated. 
 \end{corollary}
 
 \subsection{Version via embedding $\FSP$ in a compact space}
@@ -581,16 +581,16 @@ Another version is where we take $\Theta$ to itself be a compact space including
 	\] 
 	Moreover, the set of such $\theta$ is compact.
 	
-	If $R\subseteq M$ is such that:
+	If $C\subseteq M$ is such that:
 	\begin{itemize}
-		\item $s(\Theta)\subseteq R$ and
-		\item There can be no everywhere-ties between members of $R$ and those outside of $R$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in R$ and $m\in M\setminus R$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
-	\end{itemize}then members outside of $R$ must be dominated. 
+		\item $s(\Theta)\subseteq C$ and
+		\item There can be no everywhere-ties between members of $C$ and those outside of $C$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
+		If $r\in C$ and $m\in M\setminus C$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
+	\end{itemize}then members outside of $C$ must be dominated. 
 	
 	If, in addition, \begin{itemize}
-		\item the objects in $R$ cannot be dominated
-	\end{itemize} then $m$ is in $R$ iff it is dominated, and those that are not in $R$ are dominated by something which is not itself dominated. 
+		\item the objects in $C$ cannot be dominated
+	\end{itemize} then $m$ is in $C$ iff it is dominated, and those that are not in $C$ are dominated by something which is not itself dominated. 
 \end{corollary}
 
 \subsection{Relation to the finite result}
@@ -643,11 +643,11 @@ If $W$ is finite, then this reduces to the special case, putting $\Theta=\FSP$, 
 \begin{corollary}\label{thm:KKM unif dom}
 	Suppose $W$ is a nonempty set, and $\Theta$ is a compact space with $\sigma:\FSP\to \Theta$ continuous on each $\Delta_F$. 
 	
-	Suppose $M$ is a nonempty set with $R\subseteq M$ and $c:\Theta\to R$. 
+	Suppose $M$ is a nonempty set with $C\subseteq M$ and $c:\Theta\to C$. 
 	
 	Suppose we have a loss function $L:M\times W\to K$, where $K$ with $+$ and $0$ a linearly ordered abelian group.\footnote{In fact, much of what we say will apply in other cases, in particular the extended reals, which we deal with in \cref{sec:extended reals}}
 	
-	Suppose $m^*\notin R$.
+	Suppose $m^*\notin C$.
 	\begin{itemize}
 		\item \textbf{Closed} For every $w$ and $k$, \[\{\theta\in\Theta\given L(c(\theta),w)\leq k\}\] is closed. In fact, we only need this for $k=L(m^*,w)-\epsilon$, where $\epsilon$ is chosen in KKM covering assumption.
 		\item \textbf{KKM covering} There is an $\epsilon>0$ such that for every $p\in \FSP$, there is some $w\in\supp(p)$ such that
@@ -761,10 +761,10 @@ and so our KKM-covering condition will be satisfied.
 This is essentially what quasi-strict propriety gives us.
 Quasi strict propriety ($s$ and $E$) could in general be stated as:
 \begin{itemize}
-	\item For all $m^*\in M\setminus R$ and all $\theta\in\Theta$, $D(\theta \,\|\, m^*)>0$.
+	\item For all $m^*\in M\setminus C$ and all $\theta\in\Theta$, $D(\theta \,\|\, m^*)>0$.
 	\item $D(p\,\|\,s(p))=0$ for all $p\in\FSP$.
 \end{itemize}
-This will give our $\epsilon$ bound satisfying the KKM covering condition. We then just also need that $\theta\mapsto L(c(\theta),w)$ is lsc for each $w$, then we have the sets are closed and we have a uniform domination argument for being a member of $R$. 
+This will give our $\epsilon$ bound satisfying the KKM covering condition. We then just also need that $\theta\mapsto L(c(\theta),w)$ is lsc for each $w$, then we have the sets are closed and we have a uniform domination argument for being a member of $C$. 
 
 \paragraph{Approximate optimality of $s(p)$}
 
@@ -784,7 +784,7 @@ We can then set $\epsilon=\frac{\eta}{2}$ and we will have:
 \subsection{Extended-real losses}
 
 
-Suppose $L$ takes values in $\R\cup\{+\infty\}$. As, for example, the log score. 
+Suppose $L$ takes values in $\C\cup\{+\infty\}$. As, for example, the log score. 
 
 This is not an Abelian group, but most of what we said still applies. 
 
@@ -819,12 +819,12 @@ Our different applications are simply identifying particular $M$ and criteria on
 
 Here we are judging credence functions. 
 Fix $W$ and let $\agenda\subseteq W$. 
-$$M=\R^\agenda$$
+$$M=\C^\agenda$$
 
 Alternatively, we might take $\agenda$ to be a set of sentences, with $\llbracket \phi\rrbracket \subseteq W$.
 
 \begin{definition}
-	$p\in \R^{\wp(W)}$ is a finitely additive probability function if \ldots.
+	$p\in \C^{\wp(W)}$ is a finitely additive probability function if \ldots.
 \end{definition}
 \begin{lemma}
 	$\FAP$ is a compact space including $\FSP$, so we will make use of \cref{thm:FAP}
@@ -833,9 +833,9 @@ Alternatively, we might take $\agenda$ to be a set of sentences, with $\llbracke
 There is a natural $s:\FAP\to M$ where $$s(p)(A)=p(\llbracket A\rrbracket)$$
 
 \begin{definition}
-	$c\in \R^\agenda$ is probabilistic if there is a finitely additive probability $p\in \FAP$ such that $c=s(p)$. 
+	$c\in \C^\agenda$ is probabilistic if there is a finitely additive probability $p\in \FAP$ such that $c=s(p)$. 
 	
-	Let $R\subseteq M$ be the collection of probabilistic credence functions, that is $R=s(\FAP)$. 
+	Let $C\subseteq M$ be the collection of probabilistic credence functions, that is $C=s(\FAP)$. 
 \end{definition}
 
 \begin{proposition}
@@ -857,7 +857,7 @@ Williams argues that what we get is a dominance argument for being in the convex
 
 This is right, when the measure has the properties of the $p$-weighted averages being not $p$-dominated. For example, when it is appropriately proper. 
 
-Williams applies this where $M=\R^{Sent}$ too. 
+Williams applies this where $M=\C^{Sent}$ too. 
 But it could also apply where, for example, each sentence obtains two real values, as is argued for in Janda. It works in any Hausdorff topological vector space. 
 
 We get an argument for being in the closure of the convex hull of the omniscint models, which works so long as this is a compact set. 
@@ -875,18 +875,18 @@ To encompass the risk-weighted ones,
 
 \subsection{Bounded gambles}
 
-%$X=\R^{\ell^\infty(\Omega)}$, the class of evaluators $e:\ell^\infty(\Omega)\to\R$. 
+%$X=\C^{\ell^\infty(\Omega)}$, the class of evaluators $e:\ell^\infty(\Omega)\to\C$. 
 %
 %$\sigma(p)=\Exp_p$ is continuous on each $\Delta_F$.
 %
 %
-%\[\closure_X(\{\sigma(\FSP)\})=\{e:\ell^\infty(\Omega)\to \R\given e\text{ is linear, non-negative and }e(\mathbf{1})=1\}\]
+%\[\closure_X(\{\sigma(\FSP)\})=\{e:\ell^\infty(\Omega)\to \C\given e\text{ is linear, non-negative and }e(\mathbf{1})=1\}\]
 
 
-\[\Theta=\{e:\ell^\infty(\Omega)\to \R\given e\text{ is linear, non-negative and }e(\mathbf{1})=1\}\] This is compact. 
+\[\Theta=\{e:\ell^\infty(\Omega)\to \C\given e\text{ is linear, non-negative and }e(\mathbf{1})=1\}\] This is compact. 
 \[\sigma(p)(x)=\Exp_p(x)=\sum_w p(w) x(w)\] $\sigma$ continuous on each $\Delta_F$. 
 
-$M$ consists of $e:\mathcal{V}\to\R$, where $\mathcal{V}\subseteq\ell^\infty(\Omega)$ is a collection of  gambles. $c:\Theta\to M$ is obtained by restrictions. 
+$M$ consists of $e:\mathcal{V}\to\C$, where $\mathcal{V}\subseteq\ell^\infty(\Omega)$ is a collection of  gambles. $c:\Theta\to M$ is obtained by restrictions. 
 
 $e$ is said to be expectational iff $r=c(\theta)$ for some $\theta\in\Theta$. 
 
@@ -994,7 +994,7 @@ So we also know that $r$-proper continuous functions are sufficient for a domina
 %	
 %	For all finitely supported probability functions, there is no model $m$ which is $p$-surely better than $c(p)$. That is, $p$ is not strictly dominated $\underline{on its support}$
 %	
-%	Suppose $\succ_w$ is generated by $\l:\M\times\Omega\to \R\cup\{\infty\}$.
+%	Suppose $\succ_w$ is generated by $\l:\M\times\Omega\to \C\cup\{\infty\}$.
 %	$\l$ is weakly proper on finitely additive probabilities. That is, for every finitely additive probability $p$, $\Exp_p[L(p)]\geq\Exp_p[L(m)]$. 
 %	
 %	That's because this entails that there is some $w\in \supp(p)$ such that $L(p,w)\leq L(m,w)$. 
@@ -1103,7 +1103,7 @@ Some Bregman type stuff involved in the proof. Here we really do use something l
 
 \subsection{Credence functions on any agenda}
 
-Often we are not evaluating credence functions which have an opinion about every possible event. Instead they are defined as $c:\agenda\to\R$, where $\agenda$ is some subset of $\wp(W)$. It could also be not conceived of as events, subsets of $W$, but instead sentences in some language, which are satisfied in some worlds, so describe a subset of $W$.
+Often we are not evaluating credence functions which have an opinion about every possible event. Instead they are defined as $c:\agenda\to\C$, where $\agenda$ is some subset of $\wp(W)$. It could also be not conceived of as events, subsets of $W$, but instead sentences in some language, which are satisfied in some worlds, so describe a subset of $W$.
 
 We now just make the dual role of $P$ clear: they are probabilities over $W$, but what is evaluated are different: credence functions, which have a close connection to probabilities over $W$. 
 
@@ -1142,7 +1142,7 @@ We could also consider non-classical probability functions. Now $W$ are the poss
 
 $v_w\in M$ be an ``omniscent model'' at world $w$. 
 
-Williams applies this where $M=\R^{Sent}$ too. But it could also apply where, for example, each sentence obtains two real values, as is argued for in Janda. It works in any Hausdorff topological vector space. 
+Williams applies this where $M=\C^{Sent}$ too. But it could also apply where, for example, each sentence obtains two real values, as is argued for in Janda. It works in any Hausdorff topological vector space. 
 
 What we're going to get out is a accuracy dominance argument for being in the convex hull of the omniscient models. 
 
@@ -1171,7 +1171,7 @@ This is delicate, however, once $W$ can be infinite, in which case we would only
 \end{proof}
 This is for example obtained by a version of propriety: For every fs $p$, $\Exp_p[L(m)]$ is minimised at $m=s(p)$. 
 
-These omniscent objects need not themselves be in $\R^\mathcal{F}$, so long as they live in a Hausdorff 
+These omniscent objects need not themselves be in $\C^\mathcal{F}$, so long as they live in a Hausdorff 
 
 
 
@@ -1213,7 +1213,7 @@ Estimate function of random variables.
 
 Let $\mathcal{V}$ be a collection of bounded random variables
 
-An estimation function is $e:\mathcal{V}\to \R$. 
+An estimation function is $e:\mathcal{V}\to \C$. 
 
 \newcommand{\Ests}{\mathsf{Ests}}
 $\Ests$ is the collection of estimation functions. 
@@ -1308,9 +1308,9 @@ If instead, we can narrow down to a class of rankings which includes different r
 \subsubsection{Unbounded random variables}
 Estimate function of random variables. 
 
-Let $\mathcal{V}=\R^W$, the collection of all random variables, including unbounded ones. 
+Let $\mathcal{V}=\C^W$, the collection of all random variables, including unbounded ones. 
 
-An estimation function is $e:\mathcal{V}\to \R\cup\{-\infty,+\infty\}$. 
+An estimation function is $e:\mathcal{V}\to \C\cup\{-\infty,+\infty\}$. 
 
 
 $\Ests$ is the collection of estimation functions. 
@@ -1385,7 +1385,7 @@ $P$ is then the space of probabilistic weights over the experts. So, in the theo
 
 Then $M$ is the space over which we have orderings $\succeq_k$ for experts, $k$.
 
-In the chance-dominance result, this is credence functions, some $\R^{Propositions}$ where each proposition is a subset not of the $W$ as in the set of experts, but $\Omega$ now the sample space, or set of ``possible worlds''. 
+In the chance-dominance result, this is credence functions, some $\C^{Propositions}$ where each proposition is a subset not of the $W$ as in the set of experts, but $\Omega$ now the sample space, or set of ``possible worlds''. 
 
 We then need $s:P\to M$. 
 Suppose each $k$ is conceived of already to be a point in $M$, then $P$ can just be the induced point by taking weighted averages. Giving the closure of the convex hull. 
@@ -1520,7 +1520,7 @@ Wald's theorem shows that an option is Bayes iff it is not dominated. However it
 
 \begin{theorem}
 Let $\Omega$ be nonempty, and let
-$\U\colon O\times\Omega\to\mathbb R$
+$\U\colon O\times\Omega\to\mathbb C$
 assign each option a bounded utility profile.
 If $O$ is closed and convex, then $o$ is Bayes iff it is non-dominated.
 \end{theorem}
@@ -1543,7 +1543,7 @@ If $O$ is closed and convex, then $o$ is Bayes iff it is non-dominated.
 \url{https://matthewhr.wordpress.com/wp-content/uploads/2012/09/kkm-theorem.pdf}
 \begin{theorem}[A version of Wald's theorem]
 	Let $\Omega$ be nonempty, and let
-	$\U\colon\mathcal O\times\Omega\to\mathbb R$
+	$\U\colon\mathcal O\times\Omega\to\mathbb C$
 	assign each option a bounded utility profile.
 	Let $P$ be the finitely additive probabilities
 	on $\wp(\Omega)$, equipped with the topology
@@ -1685,7 +1685,7 @@ Suppose we have some setup like this. But we have a set of different orderings.
 %\begin{theorem}
 %	Suppose that $W$ is finite. 
 %	
-%	Fix $m^*\notin R$.
+%	Fix $m^*\notin C$.
 %	
 %	...
 %	
@@ -1699,7 +1699,7 @@ Suppose we have some setup like this. But we have a set of different orderings.
 	
 	Suppose $L$ takes values in a linearly ordered abelian group $(\mathbb{K},+)$. 
 	
-	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
+	Fix $m^*\notin C$. Suppose $s:\FAP\to C$. 
 	
 	Suppose \[\{\theta\given L(m^*,w)\leq L(s(\theta),w)\}\] is closed for each $w\in W$.
 	
@@ -1709,14 +1709,14 @@ Suppose we have some setup like this. But we have a set of different orderings.
 	
 	Then, $m^*$ is at best everywhere-tied with some $s(\theta)$. 
 	
-	If there can be no everywehere-ties between objects in $R$ and outside of $R$, then $m^*$ is weakly dominated. 
+	If there can be no everywehere-ties between objects in $C$ and outside of $C$, then $m^*$ is weakly dominated. 
 \end{theorem}
 
 \begin{theorem}
 	
-	Suppose $L:M\times W\to \mathbb{K}$, which is a linearly ordered abelian group $(\mathbb{K},+)$. Let $R\subseteq M$.
+	Suppose $L:M\times W\to \mathbb{K}$, which is a linearly ordered abelian group $(\mathbb{K},+)$. Let $C\subseteq M$.
 	
-	Fix $m^*\notin R$. Suppose $s:\FAP\to R$. 
+	Fix $m^*\notin C$. Suppose $s:\FAP\to C$. 
 	
 	Suppose \[\theta\mapsto L(s(\theta),w)\] is lower-semi-continuous on $\FAP$ for each $w\in W$. 
 	
@@ -1790,13 +1790,13 @@ Suppose we have some setup like this. But we have a set of different orderings.
 		Suppose $W$ is a nonempty set and $\Theta$ is a compact space
 		with $\sigma:\FSP\to\Theta$ continuous on each $\Delta_F$.
 		
-		Suppose $M$ is a nonempty set with $R\subseteq M$ and
-		$c:\Theta\to R$. Let $L:M\times W\to K$, where $K$ is a
+		Suppose $M$ is a nonempty set with $C\subseteq M$ and
+		$c:\Theta\to C$. Let $L:M\times W\to K$, where $K$ is a
 		partially ordered set equipped with a binary operation $+$
 		and a distinguished element $0$. Assume that
 		$x<x+k$ whenever $k>0$.
 		
-		Fix $m^*\in M\setminus R$. Suppose there is an $\epsilon>0$
+		Fix $m^*\in M\setminus C$. Suppose there is an $\epsilon>0$
 		such that:
 		\begin{itemize}
 			\item \textbf{Closed.} For every $w\in W$, the set
@@ -3315,7 +3315,7 @@ the required worldwise improvement.
 	=
 	\left\{p\in[0,1]^W \given \sum_{w\in W}p(w)=1\right\},
 	\]
-	with its usual topology as a subset of $\R^W$. The support of $p$ is
+	with its usual topology as a subset of $\C^W$. The support of $p$ is
 	$\supp(p)=\{w\in W\given p(w)>0\}$. For each nonempty $F\subseteq W$,
 	the probabilities with support contained in $F$ form the face
 	$\Delta_F$ of $\Delta_W$.
@@ -3367,16 +3367,16 @@ the required worldwise improvement.
 	\paragraph{From comparison to dominance.}
 	The theorem gives, for each $m\in M$, a model in $s(\Delta_W)$
 	that is at least as good as $m$ at every world. Suppose
-	$s(\Delta_W)\subseteq R\subseteq M$. If, for each $r\in R$ and
-	$m\in M\setminus R$, being at least as good as $m$ at every world
+	$s(\Delta_W)\subseteq C\subseteq M$. If, for each $r\in C$ and
+	$m\in M\setminus C$, being at least as good as $m$ at every world
 	entails being strictly better at some world, then every model
-	outside $R$ is dominated by a model in $R$. Here $\succ_w$ is the
+	outside $C$ is dominated by a model in $C$. Here $\succ_w$ is the
 	strict part of $\succeq_w$. One sufficient condition is that
-	$r\succeq_w m$ implies $r\succ_w m$ whenever $r\in R$ and
-	$m\notin R$.
+	$r\succeq_w m$ implies $r\succ_w m$ whenever $r\in C$ and
+	$m\notin C$.
 	
-	If every model in $R$ is itself undominated, then $R$ is exactly
-	the set of undominated models, and every model outside $R$ is
+	If every model in $C$ is itself undominated, then $C$ is exactly
+	the set of undominated models, and every model outside $C$ is
 	dominated by an undominated model.
 	
 	\subsection{Arbitrary sets of worlds}
