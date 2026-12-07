@@ -722,8 +722,9 @@ Define \[H(\theta):=\inf_{m\in M} E_\theta[L(m)]\]
 
 When $L$ is a proper scoring rule, $H$ is the generalised entropy. We will assume that it is always finite. 
 
-Define the divergence, or the excess risk of reporting $m$ according to $\theta$ as:
+The excess loss that $\theta$ anticipates by having $m$ instead of its preferred option is given by:
 \[D(\theta \,\|\, m)=E_\theta[L(m)]-H(\theta)\]
+Note that the two arguments of $D$ are of different types: the first is a probability, the second is a model. In the special case where we are evaluating probability models themselves, and using a proper scoring rule, $D$ is the assoicated divergence. 
 
 That is, 
 \[D(\theta \,\|\, m)=\sup_{m'\in M}(E_\theta[L(m)]-E_\theta[L(m')])\]
