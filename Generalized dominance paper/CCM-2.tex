@@ -177,9 +177,49 @@ the conclusion of the theorem says that for every model there is some special ki
 
 \begin{corollary}
 	Suppose $W$ is a finite nonempty set.
+	Suppose $M$ is a nonempty set and $\succeq_w$ be a comparative relation on $M$ for each $w\in W$.
 	
-	Suppose $M$ is a nonempty set and $s:\Delta_W\to M$.
+	Let	
+	$s:\Delta_W\to \C\subseteq M$.
+	If
+	\begin{itemize}
+		\item \textbf{Closed.} For every $w\in W$,
+		\[
+		\{p\in\Delta_W\given s(p)\succeq_w m^*\}
+		\]
+		is closed in $\Delta_W$.
+		
+		\item \textbf{KKM covering.} For every $p\in\Delta_W$, there is some $w\in\supp(p)$ such that
+		\[
+		s(p)\succeq_w m^*.
+		\]
+		
+		\item \textbf{$m^*$ is not equivalent to a member of $\C$.}
+		For every $c\in\C$, there is some
+		$w\in W$ such that $$c\not\sim_w m^*.$$
+	\end{itemize}
+	
+	Then there is some $p\in\Delta_W$ which weakly dominates $m^*$:
+	\[
+	s(p)\succeq_w m^*
+	\text{ for every }w\in W.
+	\]
+	Moreover, the set of such $p$ is compact.
+	
+	If this holds for all $m\in M\setminus \C$ and, in addition,
+	\begin{itemize}
+		\item Every $c\in \C$ is not dominated
+	\end{itemize}
+	then $m$ is in $\C$ iff it is undominated, and those that are
+	not in $\C$ are dominated by something which is undominated.
+\end{corollary}
+
+\begin{corollary}
+	Suppose $W$ is a finite nonempty set.
+	
+	Suppose $M$ is a nonempty set.
 	Let $\succeq_w$ be a comparative relation on $M$ for each $w\in W$.
+	
 	
 	If
 	\begin{itemize}
@@ -205,12 +245,8 @@ the conclusion of the theorem says that for every model there is some special ki
 	If $\C\subseteq M$ is such that
 	\begin{itemize}
 		\item $s(\Delta_W)\subseteq \C$ and
-		\item There can be no everywhere-ties between members of $\C$
-		and those outside of $\C$:\footnote{This is like the quasi
-			propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in \C$ and $m\in M\setminus \C$, and for all $w$
-		$m\succeq_w r$, then there is some $w$ such that
-		$r\not\succeq_w m$.
+		\item There can be no everywhere-ties between members of $\C$ and those outside of $\C$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
+If $c\in \C$ and $m\in M\setminus \C$, and for all $w$ $m\succeq_w c$, then there is some $w$ such that $c\not\succeq_w m$.
 	\end{itemize}
 	then members outside of $\C$ must be dominated.
 	
@@ -469,7 +505,7 @@ Using compactness, the following extension of the KKM result applies in infinite
 	\begin{itemize}
 		\item $c(\Theta)\subseteq \C$ and
 		\item There can be no everywhere-ties between members of $\C$ and those outside of $\C$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in \C$ and $m\in M\setminus \C$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
+If $c\in \C$ and $m\in M\setminus \C$, and for all $w$ $m\succeq_w c$, then there is some $w$ such that $c\not\succeq_w m$.
 	\end{itemize}then members outside of $\C$ must be dominated. 
 	
 	If, in addition, \begin{itemize}
@@ -532,7 +568,7 @@ One version of this theorem is to identify $\Theta$ with a subspace of $M$. This
 	\begin{itemize}
 		\item $\Theta\subseteq \C$ and
 		\item There can be no everywhere-ties between members of $\C$ and those outside of $\C$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in \C$ and $m\in M\setminus \C$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
+If $c\in \C$ and $m\in M\setminus \C$, and for all $w$ $m\succeq_w c$, then there is some $w$ such that $c\not\succeq_w m$.
 	\end{itemize}then members outside osf $\C$ must be dominated. 
 	
 	If, in addition, \begin{itemize}
@@ -585,7 +621,7 @@ Another version is where we take $\Theta$ to itself be a compact space including
 	\begin{itemize}
 		\item $s(\Theta)\subseteq \C$ and
 		\item There can be no everywhere-ties between members of $\C$ and those outside of $\C$:\footnote{This is like the quasi propriety type weakening of Pruss, or is it Nielson?} \\
-		If $r\in \C$ and $m\in M\setminus \C$, and for all $w$ $m\succeq_w r$, then there is some $w$ such that $r\not\succeq_w m$.
+		If $c\in \C$ and $m\in M\setminus \C$, and for all $w$ $m\succeq_w c$, then there is some $w$ such that $c\not\succeq_w m$.
 	\end{itemize}then members outside of $\C$ must be dominated. 
 	
 	If, in addition, \begin{itemize}
