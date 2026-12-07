@@ -806,18 +806,12 @@ Quasi strict propriety (depending on the selection $s$ and evaluation $E$) could
 \end{itemize}
 This will give our $\epsilon$ bound satisfying the KKM covering condition. We then just also need that $\theta\mapsto L(c(\theta),w)$ is lsc for each $w$, then we have the sets are closed and we have a uniform domination argument against any member outside of $\C$. 
 
-These assumptions entail that any $s(p)$ is not uniformly dominated (otherwise $D(p\,\|\,s(p))>0$), it might, however, be weakly dominated, or even strictly dominated, so long as that doesn't affect $\theta$'s estimation of its loss. 
+These assumptions entail that any $s(p)$ is not uniformly dominated (otherwise $D(p\,\|\,s(p))>0$), it might, however, be weakly dominated, or even strictly dominated, so long as that doesn't affect $p$'s estimation of its loss. 
 
-By our weak-KKM discussion, we know that there is some $c(\theta)\succeq s(p)$, could this $c(\theta)$ weakly dominate $s(p)$? This is compatible with 
+By our weak-KKM discussion, we know that if $s(p)$ is weakly dominated, it is weakly dominated by some $c(\theta)$. This is compatible with $s(p)$ being Bayes for $p$, if $E_p[L(s(p))]=E_p[L(c(\theta))]$. 
+This is ruled out by strict propriety. 
 
-Strict proprity itself gives us something stronger: $D(p\,\|\,c(\theta))>0$ for all $\theta\neq p$. 
- \begin{align}
- 	&D(p\,\|\,c(\theta))> 0=D(p\,\|\,s(p))\\
-	\text{so }&E_p[L(c(\theta))]> E_p[L(s(p))]
-\end{align}
-so $c(\theta)$ cannot even be a weak dominator of $s(p)$. 
-
-\paragraph{Approximate optimality of $s(p)$}
+\subsubsection{Approximate optimality of $s(p)$}
 
 For the conditionalisation result in order for our selection of $s(p)$ to be continuous, we cannot pick $s(p)$ to be Bayes for $p$. The selection of $s$ is not a philosohically motivated one, but is simply part of the proof. 
 So we do not in general have that $D(p\,\|\,s(p))=0$. 
