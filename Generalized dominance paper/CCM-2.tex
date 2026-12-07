@@ -745,8 +745,8 @@ That is, those which are not Bayes for any probability, including those which ar
 If for each $L(m)$ we have $\theta\mapsto E_\theta(L(m))$ being continuous, (as for example holds when $L(m)$ is bounded and $V$ is expectation) then 
 \[D(\theta \,\|\, m^*)=\sup_{m\in M}(E_\theta[L(m^*)]-E_\theta[L(m)])\]
 is lower semicontinuous as a function of $\theta$, as it is the supremum of a set of continuous functions. 
-It therefore attains a minimum on $\Theta$ compact. We can then let $\eta$ be this minimum. 
-
+It therefore attains a minimum on $\Theta$ compact. We can then let $\eta$ be this minimum: 
+\[\eta:=\inf_{\theta\in\Theta} D(\theta\,\|\, m^*)>0\]
 This will ensure that \[D(p\,\|\,m^*)\geq \eta>0\text{ for all $p\in\FSP$.}\]
 
 
@@ -772,14 +772,14 @@ For the conditionalisation result in order for our selection of $s(p)$ to be con
 So we do not in general have that $D(p\,\|\,s(p))=0$. 
 
 However, we can choose $s(p)$ so that there is arbitrarily small uniform bound on $D(p\,\|\,s(p))$. 
-We will be able to choose it so that $D(p\,\|\,s(p))\leq\frac{\eta}{2}$ for all $p\in\FSP$.
+We will be able to choose it so that $D(p\,\|\,s(p))\leq\frac{\eta}{2}$ for all $p\in\FSP$, where $\eta$ was the minimiser of $D(\theta\,\|\,m^*)$: \[\eta=\inf_{\theta\in\Theta} D(\theta\,\|\, m^*)>0\]
 
 We can then set $\epsilon=\frac{\eta}{2}$ and we will have:
 \begin{align}
 	D(p\,\|\,m^*)-D(p\,\|\,s(p))\geq \eta-\frac{\eta}{2}=\epsilon>0
 \end{align}
 
-
+For conditionalisation, there are plans which are not conditionalisation plans and which are weakly dominated, but are not strictly dominated. They are Bayes for probabilities but treat the probability 0 matters in silly ways. 
 
 \subsection{Extended-real losses}
 
