@@ -2,10 +2,11 @@
 \usepackage[a4paper,margin=27mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
-\usepackage{xcolor}
-\newcommand{\chg}[1]{{\color{red}#1}}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[font=small,labelfont=bf]{caption}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={Coherence and Dominance for Desirable Gambles}}
+\hypersetup{pdftitle={Coherence and dominance for desirable gambles}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -13,29 +14,37 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newenvironment{axiom}[1]{\par\medskip\noindent\textbf{#1.}\ \itshape}{\par\medskip}
+\newenvironment{axiom}[1]{\par\medskip\noindent\textbf{#1.}\ \itshape}{\par\smallskip}
 
 \newcommand{\M}{\mathcal M}
 \newcommand{\C}{\mathcal C}
 \newcommand{\U}{\mathcal U}
-\newcommand{\T}{\mathcal T}
 \newcommand{\F}{\mathcal F}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Ch}{\operatorname{Ch}}
+\usepackage{xcolor}
+\newcommand{\chg}[1]{{\leavevmode\color{red}#1}}
 \newcommand{\Lf}{\mathfrak L}
-\newcommand{\one}{\mathbf 1}
 \newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
 \newcommand{\interior}{\operatorname{int}}
 \newcommand{\bd}{\partial}
 \newcommand{\cl}{\operatorname{cl}}
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sort}{\operatorname{sort}}
 \newcommand{\sat}{\operatorname{sat}}
+\newcommand{\lE}{\underline{E}}
 \newcommand{\conf}{\times}
 \setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
 
-\title{Coherence and Dominance for Desirable Gambles}
-\author{Jason Konek}
+\title{Coherence and dominance for desirable gambles}
+\author{Jason Konek\\[2pt]\small Department of Philosophy, University of Bristol, Bristol, UK}
 \date{}
 
 \begin{document}
@@ -43,420 +52,797 @@
 
 % Abstract reserved for the author.
 
-\section{Setting}\label{sec:setting}
+\section{The question and the answer}\label{sec:intro}
 
-Throughout, $\Omega\coloneqq\{1,\dots,n\}$ with $n\ge2$. Gambles are elements of $\R^n$; $g\le h$ is the coordinatewise order, $E_+\coloneqq\{g:g\ge0\}$, $\one\coloneqq(1,\dots,1)$, $e_i$ is the $i$-th unit vector, and $\Delta\coloneqq\{p\in E_+:\one\cdot p=1\}$ with relative interior $\interior\Delta$ and relative boundary $\bd\Delta$. $u\coloneqq\one/n$. For $p\in\Delta$, $\supp p\coloneqq\{i:p_i>0\}$. For $k\in\Omega$, $R_k:\R^n\to\R^n$ reverses the sign of the $k$-th coordinate.
+Dominance arguments defend coherence norms by showing that every model that violates the norm is beaten, at every possible world, by a model that satisfies it. De Finetti's argument for probabilism is the classic example \cite{deFinetti1974}, and accuracy-dominance arguments extend it to other norms \cite{Joyce2009,Predd2009,SSK2009,Pettigrew2016,Nielsen2023}. These arguments measure performance by a numerical loss function with strong structural properties, such as additivity, continuity and propriety, and it is often unclear which of those properties the argument really needs \cite{Pettigrew2022,KonekGR}. In \cite{KonekGR} we isolated a common core: a selection argument based on the Knaster--Kuratowski--Mazurkiewicz (KKM) lemma, which needs no numerical loss at all.
 
-$\mu$ is a finite Borel measure on $\R^n$ with the same null sets as Lebesgue measure; \emph{null} means $\mu$-null. $\gamma$ is the standard Gaussian probability measure on $\R^n$. It has the same null sets as $\mu$ and is invariant under every $R_k$. \chg{\emph{Measurable} means Lebesgue measurable; $\mu$ and $\gamma$ denote the completions of the given measures, which are defined on the Lebesgue $\sigma$-algebra.}
+This paper applies that core to sets of desirable gambles \cite{Walley1991}, without any numerical score. A gamble $f$ assigns a real number to each of finitely many worlds. It represents every binary decision problem with options $g$ and $h$ such that $f=g-h$; we call these the problems represented by $f$. A set of desirable gambles, or \emph{model}, gives advice on these problems. If it judges $f$ desirable but not $-f$, it favours $g$; if it judges $-f$ desirable but not $f$, it favours $h$; if it judges neither desirable, it is silent; and if it judges both desirable, it is confused, favouring each option over the other. At a given world, the advice on a problem is correct, wrong, silent or confused. We compare models world by world by the quality of this guidance, and we constrain the comparisons only by qualitative principles.
 
-\begin{definition}[Coherence]\label{def:coherence}
-$D\subseteq\R^n$ is \emph{coherent} if (C1) $E_+\setminus\{0\}\subseteq D$; (C2) $g\notin D$ whenever $g\le0$; (C3) $\lambda g\in D$ whenever $g\in D$ and $\lambda>0$; (C4) $g+h\in D$ whenever $g,h\in D$. The \emph{credal set} of a coherent $D$ is $M_D\coloneqq\{q\in\Delta:q\cdot g\ge0\text{ for all }g\in D\}$. For $K\subseteq\Delta$ nonempty and compact, $D_K\coloneqq\{g:\min_{q\in K}q\cdot g>0\}\cup(E_+\setminus\{0\})$; $D_p\coloneqq D_{\{p\}}$.
+What should such an argument show? A model is \emph{dominated} under a ranking if some other model is at least as good at every world and strictly better at some world. Call a ranking \emph{admissible} if it meets the requirements we argue for below; Section~\ref{sec:coherence} collects the admissible rankings in a class $\Lf$. The target is incoherence: every incoherent model should be dominated under every admissible ranking. But that is only half of a defence of coherence. If some coherent model were dominated under every admissible ranking, the same reasoning would condemn it too, and the argument would support a norm stronger than coherence. So every coherent model must also survive, that is, be undominated, under at least one admissible ranking. Together the two halves say that the coherent models are exactly the models that are undominated under some admissible ranking. This is a complete-class theorem in the sense of statistical decision theory \cite{Wald1950}.
+
+We prove such a theorem for finitely many worlds. The paper has four main results.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Every model is weakly beaten by a candidate} (Theorem~\ref{thm:main}(a)). Suppose a ranking satisfies five qualitative axioms, and a family of coherent candidates, one for each probability on the worlds and each ignoring the worlds to which its probability gives zero, is undominated and has closed comparisons. Then every model has a candidate that is at least as good as it at every world.
+\item \emph{Excluding ties gives dominance} (Theorem~\ref{thm:main}(b,c), Corollary~\ref{cor:ties}). If no incoherent model is tied at every world with a candidate, every incoherent model is dominated by a candidate. If every model tied at every world with a candidate is a candidate, the undominated models are exactly the candidates. Neither tie condition follows from the assumptions of (1), and each is necessary for its conclusion.
+\item \emph{The conditions can be met} (Theorem~\ref{thm:existence}). For every coherent model there are a ranking satisfying the axioms and strict Guidance, and a candidate family containing that model, that meet all the conditions in (1) and (2).
+\item \emph{Coherence is undominatedness under some admissible ranking} (Corollary~\ref{cor:coherence}).
+\end{enumerate}
+
+What is new is twofold: qualitative principles for comparing the guidance of sets of desirable gambles under which the selection argument of \cite{KonekGR} runs, and a proof that these principles, together with protection and tie exclusion, can be met for every coherent model. Guidance compares statuses gamble by gamble and never adds them up; no axiom involves a sum, a score or a limit; and the only continuity requirement is closedness along the candidates. Two qualifications are in order. First, models are compared up to Lebesgue-null sets of gambles, so a reference measure enters the axioms, though only through its null sets. Second, up to null sets a coherent model is determined by its credal set (Lemma~\ref{lem:credal}), so the theory does not distinguish coherent sets of desirable gambles that have the same credal set.
+
+Section~\ref{sec:models} introduces models and their advice, Section~\ref{sec:guidance} the axioms, Section~\ref{sec:dominance} the dominance argument, Section~\ref{sec:existence} the existence results, and Section~\ref{sec:beyond} infinitely many worlds. All proofs are in the appendices.
+
+\section{Models as advice}\label{sec:models}
+
+\subsection{Gambles and decision problems}
+
+Let $\Omega$ be a finite set of $n\ge2$ \emph{worlds}. A \emph{gamble} is a function $f:\Omega\to\R$; the gambles form the space $\R^\Omega$. Suppose we must choose between two options $g$ and $h$, each yielding a real-valued reward at each world. The gamble $f=g-h$ records how much better $g$ is than $h$ at each world: $g$ is better at $\omega$ if $f(\omega)>0$ and worse if $f(\omega)<0$. Many decision problems have the same difference, and $f$ represents all of them; we never need to know $g$ and $h$ separately. We write $f\ge0$ if $f$ is nowhere negative, $f\le0$ if $-f\ge0$, and $f>0$ if $f$ is positive at every world.
+
+\subsection{Models and their responses}
+
+A model is a set $m$ of gambles: the gambles it judges desirable. To judge $f=g-h$ desirable is to favour $g$ over $h$ in the problems represented by $f$. Since $-f=h-g$ represents the same problems with the options swapped, the model's advice on these problems is fixed by its judgements about $f$ and $-f$ together. There are four cases. A model that judges $f$ desirable but not $-f$ favours $g$. A model that judges $-f$ desirable but not $f$ favours $h$. A model that judges neither desirable is \emph{silent}: it gives no advice. A model that judges both desirable is \emph{confused}: it favours $g$ over $h$ and also $h$ over $g$. We record the four cases by a \emph{response}:
+\[
+\begin{array}{c|cccc}
+r_m(f)&1&-1&0&\conf\\ \hline
+ f\in m&\text{yes}&\text{no}&\text{no}&\text{yes}\\
+-f\in m&\text{no}&\text{yes}&\text{no}&\text{yes}
+\end{array}
+\]
+Putting $-\conf\coloneqq\conf$, we have $r_m(-f)=-r_m(f)$.
+
+We compare models by how they treat almost all gambles, and ignore negligible sets of gambles. A set of gambles is \emph{null} if it has Lebesgue measure zero in $\R^\Omega$; \emph{almost every} means outside a null set; \emph{measurable} means Lebesgue measurable.
+
+\begin{definition}\label{def:models}
+A \emph{model} is a measurable set $m\subseteq\R^\Omega$. Two models that differ by a null set are identified, and $\M$ is the set of models. A model is \emph{unconfused} if $r_m(f)\neq\conf$ for almost every $f$.
 \end{definition}
+
+Since $f\mapsto-f$ maps null sets to null sets, changing a model on a null set changes its responses only on a null set. Conversely, every measurable map $r$ from $\R^\Omega\setminus\{0\}$ to $\{1,0,-1,\conf\}$ with $r(-f)=-r(f)$ is the response of the model $\{f:r(f)\in\{1,\conf\}\}$. So a model may be specified by its responses, up to null sets.
+
+\subsection{The quality of advice at a world}
+
+Whether advice is good depends on the world. If $f(\omega)>0$, then $g$ is better than $h$ at $\omega$, so favouring $g$ is correct there and favouring $h$ is wrong; if $f(\omega)<0$, it is the other way round.
+
+\begin{definition}\label{def:status}
+Let $\omega$ be a world and $f$ a gamble with $f(\omega)\neq0$. The \emph{status} of $m$ at $f$ at $\omega$ is $\sigma_\omega(m,f)\coloneqq\conf$ if $r_m(f)=\conf$, and $\sigma_\omega(m,f)\coloneqq\sgn(f(\omega))\,r_m(f)$ otherwise. Thus $1$ is \emph{correct}, $0$ \emph{silent}, $-1$ \emph{wrong} and $\conf$ \emph{confused}. Statuses are ordered by
+\[
+\conf<-1<0<1 .
+\]
+\end{definition}
+
+The numerical labels only record the order: the axioms never add statuses up, and no payoff is attached to any status, silence and confusion included. Since $\sigma_\omega(m,-f)=\sigma_\omega(m,f)$, a status evaluates the advice on the decision problems represented by $f$, not a judgement about a single gamble. The order ranks confusion lowest: a confused model favours each option over the other, so it gives no advice that could be followed. The gambles with $f(\omega)=0$ form a null set, so statuses are defined almost everywhere.
+
+\begin{example}\label{ex:cone}
+Let $\Omega=\{\omega_1,\omega_2\}$, so that a gamble is a point $(f(\omega_1),f(\omega_2))$ of the plane. Let $m$ judge desirable exactly the gambles whose direction lies strictly between $60^\circ$ and $200^\circ$, measured anticlockwise from the positive $f(\omega_1)$-axis (Figure~\ref{fig:cone}, left). The negatives of these gambles form the cone from $240^\circ$ to $20^\circ$, which does not meet $m$; so $m$ is unconfused. It responds $1$ on its own cone, $-1$ on the opposite cone, and $0$ on the two remaining cones, from $20^\circ$ to $60^\circ$ and from $200^\circ$ to $240^\circ$. The gamble $f=(-1,0.2)$ is judged desirable: in the problems it represents, $m$ favours the option that is worse at $\omega_1$ and better at $\omega_2$. So its status is wrong at $\omega_1$ and correct at $\omega_2$. The gamble $(1,0.2)$ is not judged desirable, but its negative is: the response is $-1$, and the status is wrong at both worlds.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\begin{scope}
+ \fill[blue!22] (0,0) -- (60:1.6) arc (60:200:1.6) -- cycle;
+ \fill[red!18] (0,0) -- (240:1.6) arc (240:380:1.6) -- cycle;
+ \draw[->] (-1.8,0) -- (1.8,0) node[right] {\small $f(\omega_1)$};
+ \draw[->] (0,-1.8) -- (0,1.8) node[above] {\small $f(\omega_2)$};
+ \node at (130:1.05) {\small $1$};
+ \node at (310:1.05) {\small $-1$};
+ \node at (40:1.25) {\small $0$};
+ \node at (220:1.25) {\small $0$};
+ \fill (-1.2,0.24) circle (1.3pt) node[above left=-1pt] {\scriptsize $(-1,0.2)$};
+ \fill (1.2,0.24) circle (1.3pt) node[above right=-1pt] {\scriptsize $(1,0.2)$};
+ \node at (0,-2.15) {\small $m$};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+ \fill[blue!22] (0,0) -- (-20:1.6) arc (-20:120:1.6) -- cycle;
+ \fill[red!18] (0,0) -- (160:1.6) arc (160:300:1.6) -- cycle;
+ \draw[->] (-1.8,0) -- (1.8,0) node[right] {\small $f(\omega_1)$};
+ \draw[->] (0,-1.8) -- (0,1.8) node[above] {\small $f(\omega_2)$};
+ \node at (50:1.05) {\small $1$};
+ \node at (230:1.05) {\small $-1$};
+ \node at (140:1.25) {\small $0$};
+ \node at (320:1.25) {\small $0$};
+ \fill (-1.2,0.24) circle (1.3pt) node[above left=-1pt] {\scriptsize $(-1,0.2)$};
+ \fill (1.2,0.24) circle (1.3pt) node[above right=-1pt] {\scriptsize $(1,0.2)$};
+ \node at (0,-2.15) {\small $\sort_1m$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the responses of the model $m$ of Example~\ref{ex:cone}. Right: the responses of its sorting in $\omega_1$ (Example~\ref{ex:sort}), which exchanges the responses to $(-1,0.2)$ and $(1,0.2)$.}
+\label{fig:cone}
+\end{figure}
+
+\subsection{Coherence}
+
+\begin{definition}\label{def:coherence}
+A set $D\subseteq\R^\Omega$ of gambles is \emph{coherent} if
+\begin{enumerate}[label=(C\arabic*),leftmargin=3em]
+\item it contains every nonzero gamble $f\ge0$;
+\item it contains no gamble $f\le0$;
+\item it contains $\lambda f$ whenever it contains $f$ and $\lambda>0$;
+\item it contains $f+f'$ whenever it contains $f$ and $f'$.
+\end{enumerate}
+\end{definition}
+
+(C1) and (C2) say that a coherent set favours an option that is never worse and sometimes better, and never favours an option that is never better. (C3) and (C4) make its judgements consistent across problems.
+
+The standard examples come from sets of probabilities. A \emph{probability} on $\Omega$ is a function $p:\Omega\to[0,1]$ with $\sum_\omega p(\omega)=1$. The probabilities form the simplex $\Delta$, with the Euclidean topology, relative interior $\interior\Delta$ and relative boundary $\bd\Delta$. We write $\supp p\coloneqq\{\omega:p(\omega)>0\}$, $E_pf\coloneqq\sum_\omega p(\omega)f(\omega)$, $\delta_\omega$ for the point mass at $\omega$, and $u$ for the uniform probability. For a nonempty compact $K\subseteq\Delta$, let $\lE_Kf\coloneqq\min_{q\in K}E_qf$ and
+\[
+D_K\coloneqq\{f:\lE_Kf>0\}\cup\{f\neq0:f\ge0\},\qquad D_p\coloneqq D_{\{p\}}.
+\]
+$D_K$ judges $f$ desirable if every probability in $K$ gives $f$ positive expectation, or if $f$ is nonzero and nowhere negative. The \emph{credal set} of a coherent $D$ is $M_D\coloneqq\{q\in\Delta:E_qf\ge0\text{ for all }f\in D\}$.
 
 \begin{lemma}\label{lem:credal}
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item For $K\subseteq\Delta$ nonempty and compact, $D_K$ is coherent.
-\item For coherent $D$, $M_D$ is nonempty, closed and convex, and $D\triangle D_{M_D}$ is null.
+\item For every nonempty compact $K\subseteq\Delta$, $D_K$ is coherent.
+\item For every coherent $D$, the credal set $M_D$ is nonempty, closed and convex, and $D$ and $D_{M_D}$ differ by a null set. In particular, every coherent set is measurable.
 \end{enumerate}
 \end{lemma}
-\begin{proof}
-(a) (C1) and (C3) are immediate. (C2): $g\le0$ gives $q\cdot g\le0$ for $q\in K$, and $g\notin E_+\setminus\{0\}$. (C4): $h_K(g)\coloneqq\min_{q\in K}q\cdot g$ is superadditive, and $h_K\ge0$ on $E_+$.
 
-(b) $\cl D$ is a closed convex cone containing $E_+$. It misses the open set $\{g<0\}$, since a point of $\cl D$ with all coordinates negative would be approached by points of $D$ with the same property, contrary to (C2). Its dual cone $D^\ast\coloneqq\{q:q\cdot g\ge0\ \forall g\in D\}$ lies in $E_+$ and is not $\{0\}$\chg{, since a closed convex cone other than $\R^n$ has a nonzero dual}, so $D^\ast$ is the cone over $M_D\neq\varnothing$, and $M_D$ is closed and convex. By bipolarity $\cl D=\{g:\min_{q\in M_D}q\cdot g\ge0\}$, so $\interior\cl D=\{g:\min_{q\in M_D}q\cdot g>0\}$. As $D$ is convex with nonempty interior, $\interior\cl D=\interior D\subseteq D\subseteq\cl D$. Since $E_+\subseteq\cl D$, both $D$ and $D_{M_D}$ lie between $\interior\cl D$ and $\cl D$, and $\bd\cl D$ is null, being the boundary of a convex set. \chg{(In particular every coherent set is Lebesgue measurable, although it need not be Borel.)}
-\end{proof}
+We call a model \emph{coherent} if it agrees with a coherent set up to a null set, and write $\C$ for the set of coherent models. By Lemma~\ref{lem:credal}, these are exactly the models $D_M$ of nonempty closed convex sets $M\subseteq\Delta$, up to null sets.
 
-\begin{definition}[Models and responses]\label{def:models}
-A \emph{model} is a measurable $X\subseteq\R^n$, models being identified when their symmetric difference is null; $\M$ is the set of models. A model is \emph{almost coherent} if it is identified with a coherent set; $\C\subseteq\M$ is the set of almost coherent models. The \emph{response} of $X$ at $f\in\R^n\setminus\{0\}$ is
-\[
-r_X(f)\coloneqq\begin{cases}+&f\in X,\ -f\notin X,\\-&f\notin X,\ -f\in X,\\0&f\notin X,\ -f\notin X,\\\conf&f\in X,\ -f\in X.\end{cases}
-\]
-We identify $+,0,-$ with $1,0,-1$, order them by $-1<0<1$, and put $-\conf\coloneqq\conf$; then $r_X(-f)=-r_X(f)$. $X$ is \emph{unconfused} if $r_X\neq\conf$ a.e., \emph{regular} if $r_X=+$ a.e.\ on $\{f>0\}$, and \emph{$k$-blind} if $r_X(R_kf)=r_X(f)$ for a.e.\ $f$. The \emph{change set} of $X,Y$ is $C(X,Y)\coloneqq\{f:r_X(f)\neq r_Y(f)\}$, and $d(X,Y)\coloneqq\mu(C(X,Y))$. $C(X,Y)$ is null iff $X=Y$ in $\M$, so $d$ is a metric on $\M$. \chg{Conversely, every measurable $r:\R^n\setminus\{0\}\to\{1,0,-1,\conf\}$ with $r(-f)=-r(f)$ is the response of the model $\{f:r(f)\in\{1,\conf\}\}$; models are specified by their responses, up to null sets.}
+Two properties of coherent models will matter. A model is \emph{regular} if it favours $g$ over $h$ whenever $g$ is better than $h$ at every world, that is, if $r_m(f)=1$ for almost every $f>0$. Every coherent model is regular, by (C1) and (C2), and unconfused, since $f,-f\in D$ would give $0\in D$ by (C4), contrary to (C2). The model $m$ of Example~\ref{ex:cone} is not regular, since $(1,0.2)>0$ but $m$ favours its negative; so it is not coherent.
+
+\subsection{Rankings and dominance}
+
+\begin{definition}\label{def:rankings}
+A \emph{ranking} is a family $L=(\preceq_\omega)_{\omega\in\Omega}$ of relations on $\M$. Read $m\preceq_\omega m'$ as: $m$ is at least as good as $m'$ at $\omega$. Write $m\prec_\omega m'$ if $m\preceq_\omega m'$ and not $m'\preceq_\omega m$, and $m\sim_\omega m'$ (\emph{tied at $\omega$}) if both comparisons hold. Two models are \emph{equivalent} if they are tied at every world. A model $m'$ \emph{dominates} $m$ if $m'\preceq_\omega m$ at every world and $m\not\preceq_\omega m'$ at some world. $\U_L$ is the set of models that are undominated under $L$.
 \end{definition}
 
-\begin{definition}[Status]\label{def:status}
-For $i\in\Omega$ and $f$ with $f_i\neq0$, the \emph{status} of $X$ at $f$ at world $i$ is $\sigma_i(X,f)\coloneqq\conf$ if $r_X(f)=\conf$ and $\sigma_i(X,f)\coloneqq\sgn(f_i)\,r_X(f)\in\{1,0,-1\}$ otherwise: $1$ is \emph{correct}, $0$ \emph{silent}, $-1$ \emph{wrong}, $\conf$ \emph{confused}. Statuses are ordered by $\conf<-1<0<1$. Note $\sigma_i(X,-f)=\sigma_i(X,f)$.
-\end{definition}
+\section{Comparing guidance}\label{sec:guidance}
 
-\begin{definition}[Rankings and dominance]\label{def:rankings}
-A \emph{ranking} is a family $L=(\preceq_i)_{i\in\Omega}$ of binary relations on $\M$; $X\preceq_iY$ reads ``$X$ is at least as good as $Y$ at $i$''. $X\prec_iY$ means $X\preceq_iY$ and $Y\not\preceq_iX$; $X\sim_iY$ means $X\preceq_iY$ and $Y\preceq_iX$. $X$ \emph{dominates} $Y$ if $X\preceq_iY$ for every $i$ and $Y\not\preceq_jX$ for some $j$. $\U_L$ is the set of models dominated by no model.
-\end{definition}
-
-\begin{definition}[KKM-selection {\cite{KonekGR}}]\label{def:selection}
-Let $L$ be a ranking and $X\in\M$. A \emph{KKM-selection} for $X$ is a map $s:\Delta\to\M$ together with closed sets $A_1,\dots,A_n\subseteq\Delta$ such that
-\begin{enumerate}[label=(S\arabic*),leftmargin=3em]
-\item $s(p)\preceq_iX$ for every $i$ and every $p\in A_i$;
-\item every $p\in\Delta$ lies in $A_i$ for some $i\in\supp p$;
-\item for every $p\in\bigcap_iA_i$ there is $j$ with $X\not\preceq_js(p)$.
-\end{enumerate}
-\end{definition}
-
-\begin{theorem}\label{thm:selection}
-\chg{\textup{\cite{KonekGR}}} If $(s,(A_i))$ is a KKM-selection for $X$, then $\bigcap_iA_i\neq\varnothing$ and $s(p)$ dominates $X$ for every $p\in\bigcap_iA_i$.
-\end{theorem}
-\begin{proof}
-By (S2), $\operatorname{conv}\{e_i:i\in I\}\subseteq\bigcup_{i\in I}A_i$ for every nonempty $I\subseteq\Omega$, so $\bigcap_iA_i\neq\varnothing$ by the KKM lemma \cite{KKM1929}. For $p$ in the intersection, (S1) and (S3) say that $s(p)$ dominates $X$.
-\end{proof}
-
-\section{Axioms}\label{sec:axioms}
-
-\begin{definition}[Sorting]\label{def:sorting}
-For $k\in\Omega$ and an unconfused model $X$, $\operatorname{sort}_k(X)$ is the model with response
-\[
-r(f)\coloneqq\begin{cases}\max\{r_X(f),r_X(R_kf)\}&f_k>0,\\\min\{r_X(f),r_X(R_kf)\}&f_k<0.\end{cases}
-\]
-This is well defined, since $r(-f)=-r(f)$\chg{; here $r_X$ is computed from a representative of $X$ with no confused responses, the null set $\{f_k=0\}$ is disregarded, and the result does not depend on the representative, since $R_k$ maps null sets to null sets}. An unconfused $X$ is \emph{$k$-monotone} if $r_X(f)\ge r_X(R_kf)$ for a.e.\ $f$ with $f_k>0$.
-\end{definition}
-
-The following conditions are imposed on a ranking $L$. Conditions \chg{(P), (G), (G$^+$),} (SM), (BP), (Comp) and (Cont) do not mention any model in particular. Conditions (Prot) and (Tie) refer to a designated set $\F\subseteq\M$.
+An admissible ranking compares models at a world by the quality of their advice there. We introduce the principles we impose one at a time, each followed by its formal statement. The first two concern the form of the comparisons.
 
 \begin{axiom}{(P) Preorder}
-Each $\preceq_i$ is reflexive and transitive.
-\end{axiom}
-\begin{axiom}{(G) Guidance}
-If $\sigma_i(X,f)>\sigma_i(Y,f)$ for a.e.\ $f\in C(X,Y)$, then $X\preceq_iY$.
-\end{axiom}
-\begin{axiom}{(G$^+$) Strict Guidance}
-\chg{If $\sigma_i(X,f)>\sigma_i(Y,f)$ for a.e.\ $f\in C(X,Y)$ and} $\{f\in C(X,Y):(\sigma_i(X,f),\sigma_i(Y,f))\neq(-1,\conf)\}$ is non-null, then $X\prec_iY$.
-\end{axiom}
-\begin{axiom}{(SM) Sorting monotonicity}
-Let $i\neq k$, let $X$ be unconfused and $Y$ be $k$-blind. If $X\prec_iY$, then $\operatorname{sort}_k(X)\prec_iY$.
-\end{axiom}
-\begin{axiom}{(BP) Blind parity}
-Any two $j$-blind, regular, unconfused models are tied at $j$.
+Each $\preceq_\omega$ is reflexive and transitive.
 \end{axiom}
 \begin{axiom}{(Comp) Completeness}
-For all $i$, $X$, $Y$: $X\preceq_iY$ or $Y\preceq_iX$.
-\end{axiom}
-\begin{axiom}{(Cont) Lower continuity}
-For all $i$ and $Y$, $\{X:X\preceq_iY\}$ is $d$-closed.
-\end{axiom}
-\begin{axiom}{(Prot) Protection of $\F$}
-No member of $\F$ is dominated.
-\end{axiom}
-\begin{axiom}{(Tie) Tie exclusion for $\F$}
-If $Y\in\F$ and $X\sim_iY$ for every $i$, then $X\in\F$.
+For every world $\omega$ and all models $m,m'$, $m\preceq_\omega m'$ or $m'\preceq_\omega m$.
 \end{axiom}
 
-(G$^+$) is not used in \S\ref{sec:selection}. The ranking of \S\ref{sec:realisation} satisfies it, and also satisfies both halves of continuity.
+So at each world the ranking orders all models, allowing ties. Completeness is used only once in the proof: to turn ``a candidate is not at least as good as $m$ at $\omega$'' into ``$m$ is strictly better than the candidate at $\omega$''.
 
-\section{Admissible families and selection}\label{sec:selection}
+\subsection{Guidance}
 
-\begin{definition}[Admissible family]\label{def:admissible}
-A map $\Phi:\Delta\to\M$ is \emph{admissible} if
-\begin{enumerate}[label=($\Phi$\arabic*),leftmargin=3em]
-\item $\Phi$ is continuous for $d$;
-\item $\Phi(p)\in\C$ for every $p$;
-\item $\Phi(p)$ is $k$-blind whenever $p\in\bd\Delta$ and $k\notin\supp p$.
+At a world $\omega$, the advice of $m$ is \emph{nowhere worse} than that of $m'$ if $\sigma_\omega(m,f)\ge\sigma_\omega(m',f)$ for almost every $f$. Guidance says that $m$ is then at least as good as $m'$ at $\omega$. It is a weak principle: it compares statuses gamble by gamble, never trades an improvement on some problems against a loss on others, and gives no strict preference. Strict Guidance adds a strict preference when the improvement is not negligible, with one exception: replacing confused advice by wrong advice is not required to count as a strict improvement.
+
+\begin{axiom}{(G) Guidance}
+If $\sigma_\omega(m,f)\ge\sigma_\omega(m',f)$ for almost every $f$, then $m\preceq_\omega m'$.
+\end{axiom}
+\begin{axiom}{(G$^+$) Strict Guidance}
+If $\sigma_\omega(m,f)\ge\sigma_\omega(m',f)$ for almost every $f$, and the set of gambles $f$ with $\sigma_\omega(m,f)>\sigma_\omega(m',f)$ and $(\sigma_\omega(m,f),\sigma_\omega(m',f))\neq(-1,\conf)$ is non-null, then $m\prec_\omega m'$.
+\end{axiom}
+
+A ranking that violated either principle would not be measuring guidance. We regard strict Guidance as a substantive requirement on admissible rankings (Corollary~\ref{cor:coherence} covers the classes of rankings with and without it), and the rankings we construct satisfy it; but the dominance argument needs only (G). Strict Guidance matters elsewhere: it rules out a natural alternative to the candidates of Section~\ref{sec:existence} (Appendix~\ref{app:multiplicative}).
+
+\begin{example}\label{ex:guidance}
+In Example~\ref{ex:cone}, let $m^+$ be the cone of directions from $20^\circ$ to $200^\circ$. Between $20^\circ$ and $60^\circ$, and on the opposite cone, $m$ is silent while $m^+$ is correct at both worlds; elsewhere the two agree. So under (G), $m^+$ is at least as good as $m$ at both worlds, and under (G$^+$) it dominates $m$.
+\end{example}
+
+\subsection{Ignoring a world, and sorting}
+
+To compare a model's treatment of the two signs at a world $k$, pair each gamble $f$ with $\tau_kf$, the gamble that differs from $f$ only in the sign of its value at $k$. The two members of a pair have the same values at every world other than $k$; at $k$, if $f(k)\neq0$, one of them is positive and the other negative. For a model $m$, $\tau_km\coloneqq\{\tau_kf:f\in m\}$.
+
+\begin{definition}\label{def:sort}
+Let $k$ be a world and $m$ a model.
+\begin{itemize}
+\item $m$ \emph{ignores} $k$ if $r_m(\tau_kf)=r_m(f)$ for almost every $f$.
+\item An unconfused $m$ is \emph{monotone in} $k$ if $r_m(f)\ge r_m(\tau_kf)$ for almost every $f$ with $f(k)>0$.
+\item If $m$ is unconfused, its \emph{sorting in $k$} is the model $\sort_km$ with response
+\[
+r(f)\coloneqq\begin{cases}\max\{r_m(f),r_m(\tau_kf)\}&\text{if }f(k)>0,\\ \min\{r_m(f),r_m(\tau_kf)\}&\text{if }f(k)<0.\end{cases}
+\]
+\end{itemize}
+\end{definition}
+
+In words: $m$ ignores $k$ if it gives both members of almost every pair the same response. It is monotone in $k$ if the member that is positive at $k$ always gets a response at least as high as the member that is negative at $k$. Sorting gives the member that is positive at $k$ the higher of the two responses, and the other member the lower. The sorted model is well defined and unconfused, it is monotone in $k$, and it remains monotone in every other world in which $m$ was monotone (Lemma~\ref{lem:sort}). Its statuses behave simply. Let $f(k)>0$, $a\coloneqq r_m(f)$ and $b\coloneqq r_m(\tau_kf)$. At $k$, the statuses of $m$ at $f$ and $\tau_kf$ are $a$ and $-b$, and those of $\sort_km$ are $\max\{a,b\}\ge a$ and $-\min\{a,b\}\ge-b$; so at $k$ sorting makes the advice nowhere worse. At any other world $i$, the two members of a pair have the same value, so sorting only exchanges the statuses at $i$ of the two members of some pairs.
+
+\begin{example}\label{ex:sort}
+In Example~\ref{ex:cone}, $\tau_1$ reflects the plane in the vertical axis. On the right half-plane, $\sort_1m$ judges desirable the gambles that lie in $m$ or in its mirror image, which are the directions from $-20^\circ$ to $90^\circ$. On the left half-plane it judges desirable those that lie in both, the directions from $90^\circ$ to $120^\circ$. So $\sort_1m$ is the cone from $-20^\circ$ to $120^\circ$ (Figure~\ref{fig:cone}, right). The gambles $(-1,0.2)$ and $(1,0.2)$, on which $m$ was wrong at $\omega_1$, now get responses $-1$ and $1$, which are correct at $\omega_1$. At $\omega_2$ their statuses have been exchanged: $m$ was correct on the first and wrong on the second, and $\sort_1m$ is wrong on the first and correct on the second. The cone from $-20^\circ$ to $120^\circ$ is coherent. The model $\{f:f(\omega_2)>0\}$ ignores $\omega_1$.
+\end{example}
+
+\subsection{Sorting monotonicity}
+
+Suppose $m$ is strictly better than $m'$ at a world $i$, and $m'$ ignores another world $k$. At $i$, sorting $m$ in $k$ only exchanges statuses between the two members of $k$-pairs, which have the same value at $i$ and which $m'$ treats alike. Sorting monotonicity asks that this rearrangement not destroy the strict advantage of $m$ over $m'$ at $i$.
+
+\begin{axiom}{(SM) Sorting monotonicity}
+Let $i\neq k$ be worlds, let $m$ be unconfused and let $m'$ ignore $k$. If $m\prec_im'$, then $\sort_km\prec_im'$.
+\end{axiom}
+
+The infinite-world theory \cite{KonekCompact} uses a restricted joint form of this principle, for a set $S$ of at least two worlds not containing $k$ and a rival whose responses depend only on the values at $S$: a strict advantage at every world of $S$ survives sorting in $k$. (SM) implies this form, by applying it at each world of $S$.
+
+\subsection{Blind parity}
+
+A model that ignores $j$ gives both members of each $j$-pair the same response. If that response is not silent, it is correct at $j$ for one member and wrong for the other. So at $j$ such a model cannot tell the two members of any pair apart: its advice on one member is correct exactly when its advice on the other is wrong. Blind parity asks the ranking to treat all regular, unconfused models that ignore $j$ alike at $j$.
+
+\begin{axiom}{(BP) Blind parity}
+For every world $j$, any two regular, unconfused models that ignore $j$ are tied at $j$.
+\end{axiom}
+
+With two worlds the principle is empty: up to null sets, $\{f:f(\omega_2)>0\}$ is the only regular, unconfused model that ignores $\omega_1$. With three worlds it has content. The models $\{f:f(\omega_1)+f(\omega_2)>0\}$ and $\{f:f(\omega_1)>0\}$ both ignore $\omega_3$ and are regular and unconfused. At $\omega_3$ neither is nowhere worse than the other: the first is wrong and the second correct at $(1,-2,1)$, and the reverse holds at $(1,-2,-1)$. Blind parity says that they are tied at $\omega_3$. It is a principle about how a ranking aggregates statuses, and it does not follow from Guidance.
+
+\section{The dominance argument}\label{sec:dominance}
+
+\subsection{Candidates}
+
+The models that will dominate incoherent models are coherent models indexed by probabilities.
+
+\begin{definition}\label{def:candidate}
+A \emph{candidate family} assigns to each probability $p\in\Delta$ a coherent model $c_p$ that ignores every world outside $\supp p$. The models $c_p$ are the \emph{candidates}, and $\F\coloneqq\{c_p:p\in\Delta\}$.
+\end{definition}
+
+The probability $p$ only indexes the candidates: we do not assume that guidance is evaluated by expected loss under $p$, or that $c_p$ is related to $p$ in any further way. Coherence constrains every candidate. The ignoring clause constrains $c_p$ only when $p$ lies on the boundary of $\Delta$: if $p$ gives probability zero to a world $k$, then $c_p$ ignores $k$. At a vertex this fixes the candidate completely.
+
+\begin{lemma}\label{lem:vertex}
+In every candidate family, $c_{\delta_\omega}=D_{\delta_\omega}=\{f:f(\omega)>0\}$ up to a null set. Its status at $\omega$ is correct almost everywhere.
+\end{lemma}
+
+The candidate family need not vary continuously with $p$. A ranking and a candidate family may satisfy the following conditions.
+
+\begin{axiom}{(Prot) Protection}
+No candidate is dominated.
+\end{axiom}
+\begin{axiom}{(Cl) Closed comparisons}
+For every world $\omega$ and every model $m$, the set $\{p\in\Delta:c_p\preceq_\omega m\}$ is closed in $\Delta$.
+\end{axiom}
+\begin{axiom}{(T) Tie exclusion}
+No incoherent model is equivalent to a candidate.
+\end{axiom}
+\begin{axiom}{(Tie) Strong tie exclusion}
+Every model that is equivalent to a candidate is a candidate.
+\end{axiom}
+
+Protection says that the ranking recognises the candidates as undominated. This is the local half of the complete-class idea: an admissible ranking leaves some coherent models undominated. Here every candidate is protected.
+
+Closed comparisons is the qualitative counterpart of lower semicontinuity of a loss \cite{KonekGR}. If $c_p\preceq_\omega m$ meant that the loss of $c_p$ at $\omega$ is at most that of $m$, and that loss were lower semicontinuous in $p$, the set in (Cl) would be closed. It asks only that closedness hold as the probability varies with the rival $m$ held fixed. It holds whenever $p\mapsto c_p$ is continuous for a suitable metric on models and, for every world $\omega$ and model $m$, the models at least as good as $m$ at $\omega$ form a closed set for that metric\chg{, since the set in (Cl) is then the preimage of a closed set}; but it requires neither.
+
+Since candidates are coherent, (Tie) implies (T). Neither follows from (P), (Comp), (G), (SM), (BP), (Prot) and (Cl). For instance, the ranking under which all models are tied at every world satisfies these conditions, with any candidate family, yet makes every model equivalent to every candidate. Tie exclusion is therefore a separate requirement, to be justified or verified on its own; we verify (Tie) for the rankings of Section~\ref{sec:existence}.
+
+\subsection{KKM-selections}
+
+The dominating candidate is found by a selection argument. We use the notion of a KKM-selection from \cite{KonekGR}, and the selection theorem proved there.
+
+\begin{definition}\label{def:selection}
+Let $L$ be a ranking and $m\in\M$ a model. A \emph{KKM-selection} for $m$ is a map $s:\Delta\to\M$ which selects a model $s(p)$ for each probability $p\in\Delta$, and a family of closed subsets $(A_\omega)_{\omega\in\Omega}$ of $\Delta$, such that:
+\begin{enumerate}[label=(S\arabic*),leftmargin=3em]
+\item for every $\omega\in\Omega$ and every $p\in A_\omega$ we have $s(p)\preceq_\omega m$;
+\item for every $p\in\Delta$ there is $\omega\in\Omega$ with $p(\omega)>0$ and $p\in A_\omega$;
+\item for every $p\in\Delta$ there is $\omega\in\Omega$ with $m\not\preceq_\omega s(p)$.
 \end{enumerate}
 \end{definition}
 
-Every almost coherent model is regular and unconfused, by (C1), (C2) and (C4).
+In \cite{KonekGR}, (S2) is required for every finitely supported probability; when $\Omega$ is finite, every probability is finitely supported, so the definition is the same. Condition (S2) has a simple picture. The vertex $\delta_\omega$ of the simplex must lie in $A_\omega$; each point of the edge between $\delta_\omega$ and $\delta_{\omega'}$ must lie in $A_\omega$ or $A_{\omega'}$; and so on for every face.
 
-\begin{lemma}\label{lem:compression}
-Let $X$ be unconfused and $k\neq k'$. Then $\operatorname{sort}_k(X)$ is $k$-monotone. If $X$ is $k'$-monotone, so is $\operatorname{sort}_k(X)$.
-\end{lemma}
-\begin{proof}
-The first claim is immediate from the definition. For the second, fix $f$ with $f_k,f_{k'}>0$, and write $a\coloneqq r_X(f)$, $b\coloneqq r_X(R_{k'}f)$, $c\coloneqq r_X(R_kf)$ and $e\coloneqq r_X(R_kR_{k'}f)$. Then $a\ge b$ and $c\ge e$. After sorting in direction $k$, the responses at $f$ and $R_{k'}f$ are $\max\{a,c\}$ and $\max\{b,e\}$, and those at $R_kf$ and $R_kR_{k'}f$ are $\min\{a,c\}$ and $\min\{b,e\}$. As $\max$ and $\min$ are monotone in each argument, $\max\{a,c\}\ge\max\{b,e\}$ and $\min\{a,c\}\ge\min\{b,e\}$. \chg{Every $g$ with $g_{k'}>0$ is $f$ or $R_kf$ for such an $f$, up to a null set, so these two inequalities are exactly the $k'$-monotonicity of $\operatorname{sort}_k(X)$.}
-\end{proof}
+\begin{theorem}\label{thm:selection}
+If $s$ and $(A_\omega)_{\omega\in\Omega}$ form a KKM-selection for $m$, then $\bigcap_\omega A_\omega\neq\varnothing$, and $s(p)$ dominates $m$ for every $p\in\bigcap_\omega A_\omega$.
+\end{theorem}
 
-\begin{lemma}\label{lem:face}
-Assume (P), (G), (SM) and (BP). Let $\varnothing\neq S\subseteq\Omega$ and $J\coloneqq\Omega\setminus S$. Let $Z$ be undominated, regular, unconfused and $k$-blind for every $k\in J$. Then no model $X$ satisfies $X\prec_iZ$ for every $i\in S$.
-\end{lemma}
-\begin{proof}
-Suppose $X\prec_iZ$ for every $i\in S$.
+\subsection{Main results}
 
-\emph{Step 1.} Let $X_1$ be $X$ with every confused response replaced by $0$. Every changed status moves from $\conf$ to a higher status, so by (G) $X_1\preceq_iX$ for every $i$. By (P), $X_1\prec_iZ$ for every $i\in S$.
-
-\emph{Step 2.} Write $J=\{k_1,\dots,k_r\}$ and put $X_2\coloneqq\operatorname{sort}_{k_r}\circ\dots\circ\operatorname{sort}_{k_1}(X_1)$. Sorting preserves unconfusedness and $Z$ is $k$-blind for every $k\in J$, so $r$ applications of (SM) give $X_2\prec_iZ$ for every $i\in S$. By Lemma~\ref{lem:compression}, $X_2$ is $k$-monotone for every $k\in J$.
-
-\emph{Step 3.} Let $P\coloneqq\{f:f_i>0\ \forall i\in S\}$, and let $X_3$ have response $+$ on $P$, $-$ on $-P$, and $r_{X_2}$ elsewhere. On $P\cup-P$ each changed status at a world $i\in S$ becomes correct, so (G) and (P) give $X_3\prec_iZ$ for $i\in S$. $P$ is invariant under $R_k$ for $k\in J$, so $X_3$ is still $k$-monotone for $k\in J$. $X_3$ is unconfused, and regular since $\{f>0\}\subseteq P$.
-
-\emph{Step 4.} Fix $j\in J$. For $f$ with $f_j>0$ let $(a,b)\coloneqq(r_{X_3}(f),r_{X_3}(R_jf))$, so that $a\ge b$. Let $Y_j$ have response $c$ at both $f$ and $R_jf$, where
+For a model $m$ and a world $\omega$, let
 \[
-c\coloneqq\begin{cases}a&a=b,\\ +&(a,b)=(+,0),\\ -&(a,b)=(0,-),\\ 0&(a,b)=(+,-).\end{cases}
+A^m_\omega\coloneqq\{p\in\Delta:c_p\preceq_\omega m\}.
 \]
-\chg{The point $-R_jf$ also has positive $j$-th coordinate, its pair is $(-b,-a)$, and the rule commutes with $(a,b)\mapsto(-b,-a)$; so the response of $Y_j$ is odd and $Y_j$ is a well-defined model.} It is $j$-blind and unconfused. It is regular, because $f>0$ implies $f,R_jf\in P$. At world $j$, on the changed classes: $(+,0)\mapsto(+,+)$ turns silent into wrong at $R_jf$; $(0,-)\mapsto(-,-)$ turns silent into wrong at $f$; $(+,-)\mapsto(0,0)$ turns correct into silent at both. So by (G), $X_3\preceq_jY_j$.
-
-\emph{Step 5.} By (BP), $Y_j\sim_jZ$. Hence $X_3\preceq_jZ$ for every $j\in J$ by (P), while $X_3\prec_iZ$ for every $i\in S$. So $X_3$ dominates $Z$, a contradiction.
-\end{proof}
 
 \begin{theorem}\label{thm:main}
-Let $\Phi$ be admissible and $\F\coloneqq\Phi(\Delta)$. Let $L$ satisfy (P), (G), (SM), (BP), (Comp), (Cont), (Prot) and (Tie) for $\F$. Let $X\notin\F$ and put $A_i\coloneqq\{p\in\Delta:\Phi(p)\preceq_iX\}$. Then $(\Phi,(A_i))$ is a KKM-selection for $X$. Consequently, $X$ is dominated by $\Phi(p)$ for every $p\in\bigcap_iA_i$, and $\U_L=\F$.
+Suppose that $L$ satisfies \textup{(P)}, \textup{(Comp)}, \textup{(G)}, \textup{(SM)} and \textup{(BP)}, and that a candidate family satisfies \textup{(Prot)} and \textup{(Cl)}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every model $m$, the set $\bigcap_\omega A^m_\omega$ is nonempty: some candidate is at least as good as $m$ at every world. Consequently, every undominated model is equivalent to a candidate.
+\item If \textup{(T)} holds, then for every incoherent model $m$, the map $p\mapsto c_p$ and the sets $(A^m_\omega)_{\omega\in\Omega}$ form a KKM-selection for $m$. Hence every incoherent model $m$ is dominated by $c_p$ for every $p\in\bigcap_\omega A^m_\omega$, and $\U_L\subseteq\C$.
+\item If \textup{(Tie)} holds, then the same is true for every model $m$ that is not a candidate. Hence $\U_L=\F$.
+\end{enumerate}
 \end{theorem}
-\begin{proof}
-\emph{Closedness.} $A_i=\Phi^{-1}\{Y:Y\preceq_iX\}$ is closed by (Cont) and ($\Phi$1).
 
-(S1) holds by definition.
+Part (a) uses no tie exclusion. Parts (b) and (c) show which form of tie exclusion gives which conclusion. The selection map is the same for every model, so the dominating candidates all come from the one family.
 
-(S2) Let $p\in\Delta$ and $S\coloneqq\supp p$. Suppose $p\notin A_i$ for every $i\in S$. By (Comp), $X\prec_i\Phi(p)$ for every $i\in S$. Now $Z\coloneqq\Phi(p)$ is regular and unconfused by ($\Phi$2), $k$-blind for $k\notin S$ by ($\Phi$3) (vacuously if $S=\Omega$), and undominated by (Prot). This contradicts Lemma~\ref{lem:face}.
+The proof (Appendix~\ref{app:main}) rests on a coverage lemma: for every model $m$ and probability $p$, the candidate $c_p$ is at least as good as $m$ at some world of $S\coloneqq\supp p$, which is (S2). If not, completeness makes $m$ strictly better than $c_p$ at every world of $S$. Guidance lets us replace the confusion of $m$ by silence; sorting monotonicity lets us sort it in every world outside $S$, which $c_p$ ignores; and Guidance then lets us make it correct on every gamble that is positive, or negative, at every world of $S$. At each world $j$ outside $S$ the result is monotone in $j$, and silencing the pairs on which it treats the two signs differently gives a model that ignores $j$, is no better at $j$, and by blind parity is tied with $c_p$ at $j$. So the improved model dominates $c_p$, contradicting protection. Given coverage and (Cl), the KKM lemma gives (a). Since $c_p$ is protected, a model at least as good as $c_p$ everywhere is equivalent to it, so tie exclusion gives (S3). Because every candidate is protected, no maximality argument is needed.
 
-(S3) Let $p\in\bigcap_iA_i$. If $X\preceq_j\Phi(p)$ for every $j$, then $X\sim_j\Phi(p)$ for every $j$, and (Tie) gives $X\in\F$, a contradiction.
-
-Theorem~\ref{thm:selection} gives the domination. Hence $\U_L\subseteq\F$, and (Prot) gives $\F\subseteq\U_L$.
-\end{proof}
-
-\begin{corollary}\label{cor:vertices}
-If $\Phi$ is admissible, then $\Phi(e_i)=D_i\coloneqq\{g:g_i>0\}$ in $\M$ for every $i$.
+\begin{corollary}\label{cor:ties}
+Under the hypotheses of Theorem~\ref{thm:main}, $\U_L\subseteq\C$ if and only if \textup{(T)} holds, and $\U_L=\F$ if and only if \textup{(Tie)} holds.
 \end{corollary}
-\begin{proof}
-Let $Y\coloneqq\Phi(e_i)$. It is regular, unconfused and $k$-blind for every $k\neq i$. For a.e.\ $f$ with $f_i>0$ there is a composition $R$ of reflections $R_k$, $k\neq i$, with $Rf>0$, and then $r_Y(f)=r_Y(Rf)=+$. By oddness, $r_Y(f)=-$ for a.e.\ $f$ with $f_i<0$.
-\end{proof}
 
-\section{The radial family}\label{sec:radial}
+\section{Why the assumptions can be met}\label{sec:existence}
 
-\begin{definition}[Radial family]\label{def:radial}
-Let $M\subseteq\Delta$ be nonempty, closed and convex. For $p\in\Delta$, put $a(p)\coloneqq n\min_ip_i$,
+Theorem~\ref{thm:main} is conditional. This section shows that, for every coherent set $D$, there are a ranking and a candidate family containing $D$ that satisfy all its hypotheses, strict Guidance and strong tie exclusion included.
+
+\subsection{The radial family}
+
+\begin{definition}\label{def:radial}
+Let $M\subseteq\Delta$ be nonempty, closed and convex. For $p\in\Delta$, put $a(p)\coloneqq n\min_\omega p(\omega)$,
 \[
-K_p\coloneqq p+a(p)(M-u)=\{p+a(p)(m-u):m\in M\},\qquad \Phi_M(p)\coloneqq D_{K_p}.
+K_p\coloneqq p+a(p)(M-u)=\{p+a(p)(q'-u):q'\in M\},\qquad c_p\coloneqq D_{K_p}.
 \]
+The models $c_p$ form the \emph{radial family} of $M$.
 \end{definition}
 
 \begin{proposition}\label{prop:radial}
 Let $M\subseteq\Delta$ be nonempty, closed and convex.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $K_p\subseteq\Delta$. If $p=(1-t)u+tq$ with $q\in\bd\Delta$ and $t\in[0,1]$, then $K_p=(1-t)M+t\{q\}$. In particular $K_u=M$, and $K_p=\{p\}$ for $p\in\bd\Delta$.
-\item $\Phi_M$ is admissible.
-\item If $T$ is coherent and $M=M_T$, then $\Phi_M(u)=T$ in $\M$.
+\item $K_p\subseteq\Delta$. If $p=a\,u+(1-a)\,q$ with $q\in\bd\Delta$ and $a\in[0,1]$, then $K_p=a\,M+(1-a)\{q\}$. In particular $K_u=M$, and $K_p=\{p\}$ for $p\in\bd\Delta$.
+\item The radial family is a candidate family.
+\item If $D$ is a coherent set and $M=M_D$, then $c_u=D$ up to a null set.
 \end{enumerate}
 \end{proposition}
-\begin{proof}
-(a) For $m\in M$, $p_i+a(p)(m_i-\tfrac1n)=(p_i-\min_jp_j)+n(\min_jp_j)m_i\ge0$, and the coordinates sum to $1$. If $p=(1-t)u+tq$ with $\min_jq_j=0$, then $\min_jp_j=(1-t)/n$, so $a(p)=1-t$ and $K_p=(1-t)u+tq+(1-t)(M-u)=(1-t)M+tq$.
 
-(b) ($\Phi$2) is Lemma~\ref{lem:credal}(a). ($\Phi$3): for $p\in\bd\Delta$, $\Phi_M(p)=\{g:p\cdot g>0\}\cup(E_+\setminus\{0\})$. If $p_k=0$, then $p\cdot R_kg=p\cdot g$, and the points where $R_k$ changes membership lie in $\{g:p\cdot g=0\}$, which is null\chg{ and symmetric; as $R_k(-g)=-R_kg$, the responses at $g$ and $R_kg$ agree off this set}.
+Geometrically (Figure~\ref{fig:radial}), every probability $p\neq u$ can be written uniquely as $p=a\,u+(1-a)\,q$ with $q$ on the boundary of $\Delta$ and $a=a(p)\in[0,1)$. By (a), $K_p=a\,M+(1-a)\{q\}$ is the image of $M$ under the contraction towards $q$ with factor $a$. So as $p$ moves along the segment from the uniform probability $u$ to $q$, the credal set shrinks from $M$ to the single probability $q$. At $p=u$ (where $a=1$) the candidate is $D_M$, which is the target when $M$ is its credal set; on the boundary ($a=0$) it is the precise model $D_p$, which ignores the worlds to which $p$ gives probability zero. The set $M$ itself is not moved: it need not contain $u$, and $K_p$ need not contain $p$.
 
-($\Phi$1): put $h_p(g)\coloneqq\min_{q\in K_p}q\cdot g$. Since $p\mapsto K_p$ is continuous in the Hausdorff metric, $p\mapsto h_p(g)$ is continuous for each $g$. If $g$ has no zero coordinate and $g\in E_+$, then $g>0$ and $h_p(g)>0$. Hence for such $g$, $g\in\Phi_M(p)$ iff $h_p(g)>0$. Since $h_p(g)+h_p(-g)\le0$, the response of $\Phi_M(p)$ at $g$ is $+$ if $h_p(g)>0$, $-$ if $h_p(-g)>0$, and $0$ otherwise. As $q\cdot\one=1$ for $q\in K_p$, $h_p(g+t\one)=h_p(g)+t$. So each line parallel to $\one$ meets $Z_p\coloneqq\{g:h_p(g)=0\text{ or }h_p(-g)=0\}$ in at most two points, and $Z_p$ is null by Fubini. Fix $p$. For $g\notin Z_p$ with no zero coordinate, the signs of $h_{p'}(\pm g)$ equal those of $h_p(\pm g)$ for $p'$ near $p$, and therefore so does the response. Since $\mu$ is finite, dominated convergence gives $d(\Phi_M(p'),\Phi_M(p))\to0$.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.85]
+ \coordinate (d1) at (0,0); \coordinate (d2) at (6,0); \coordinate (d3) at (3,5.196);
+ \coordinate (u) at (3,1.732); \coordinate (q) at (4.5,0);
+ \coordinate (m1) at (1.6,1.0); \coordinate (m2) at (2.6,0.8); \coordinate (m3) at (2.9,1.5); \coordinate (m4) at (1.9,1.8);
+ \draw[thick] (d1)--(d2)--(d3)--cycle;
+ \foreach \v in {m1,m2,m3,m4} \draw[gray,dotted] (\v)--(q);
+ \fill[blue!20] (m1)--(m2)--(m3)--(m4)--cycle;
+ \draw[blue!60!black] (m1)--(m2)--(m3)--(m4)--cycle;
+ \fill[blue!20] ($(m1)!0.5!(q)$)--($(m2)!0.5!(q)$)--($(m3)!0.5!(q)$)--($(m4)!0.5!(q)$)--cycle;
+ \draw[blue!60!black] ($(m1)!0.5!(q)$)--($(m2)!0.5!(q)$)--($(m3)!0.5!(q)$)--($(m4)!0.5!(q)$)--cycle;
+ \draw[dashed] (u)--(q);
+ \fill (u) circle (1.5pt) node[above right=-1pt] {\small $u$};
+ \fill (q) circle (1.5pt) node[below] {\small $q$};
+ \fill ($(u)!0.5!(q)$) circle (1.5pt) node[right=1pt] {\small $p$};
+ \node at (2.25,1.3) {\small $M$};
+ \node at (2.75,0.3) {\small $K_p$};
+ \draw[thin] (2.95,0.35) -- (3.3,0.6);
+ \node[below left] at (d1) {\small $\delta_{\omega_1}$};
+ \node[below right] at (d2) {\small $\delta_{\omega_2}$};
+ \node[above] at (d3) {\small $\delta_{\omega_3}$};
+\end{tikzpicture}
+\caption{The radial family for three worlds. The probability $p$ is the midpoint of the segment from $u$ to the boundary point $q$, so $a(p)=\tfrac12$, and the candidate's credal set $K_p$ is the image of $M$ under the contraction towards $q$ with factor $\tfrac12$ (dotted lines). Here $u\notin M$ and $p\notin K_p$.}
+\label{fig:radial}
+\end{figure}
 
-(c) $\Phi_M(u)=D_{M_T}$, which equals $T$ in $\M$ by Lemma~\ref{lem:credal}(b).
+A simpler way to obtain candidates from a coherent set $D$ would be to rescale its gambles by $p$, letting the candidate at $p$ judge $f$ desirable when $D$ judges $(p(\omega)f(\omega))_\omega$ desirable. Appendix~\ref{app:multiplicative} shows that, whenever some probability in the credal set of $D$ gives probability zero to a world, some incoherent model has no KKM-selection with these candidates under any ranking satisfying strict Guidance. The radial family avoids this.
+
+\subsection{Existence}
+
+\begin{theorem}\label{thm:existence}
+Let $D$ be a coherent set with credal set $M$, and let $(c_p)_{p\in\Delta}$ be the radial family of $M$. There is a ranking $L_D$ that satisfies \textup{(P)}, \textup{(Comp)}, \textup{(G)}, \textup{(G$^+$)}, \textup{(SM)} and \textup{(BP)}, under which the radial family satisfies \textup{(Prot)}, \textup{(Cl)} and \textup{(Tie)}. Under $L_D$ the undominated models are exactly the candidates; in particular $D=c_u$ is undominated.
+\end{theorem}
+
+The ranking $L_D$ is built in Appendix~\ref{app:witness}. \chg{It scores each model at each world in two ways. The first is a base score, obtained by rescaling a numerical cost that applies a Shapley-value construction \cite{Shapley1953} to the model's responses on the finitely many sign patterns of a gamble. The second uses the candidates as benchmarks. Order the statuses confused $<$ wrong $<$ silent $<$ correct, and count the steps between them. For each candidate, a model receives the candidate's base score less a fixed multiple of its \emph{shortfall} at that world: the number of steps by which its status falls below the candidate's, summed over the sign patterns of a gamble, a pattern and its reverse counted once, and averaged over gambles. It keeps the best of these amounts, or nothing if all are negative. The ranking at that world compares a fixed mixture of the two scores. The shortfall is one-sided: it is zero whenever the model's guidance at that world is nowhere worse than the candidate's. So it is not a distance to the family of candidates, and no term tests for incoherence.} These numbers are construction devices that show the axioms consistent. The axioms do not imply that guidance is measured by any number, and none of these quantities is a payoff for following a model's advice. \chg{Both scores change by at most a fixed multiple of the measure of the set of gambles on which two models differ. So the ranking is continuous: for every world and model, the models at least as good as that model at that world form a closed set, and so do the models at most as good. The multiple applied to the shortfall must be large enough. Every value above a constant that depends only on the number of worlds works. For two worlds no value at or below $1/2$ works: an incoherent model then collects benchmark credit at both worlds and is tied at every world with a candidate (Appendix~\ref{app:witness}).}
+
+\subsection{Coherence}\label{sec:coherence}
+
+Let $\Lf$ be the class of rankings that satisfy (P), (Comp), (G), (SM) and (BP) and for which some candidate family satisfies (Prot), (Cl) and (T). We call the rankings in $\Lf$ \emph{admissible}. Let $\Lf^+\subseteq\Lf$ consist of the rankings that also satisfy (G$^+$) and for which some candidate family satisfies (Prot), (Cl) and (Tie).
+
+\begin{corollary}\label{cor:coherence}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $L\in\Lf$, $\U_L\subseteq\C$ and $\U_L\cap\C\neq\varnothing$. Every incoherent model is dominated under $L$ by a candidate, through the KKM-selection of Theorem~\ref{thm:main}(b).
+\item For every coherent model $m$ there is $L\in\Lf^+$ with $m\in\U_L$; under this $L$, the undominated models are exactly the candidates.
+\end{enumerate}
+Hence
+\[
+\C=\bigcup_{L\in\Lf}\U_L=\bigcup_{L\in\Lf^+}\U_L.
+\]
+\end{corollary}
+
+In the terminology of \cite{KonekGR}, part (a) gives local admissibility and part (b) coherent admissibility. Different coherent models may need different rankings.
+
+\section{Beyond finitely many worlds}\label{sec:beyond}
+
+The selection argument extends to infinitely many worlds \cite{KonekCompact}. There the worlds form a compact metric space, gambles are continuous functions on it, and models are compared up to the null sets of a reference measure on the space of gambles. Since a continuous gamble on a connected space cannot be changed at a single world, the guidance principles are stated in finite-information versions, for models whose responses depend on the values of a gamble at finitely many worlds, and a finite approximation principle is added. \chg{As here, continuity enters only as closedness along the candidates.} Protection is required only of candidates that look at finitely many worlds, so a maximality argument replaces the finite fact that every candidate is protected. A companion paper \cite{KonekWitness} constructs rankings meeting these conditions for every coherent model, under conditions on the reference measure, and builds on the finite results proved here.
+
+\appendix
+
+\section{Coherent sets and credal sets}\label{app:credal}
+
+\begin{proof}[Proof of Lemma~\ref{lem:credal}]
+Write $E_+\coloneqq\{f:f\ge0\}$.
+
+(a) (C1) and (C3) are immediate. (C2): if $f\le0$ then $E_qf\le0$ for $q\in K$, and $f\notin E_+\setminus\{0\}$. (C4): $\lE_K$ is superadditive, and $\lE_K\ge0$ on $E_+$.
+
+(b) $\cl D$ is a closed convex cone containing $E_+$. It misses the open set $\{f:f<0\}$ of gambles negative at every world, since a point of $\cl D$ with all values negative would be approached by points of $D$ with the same property, contrary to (C2). So its dual cone $D^\ast\coloneqq\{q\in\R^\Omega:E_qf\ge0\ \forall f\in D\}$, where $E_qf\coloneqq\sum_\omega q(\omega)f(\omega)$, lies in $E_+$, and is not $\{0\}$, since a closed convex cone other than $\R^\Omega$ has a nonzero dual. Hence $D^\ast$ is the cone over $M_D\neq\varnothing$, and $M_D$ is closed and convex. By bipolarity $\cl D=\{f:\lE_{M_D}f\ge0\}$, so $\interior\cl D=\{f:\lE_{M_D}f>0\}$, because $\lE_{M_D}(f-t\one)=\lE_{M_D}f-t$. As $D$ is convex with nonempty interior, $\interior\cl D=\interior D\subseteq D\subseteq\cl D$. Since $E_+\subseteq\cl D$, both $D$ and $D_{M_D}$ lie between $\interior\cl D$ and $\cl D$, and $\bd\cl D$ is null, being the boundary of a convex set. (In particular every coherent set is Lebesgue measurable, although it need not be Borel.)
 \end{proof}
 
-\section{Fibres}\label{sec:fibres}
+\section{Sorting}\label{app:sort}
 
-\begin{definition}[Fibre responses]\label{def:fibres}
-For $a\in(0,\infty)^n$ and $S\subseteq\Omega$ let $g_S(a)\coloneqq\sum_{l\in S}a_le_l-\sum_{l\notin S}a_le_l$. A \emph{fibre response} is a map $x:2^\Omega\to\{1,0,-1,\conf\}$ with $x(\Omega\setminus S)=-x(S)$. The fibre response of a model $X$ at $a$ is $X(a)(S)\coloneqq r_X(g_S(a))$; it is defined for a.e.\ $a$, independently of the representative of $X$ up to a null set of $a$\chg{; here and below, ``a.e.\ $a$'' refers to Lebesgue measure on $(0,\infty)^n$, equivalently to the law of $|f|$ under $\gamma$}. Every $f$ with no zero coordinate is $g_S(|f|)$ for $S=\{l:f_l>0\}$.
+\begin{lemma}\label{lem:sort}
+Let $m$ be unconfused and $k$ a world.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\sort_km$ is a well-defined unconfused model, which does not depend on the representative of $m$.
+\item $\sort_km$ is monotone in $k$. If $m$ is monotone in a world $k'\neq k$, so is $\sort_km$.
+\end{enumerate}
+\end{lemma}
 
-For a fibre response $x$ and $m\in\Omega$:
+\begin{proof}
+(a) Compute $r_m$ from a representative of $m$ with no confused responses, and disregard the null set $\{f:f(k)=0\}$. The response $r$ of Definition~\ref{def:sort} takes values in $\{1,0,-1\}$, and $r(-f)=-r(f)$: if $f(k)>0$, then $r(-f)=\min\{-r_m(f),-r_m(\tau_kf)\}=-r(f)$, as $\tau_k(-f)=-\tau_kf$. It is measurable, and since $\tau_k$ maps null sets to null sets, it does not depend on the representative up to a null set.
+
+(b) The first claim is immediate from the definition. For the second, fix $f$ with $f(k),f(k')>0$, and write $r_1\coloneqq r_m(f)$, $r_2\coloneqq r_m(\tau_{k'}f)$, $r_3\coloneqq r_m(\tau_kf)$ and $r_4\coloneqq r_m(\tau_k\tau_{k'}f)$. Then $r_1\ge r_2$ and $r_3\ge r_4$. After sorting in $k$, the responses at $f$ and $\tau_{k'}f$ are $\max\{r_1,r_3\}$ and $\max\{r_2,r_4\}$, and those at $\tau_kf$ and $\tau_k\tau_{k'}f$ are $\min\{r_1,r_3\}$ and $\min\{r_2,r_4\}$. As $\max$ and $\min$ are monotone in each argument, $\max\{r_1,r_3\}\ge\max\{r_2,r_4\}$ and $\min\{r_1,r_3\}\ge\min\{r_2,r_4\}$. Every $g$ with $g(k')>0$ is $f$ or $\tau_kf$ for such an $f$, up to a null set, so these two inequalities are exactly the monotonicity of $\sort_km$ in $k'$.
+\end{proof}
+
+\section{Proofs for Section~\ref{sec:dominance}}\label{app:main}
+
+\begin{proof}[Proof of Lemma~\ref{lem:vertex}]
+Write $z\coloneqq c_{\delta_\omega}$. It is coherent, hence regular and unconfused, and it ignores every world $k\neq\omega$. For almost every $f$ with $f(\omega)>0$, reversing the signs of $f$ at the worlds where it is negative gives a gamble $g>0$, and then $r_z(f)=r_z(g)=1$. By oddness, $r_z(f)=-1$ for almost every $f$ with $f(\omega)<0$. So $z=\{f:f(\omega)>0\}$ up to a null set, and this set agrees with $D_{\delta_\omega}$ up to the null set $\{f:f(\omega)=0\}$. Its status at $\omega$ is $\sgn(f(\omega))\,r_z(f)=1$ almost everywhere.
+\end{proof}
+
+\begin{lemma}\label{lem:face}
+Assume \textup{(P)}, \textup{(G)}, \textup{(SM)} and \textup{(BP)}. Let $S$ be a nonempty set of worlds and $J\coloneqq\Omega\setminus S$. Let $z$ be an undominated, regular, unconfused model that ignores every world in $J$. Then no model $m$ satisfies $m\prec_iz$ for every $i\in S$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $m\prec_iz$ for every $i\in S$.
+
+\emph{Step 1.} Let $m_1$ be $m$ with every confused response replaced by $0$. Every changed status moves from $\conf$ to a higher status, so by (G) $m_1\preceq_im$ for every $i$. By (P), $m_1\prec_iz$ for every $i\in S$.
+
+\emph{Step 2.} Write $J=\{k_1,\dots,k_r\}$ and put $m_2\coloneqq\sort_{k_r}\cdots\sort_{k_1}m_1$. Sorting preserves unconfusedness, and $z$ ignores every world in $J$, so $r$ applications of (SM) give $m_2\prec_iz$ for every $i\in S$. By Lemma~\ref{lem:sort}(b), $m_2$ is monotone in every world of $J$. (If $J$ is empty, $m_2=m_1$.)
+
+\emph{Step 3.} Let $O\coloneqq\{f:f(i)>0\text{ for every }i\in S\}$, and let $m_3$ have response $1$ on $O$, $-1$ on $-O$, and $r_{m_2}$ elsewhere. On $O\cup-O$ the status of $m_3$ at every world $i\in S$ is correct, so its statuses at $i$ are nowhere lower than those of $m_2$, and (G) and (P) give $m_3\prec_iz$ for every $i\in S$. For $k\in J$, $\tau_k$ maps $O$ to itself, so $m_3$ is still monotone in every world of $J$. $m_3$ is unconfused, and regular since every $f>0$ lies in $O$.
+
+\emph{Step 4.} Fix $j\in J$ and let $Y_j\coloneqq m_3\cap\tau_jm_3$, computed from the representative $\{f:r_{m_3}(f)=1\}$ of $m_3$. Since $\tau_j(-f)=-\tau_jf$, the response of $Y_j$ at $f$ is $1$ if $r_{m_3}(f)=r_{m_3}(\tau_jf)=1$, is $-1$ if $r_{m_3}(f)=r_{m_3}(\tau_jf)=-1$, and is $0$ otherwise. So $Y_j$ keeps the responses on pairs $\{f,\tau_jf\}$ where the two responses of $m_3$ agree and silences the others. It ignores $j$, since $\tau_jY_j=Y_j$, and it is unconfused, since $Y_j\subseteq m_3$. It is regular: if $f>0$, then $f\in O$ and, as $j\notin S$, also $\tau_jf\in O$, so both responses of $m_3$ are $1$.
+
+Now compare statuses at $j$. For $f$ with $f(j)>0$, let $(a,b)\coloneqq(r_{m_3}(f),r_{m_3}(\tau_jf))$; the statuses of $m_3$ at $j$ at $f$ and $\tau_jf$ are $a$ and $-b$. Since $m_3$ is monotone in $j$ and unconfused, $a\ge b$ off a null set, so the pairs on which the two responses disagree are $(1,0)$, $(0,-1)$ and $(1,-1)$. Replacing any of them by $(0,0)$ turns the statuses $(1,0)$, $(0,1)$ and $(1,1)$ into $(0,0)$: it only removes correct advice at $j$. Every gamble $g$ with $g(j)\neq0$ is $f$ or $\tau_jf$ for such an $f$. So the statuses of $Y_j$ at $j$ are nowhere higher than those of $m_3$, and (G) gives $m_3\preceq_jY_j$.
+
+\emph{Step 5.} $Y_j$ and $z$ are regular, unconfused and ignore $j$, so (BP) gives $Y_j\sim_jz$. By (P), $m_3\preceq_jz$ for every $j\in J$, while $m_3\prec_iz$ for every $i\in S$. So $m_3$ dominates $z$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:coverage}
+Assume \textup{(P)}, \textup{(Comp)}, \textup{(G)}, \textup{(SM)} and \textup{(BP)}, and let a candidate family satisfy \textup{(Prot)}. For every model $m$ and every $p\in\Delta$ there is a world $\omega$ with $p(\omega)>0$ and $c_p\preceq_\omega m$.
+\end{lemma}
+
+\begin{proof}
+Let $S\coloneqq\supp p$, and suppose that $c_p\not\preceq_\omega m$ for every $\omega\in S$. By (Comp), $m\prec_\omega c_p$ for every $\omega\in S$. The candidate $c_p$ is coherent, hence regular and unconfused; it ignores every world outside $S$ (vacuously if $S=\Omega$); and it is undominated by (Prot). This contradicts Lemma~\ref{lem:face}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+This is \cite{KonekGR}; for finitely many worlds the proof is short. By (S2), $\operatorname{conv}\{\delta_\omega:\omega\in I\}\subseteq\bigcup_{\omega\in I}A_\omega$ for every nonempty $I\subseteq\Omega$, since every probability in the left-hand set has support in $I$. So $\bigcap_\omega A_\omega\neq\varnothing$ by the KKM lemma \cite{KKM1929}. For $p$ in the intersection, (S1) gives $s(p)\preceq_\omega m$ at every world and (S3) gives $m\not\preceq_\omega s(p)$ at some world; so $s(p)$ dominates $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix a model $m$. The sets $A^m_\omega$ are closed by (Cl). Condition (S1) holds for $s(p)\coloneqq c_p$ by the definition of $A^m_\omega$, and (S2) is Lemma~\ref{lem:coverage}.
+
+(a) As in the proof of Theorem~\ref{thm:selection}, (S2) and the KKM lemma give $p\in\bigcap_\omega A^m_\omega$; then $c_p\preceq_\omega m$ at every world. If $m$ is undominated, $c_p$ does not dominate it, so $m\preceq_\omega c_p$ at every world, and $m$ and $c_p$ are equivalent.
+
+(b) Let $m$ be incoherent; it remains to prove (S3). Let $p\in\Delta$, and suppose that $m\preceq_\omega c_p$ at every world. By (Prot), $m$ does not dominate $c_p$, so $c_p\preceq_\omega m$ at every world. Hence $m$ is equivalent to $c_p$, contradicting (T). So $m\not\preceq_\omega c_p$ at some world. Theorem~\ref{thm:selection} now shows that $c_p$ dominates $m$ for every $p\in\bigcap_\omega A^m_\omega$. In particular no incoherent model is undominated, so $\U_L\subseteq\C$.
+
+(c) Let $m$ not be a candidate. The argument of (b), with (Tie) in place of (T), gives (S3), and Theorem~\ref{thm:selection} shows that $m$ is dominated by a candidate. Hence $\U_L\subseteq\F$, and (Prot) gives $\F\subseteq\U_L$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ties}]
+If (T) holds, $\U_L\subseteq\C$ by Theorem~\ref{thm:main}(b); if (Tie) holds, $\U_L=\F$ by Theorem~\ref{thm:main}(c). For the converses, note that a model $m$ equivalent to an undominated model $z$ is undominated. Indeed, if $m'$ dominated $m$, then by (P) $m'\preceq_\omega m\preceq_\omega z$ at every world, and at a world where $m\not\preceq_\omega m'$ we would have $z\not\preceq_\omega m'$, since $m\preceq_\omega z\preceq_\omega m'$ would give $m\preceq_\omega m'$; so $m'$ would dominate $z$. By (Prot), every model equivalent to a candidate is therefore undominated. If $\U_L\subseteq\C$, such a model is coherent, which is (T). If $\U_L=\F$, it is a candidate, which is (Tie).
+\end{proof}
+
+\section{The metric on models and the radial family}\label{app:radial}
+
+Let $\gamma$ be the standard Gaussian probability measure on $\R^\Omega$, completed so that it is defined on all measurable sets. It has the same null sets as Lebesgue measure and is invariant under every $\tau_k$. For models $m,m'$, the \emph{change set} is
+\[
+\Ch(m,m')\coloneqq\{f\neq0:r_m(f)\neq r_{m'}(f)\},
+\]
+and $d(m,m')\coloneqq\gamma(\Ch(m,m'))$. $\Ch(m,m')$ is null if and only if $m=m'$ in $\M$, so $d$ is a metric on $\M$. Replacing $\gamma$ by any finite measure with the null sets of Lebesgue measure gives the same convergent sequences, hence the same topology on $\M$.
+
+A ranking has \emph{closed lower sets} if $\{m:m\preceq_\omega m'\}$ is $d$-closed for every world $\omega$ and model $m'$. A candidate family is \emph{continuous} if $p\mapsto c_p$ is continuous from $\Delta$ to $(\M,d)$.
+
+\begin{lemma}\label{lem:radial-cont}
+For every nonempty, closed, convex $M\subseteq\Delta$, the radial family of $M$ is continuous.
+\end{lemma}
+\begin{proof}
+Put $h_p(g)\coloneqq\lE_{K_p}g$. Since $p\mapsto K_p$ is continuous in the Hausdorff metric (the Hausdorff distance between $K_p$ and $K_{p'}$ is at most $\|p-p'\|+|a(p)-a(p')|\max_{q'\in M}\|q'-u\|$), $p\mapsto h_p(g)$ is continuous for each $g$. If $g$ has no zero value and $g\ge0$, then $g>0$ and $h_p(g)>0$. Hence for such $g$, $g\in c_p$ if and only if $h_p(g)>0$. Since $h_p(g)+h_p(-g)\le0$, the response of $c_p$ at $g$ is $1$ if $h_p(g)>0$, $-1$ if $h_p(-g)>0$, and $0$ otherwise. As $E_q\one=1$ for $q\in K_p$, $h_p(g+t\one)=h_p(g)+t$. So each line parallel to $\one$ meets $Z_p\coloneqq\{g:h_p(g)=0\text{ or }h_p(-g)=0\}$ in at most two points, and $Z_p$ is null by Fubini's theorem. Fix $p$. For $g\notin Z_p$ with no zero value, the signs of $h_{p'}(\pm g)$ equal those of $h_p(\pm g)$ for $p'$ near $p$, and therefore so does the response. Since $\gamma$ is finite, dominated convergence gives $d(c_{p'},c_p)\to0$ as $p'\to p$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:radial}]
+(a) For $q'\in M$ and a world $\omega$, $p(\omega)+a(p)(q'(\omega)-\tfrac1n)=(p(\omega)-\min_{\omega'}p(\omega'))+n(\min_{\omega'}p(\omega'))\,q'(\omega)\ge0$, and the values sum to $1$. If $p=a\,u+(1-a)\,q$ with $\min_\omega q(\omega)=0$, then $\min_\omega p(\omega)=a/n$, so $a(p)=a$ and $K_p=a\,u+(1-a)\,q+a(M-u)=a\,M+(1-a)\{q\}$.
+
+(b) Each $c_p$ is coherent by Lemma~\ref{lem:credal}(a). If $p\in\interior\Delta$, then $\supp p=\Omega$ and there is nothing more to prove. If $p\in\bd\Delta$, then $K_p=\{p\}$ by (a), so $c_p=\{g:E_pg>0\}\cup\{g\neq0:g\ge0\}$. Let $p(k)=0$. Then $E_p\tau_kg=E_pg$, and the gambles whose membership in $c_p$ changes under $\tau_k$ lie in $\{g:E_pg=0\}$, which is null and symmetric under $g\mapsto-g$. As $\tau_k(-g)=-\tau_kg$, the responses at $g$ and $\tau_kg$ agree off this set. So $c_p$ ignores $k$.
+
+(c) $c_u=D_{M_D}$ by (a), which equals $D$ up to a null set by Lemma~\ref{lem:credal}(b).
+\end{proof}
+
+\section{The witness ranking}\label{app:witness}
+
+This appendix constructs, for every nonempty $d$-compact set $\G$ of coherent models, a ranking $L_\G$ under which $\G$ is protected and satisfies strong tie exclusion.
+
+\subsection{Fibres}
+
+The responses of a model to the $2^n$ gambles with the same absolute values, but different signs, form its \emph{fibre response}.
+
+\begin{definition}\label{def:fibres}
+For $v\in(0,\infty)^\Omega$ and $S\subseteq\Omega$, let $g_S(v)$ be the gamble with $g_S(v)(\omega)=v(\omega)$ for $\omega\in S$ and $g_S(v)(\omega)=-v(\omega)$ for $\omega\notin S$. A \emph{fibre response} is a map $x:2^\Omega\to\{1,0,-1,\conf\}$ with $x(\Omega\setminus S)=-x(S)$ for every $S$. The fibre response of a model $m$ at $v$ is $x_m(v)(S)\coloneqq r_m(g_S(v))$. It is defined for almost every $v$, and does not depend on the representative of $m$ up to a null set of $v$; here and below, ``almost every $v$'' refers to Lebesgue measure on $(0,\infty)^\Omega$, equivalently to the law of $|f|\coloneqq(|f(\omega)|)_\omega$ under $\gamma$. Every $f$ with no zero value is $g_S(|f|)$ for $S=\{\omega:f(\omega)>0\}$.
+
+For a fibre response $x$ and a world $\omega$:
 \begin{itemize}
-\item the \emph{status} of $S\ni m$ is $\mathrm{st}_m(x,S)\coloneqq x(S)$. The sets $S\ni m$ index the $N\coloneqq2^{n-1}$ classes $\{S,\Omega\setminus S\}$, and $\mathrm{st}_m(X(a),S)=\sigma_m(X,g_S(a))$;
-\item $x\le_my$ means $\mathrm{st}_m(x,S)\le\mathrm{st}_m(y,S)$ for every $S\ni m$\chg{, statuses being ordered by $\conf<-1<0<1$};
-\item $\bar x$ replaces $\conf$ by $0$, and $\chi(x)\coloneqq|\{S\ni m:x(S)=\conf\}|$ (independent of $m$);
-\item for unconfused $x$, $b_m(x)\coloneqq\sum_{S\ni m}x(S)$, and $x$ is \emph{$m$-neutral} if \chg{it is unconfused and} $b_m(x)=0$;
-\item $x$ is \emph{$m$-blind} if $x(S\cup\{m\})=x(S\setminus\{m\})$ for every $S$;
-\item for $k\in\Omega$ and unconfused $x$, $\operatorname{sort}_k(x)(S)\coloneqq\max\{x(S),x(S\setminus\{k\})\}$ if $k\in S$, and $\operatorname{sort}_k(x)(S)\coloneqq\min\{x(S\cup\{k\}),x(S)\}$ if $k\notin S$; this is again a fibre response.
+\item the \emph{status} of $S\ni\omega$ is $\mathrm{st}_\omega(x,S)\coloneqq x(S)$. The sets $S\ni\omega$ index the $N\coloneqq2^{n-1}$ classes $\{S,\Omega\setminus S\}$, and $\mathrm{st}_\omega(x_m(v),S)=\sigma_\omega(m,g_S(v))$;
+\item $x\le_\omega y$ means $\mathrm{st}_\omega(x,S)\le\mathrm{st}_\omega(y,S)$ for every $S\ni\omega$, statuses being ordered by $\conf<-1<0<1$;
+\item $\bar x$ replaces $\conf$ by $0$, and $\chi(x)\coloneqq|\{S\ni\omega:x(S)=\conf\}|$, which does not depend on $\omega$;
+\item for unconfused $x$, $b_\omega(x)\coloneqq\sum_{S\ni\omega}x(S)$, and $x$ is \emph{$\omega$-neutral} if it is unconfused and $b_\omega(x)=0$;
+\item $x$ \emph{ignores} $\omega$ if $x(S\cup\{\omega\})=x(S\setminus\{\omega\})$ for every $S$;
+\item for a world $k$ and unconfused $x$, $\sort_k(x)(S)\coloneqq\max\{x(S),x(S\setminus\{k\})\}$ if $k\in S$, and $\sort_k(x)(S)\coloneqq\min\{x(S\cup\{k\}),x(S)\}$ if $k\notin S$; this is again a fibre response.
 \end{itemize}
-$\T$ is the set of fibre responses that are unconfused, satisfy $x(\Omega)=1$, and are \emph{monotone}: $S\subseteq S'$ implies $x(S)\le x(S')$.
+$\Y$ is the set of fibre responses that are unconfused, satisfy $x(\Omega)=1$, and are \emph{monotone}: $S\subseteq S'$ implies $x(S)\le x(S')$.
 \end{definition}
 
-\chg{Since $R_kg_S(a)=g_{S\triangle\{k\}}(a)$ and $g_S(a)_k>0$ iff $k\in S$,} $\operatorname{sort}_k(X)(a)=\operatorname{sort}_k(X(a))$, $X$ is $m$-blind iff $X(a)$ is $m$-blind for a.e.\ $a$, and $X$ is $k$-monotone iff $X(a)$ is fixed by $\operatorname{sort}_k$ for a.e.\ $a$. For $m\neq k$, $\operatorname{sort}_k$ acts on world-$m$ statuses by replacing, for every $A\ni m$ with $k\notin A$, the pair $(\mathrm{st}_m(x,A\cup\{k\}),\mathrm{st}_m(x,A))$ by its $(\max,\min)$; in particular it permutes world-$m$ statuses.
+Since $\tau_kg_S(v)=g_{S\triangle\{k\}}(v)$, and $g_S(v)(k)>0$ if and only if $k\in S$, we have $x_{\sort_km}(v)=\sort_k(x_m(v))$; $m$ ignores $\omega$ if and only if $x_m(v)$ ignores $\omega$ for almost every $v$; and $m$ is monotone in $k$ if and only if $x_m(v)$ is fixed by $\sort_k$ for almost every $v$. For $\omega\neq k$, $\sort_k$ acts on world-$\omega$ statuses by replacing, for every $A\ni\omega$ with $k\notin A$, the pair $(\mathrm{st}_\omega(x,A\cup\{k\}),\mathrm{st}_\omega(x,A))$ by its $(\max,\min)$; in particular it permutes world-$\omega$ statuses.
 
 \begin{lemma}\label{lem:fibres}
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item If $X\in\C$, then $X(a)\in\T$ for a.e.\ $a$.
-\item For $y\in\T$ and $m\in\Omega$: $b_m(y)\ge0$, with equality iff $y$ is $m$-blind. Every $y\in\T$ fails to be $m$-neutral for some $m$.
-\item Every $m$-blind unconfused fibre response is $m$-neutral.
-\item $\operatorname{sort}_k(y)=y$ for $y\in\T$. For $m\neq k$ and unconfused $x$, $\operatorname{sort}_k(x)$ is unconfused and $b_m(\operatorname{sort}_k(x))=b_m(x)$.
+\item If $m\in\C$, then $x_m(v)\in\Y$ for almost every $v$.
+\item For $y\in\Y$ and every world $\omega$: $b_\omega(y)\ge0$, with equality if and only if $y$ ignores $\omega$. Every $y\in\Y$ fails to be $\omega$-neutral for some $\omega$.
+\item Every unconfused fibre response that ignores $\omega$ is $\omega$-neutral.
+\item $\sort_k(y)=y$ for $y\in\Y$. For $\omega\neq k$ and unconfused $x$, $\sort_k(x)$ is unconfused and $b_\omega(\sort_k(x))=b_\omega(x)$.
 \end{enumerate}
 \end{lemma}
+
 \begin{proof}
-(a) Let $X=D$ in $\M$ with $D$ coherent. \chg{Since $a\mapsto g_S(a)$ is the restriction of a linear isometry, preimages of null sets are null, so} $X(a)=D(a)$ for a.e.\ $a$. $D(a)(\Omega)=1$ by (C1) and (C2). $D(a)$ is unconfused, since $g,-g\in D$ would give $0\in D$ by (C4), against (C2). If $g\le g'$ and $g\in D$, then $g'\in D$ by (C1) and (C4), and likewise $-g'\in D$ implies $-g\in D$. Hence $D(a)$ is monotone.
+(a) Let $m=D$ in $\M$ with $D$ coherent. Since $v\mapsto g_S(v)$ is the restriction of a linear isometry, preimages of null sets are null, so $x_m(v)=x_D(v)$ for almost every $v$. $x_D(v)(\Omega)=1$ by (C1) and (C2). $x_D(v)$ is unconfused, since $g,-g\in D$ would give $0\in D$ by (C4), against (C2). If $g\le g'$ and $g\in D$, then $g'\in D$ by (C1) and (C4), and likewise $-g'\in D$ implies $-g\in D$. Hence $x_D(v)$ is monotone.
 
-(b) For $B\subseteq\Omega\setminus\{m\}$, the complement of $B\cup\{m\}$ is $(\Omega\setminus\{m\})\setminus B$. Hence $\sum_{B}y(B)=-b_m(y)$, and
+(b) For $B\subseteq\Omega\setminus\{\omega\}$, the complement of $B\cup\{\omega\}$ is $(\Omega\setminus\{\omega\})\setminus B$. Hence $\sum_{B}y(B)=-b_\omega(y)$, and
 \[
-b_m(y)=\tfrac12\sum_{B\subseteq\Omega\setminus\{m\}}\bigl(y(B\cup\{m\})-y(B)\bigr).
+b_\omega(y)=\tfrac12\sum_{B\subseteq\Omega\setminus\{\omega\}}\bigl(y(B\cup\{\omega\})-y(B)\bigr).
 \]
-Each summand is $\ge0$ by monotonicity, and all vanish iff $y$ is $m$-blind. If $y$ were $m$-blind for every $m$ it would be constant, but $y(\Omega)=1=-y(\varnothing)$.
+Each summand is $\ge0$ by monotonicity, and all vanish if and only if $y$ ignores $\omega$. If $y$ ignored every world it would be constant, but $y(\Omega)=1=-y(\varnothing)$.
 
-(c) The displayed identity holds for every unconfused $x$, and blindness makes each summand $0$.
+(c) The displayed identity holds for every unconfused $x$, and ignoring $\omega$ makes each summand $0$.
 
-(d) Monotone responses are fixed by every $\max/\min$ exchange. The rest follows because, for $m\neq k$, $\operatorname{sort}_k$ permutes world-$m$ statuses.
+(d) Monotone fibre responses are fixed by every $\max/\min$ exchange. The rest follows because, for $\omega\neq k$, $\sort_k$ permutes world-$\omega$ statuses.
 \end{proof}
 
-\section{The Shapley cost}\label{sec:shapley}
+\subsection{Shapley indices and costs}
 
 Fix $n$. Let $W(k)\coloneqq\binom{n-1}{k}^{-1}$ for $0\le k\le n-1$, $w\coloneqq\min_kW(k)$, $Q\coloneqq\operatorname{lcm}_k\binom{n-1}{k}$, $\varepsilon\coloneqq1/(2nNQ)$, $\Gamma\coloneqq1/\varepsilon$ and $\Lambda\coloneqq\Gamma(n+1)+1$. Since every $\binom{n-1}{k}$ divides $Q$, we have $\varepsilon\le w$.
 
 \begin{definition}\label{def:cost}
-For an unconfused fibre response $x$ and $m\in\Omega$, the \emph{Shapley credit} is
+For an unconfused fibre response $x$ and a world $\omega$, the \emph{Shapley index} is
 \[
-\psi_m(x)\coloneqq\sum_{S\ni m}W(|S|-1)\,x(S).
+\psi_\omega(x)\coloneqq\sum_{S\ni\omega}W(|S|-1)\,x(S).
 \]
-\chg{This is $n$ times the Shapley value \cite{Shapley1953} of player $m$ in the game $S\mapsto\tfrac12(x(S)+1)$.} Further, let
+This is $n$ times the Shapley value \cite{Shapley1953} of player $\omega$ in the game $S\mapsto\tfrac12(x(S)+1)$. Call $y\in\Y$ with $y\le_\omega x$ an \emph{anchor} of $x$ at $\omega$, and let
 \[
-\Psi_m(x)\coloneqq\max\Bigl(\{\varepsilon b_m(x)\}\cup\{\psi_m(y)+\varepsilon(b_m(x)-b_m(y)):y\in\T,\ y\le_mx\}\Bigr).
+\Psi_\omega(x)\coloneqq\max\Bigl(\{\varepsilon b_\omega(x)\}\cup\{\psi_\omega(y)+\varepsilon(b_\omega(x)-b_\omega(y)):y\in\Y,\ y\le_\omega x\}\Bigr).
 \]
-For an arbitrary fibre response $x$, the \emph{cost} at $m$ is $\kappa_m(x)\coloneqq-\Gamma\,\Psi_m(\bar x)+\Lambda\,\chi(x)$.
+For an arbitrary fibre response $x$, the \emph{cost} at $\omega$ is $\kappa_\omega(x)\coloneqq-\Gamma\,\Psi_\omega(\bar x)+\Lambda\,\chi(x)$.
 \end{definition}
 
 \begin{lemma}\label{lem:SH}
-For unconfused $x$, $y$ and $m\in\Omega$:
+For unconfused fibre responses $x$, $y$ and every world $\omega$:
 \begin{enumerate}[label=\textup{(\roman*)}]
-\item $\sum_m\psi_m(x)=n\,x(\Omega)$;
-\item $\psi_m(x)=\tfrac12\sum_{B\subseteq\Omega\setminus\{m\}}W(|B|)\bigl(x(B\cup\{m\})-x(B)\bigr)$;
-\item if $x\le_my$, then $\psi_m(y)-\psi_m(x)\ge w\,(b_m(y)-b_m(x))$;
-\item if $y\in\T$, then $\psi_m(y)\ge w\,b_m(y)\ge0$;
-\item if $\pi$ is a uniformly random ordering of $\Omega$, $P_k$ is the set of its first $k$ elements and $k$ is the position of $m$, then $\psi_m(x)=\tfrac n2\,\mathbb E_\pi\bigl[x(P_k)-x(P_{k-1})\bigr]$;
-\item $|\psi_m(x)|\le n$, and $Q\,\psi_m(x)\in\mathbb Z$.
+\item $\sum_\omega\psi_\omega(x)=n\,x(\Omega)$;
+\item $\psi_\omega(x)=\tfrac12\sum_{B\subseteq\Omega\setminus\{\omega\}}W(|B|)\bigl(x(B\cup\{\omega\})-x(B)\bigr)$;
+\item if $x\le_\omega y$, then $\psi_\omega(y)-\psi_\omega(x)\ge w\,(b_\omega(y)-b_\omega(x))$;
+\item if $y\in\Y$, then $\psi_\omega(y)\ge w\,b_\omega(y)\ge0$;
+\item if $\pi$ is a uniformly random ordering of $\Omega$, $P_k$ is the set of its first $k$ elements and $k$ is the position of $\omega$, then $\psi_\omega(x)=\tfrac n2\,\mathbb E_\pi\bigl[x(P_k)-x(P_{k-1})\bigr]$;
+\item $|\psi_\omega(x)|\le n$, and $Q\,\psi_\omega(x)\in\mathbb Z$.
 \end{enumerate}
 \end{lemma}
+
 \begin{proof}
-(i) $\sum_m\psi_m(x)=\sum_{S\neq\varnothing}|S|\,W(|S|-1)\,x(S)$, and $|S|\,W(|S|-1)=|S|!\,(n-|S|)!/(n-1)!$ is invariant under $S\mapsto\Omega\setminus S$. For $\varnothing\neq S\neq\Omega$ the terms of $S$ and $\Omega\setminus S$ cancel, since $x(\Omega\setminus S)=-x(S)$. The term $S=\Omega$ is $n\,x(\Omega)$.
+(i) $\sum_\omega\psi_\omega(x)=\sum_{S\neq\varnothing}|S|\,W(|S|-1)\,x(S)$, and $|S|\,W(|S|-1)=|S|!\,(n-|S|)!/(n-1)!$ is invariant under $S\mapsto\Omega\setminus S$. For $\varnothing\neq S\neq\Omega$ the terms of $S$ and $\Omega\setminus S$ cancel, since $x(\Omega\setminus S)=-x(S)$. The term $S=\Omega$ is $n\,x(\Omega)$.
 
 (ii) As in the proof of Lemma~\ref{lem:fibres}(b), using $W(k)=W(n-1-k)$.
 
-(iii) \chg{$\psi_m(y)-\psi_m(x)=\sum_{S\ni m}W(|S|-1)\bigl(y(S)-x(S)\bigr)$, where every difference is $\ge0$ and every weight is $\ge w$; and $b_m(y)-b_m(x)$ is the unweighted sum of the same differences.}
+(iii) $\psi_\omega(y)-\psi_\omega(x)=\sum_{S\ni\omega}W(|S|-1)\bigl(y(S)-x(S)\bigr)$, where every difference is $\ge0$ and every weight is $\ge w$; and $b_\omega(y)-b_\omega(x)$ is the unweighted sum of the same differences.
 
 (iv) This follows from (ii), monotonicity and the identity in Lemma~\ref{lem:fibres}(b).
 
-(v) The set $B$ of predecessors of $m$ has probability $|B|!\,(n-1-|B|)!/n!=W(|B|)/n$. Apply (ii).
+(v) The set $B$ of predecessors of $\omega$ has probability $|B|!\,(n-1-|B|)!/n!=W(|B|)/n$. Apply (ii).
 
-(vi) $\sum_{S\ni m}W(|S|-1)=\sum_k\binom{n-1}{k}W(k)=n$, and each $Q\,W(k)$ is an integer.
+(vi) $\sum_{S\ni\omega}W(|S|-1)=\sum_k\binom{n-1}{k}W(k)=n$, and each $Q\,W(k)$ is an integer.
 \end{proof}
 
 \begin{lemma}\label{lem:CH}
-Let $x$ be unconfused with $x(\Omega)=1$ and $x\notin\T$. Let $I\subseteq\Omega$, and for $m\in I$ let $y^m\in\T$ with $y^m\le_mx$. Then $\sum_{m\in I}\psi_m(y^m)\le n-1/Q$.
+Let $x$ be an unconfused fibre response with $x(\Omega)=1$ and $x\notin\Y$. Let $I\subseteq\Omega$, and for $\omega\in I$ let $y^\omega\in\Y$ with $y^\omega\le_\omega x$. Then $\sum_{\omega\in I}\psi_\omega(y^\omega)\le n-1/Q$.
 \end{lemma}
-\begin{proof}
-Fix an ordering $\pi$, let $P_k$ be its first $k$ elements, and put $s_k\coloneqq x(P_k)$. Then $s_0=-1$ and $s_n=1$. Let $\underline s_k\coloneqq\max_{j<k}s_j$ and $\overline s_k\coloneqq\min_{j\ge k}s_j$.
 
-For $m=\pi_k\in I$ put $t_k\coloneqq y^m(P_k)-y^m(P_{k-1})$, which is $\ge0$ by monotonicity. Consider $j\ge k$. Then $m\in P_j$, so $y^m\le_mx$ gives $y^m(P_j)\le s_j$, and monotonicity gives $y^m(P_k)\le y^m(P_j)$. Now consider $j<k$. Then $m\in\Omega\setminus P_j$, so $y^m\le_mx$ gives $-y^m(P_j)\le-s_j$, and monotonicity gives $y^m(P_{k-1})\ge y^m(P_j)$. Hence $0\le t_k\le(\overline s_k-\underline s_k)^+$.
+\begin{proof}
+Fix an ordering $\pi$ of $\Omega$, let $P_k$ be its first $k$ elements, and put $s_k\coloneqq x(P_k)$. Then $s_0=-1$ and $s_n=1$. Let $\underline s_k\coloneqq\max_{j<k}s_j$ and $\overline s_k\coloneqq\min_{j\ge k}s_j$.
+
+For $\omega=\pi_k\in I$ put $t_k\coloneqq y^\omega(P_k)-y^\omega(P_{k-1})$, which is $\ge0$ by monotonicity. Consider $j\ge k$. Then $\omega\in P_j$, so $y^\omega\le_\omega x$ gives $y^\omega(P_j)\le s_j$, and monotonicity gives $y^\omega(P_k)\le y^\omega(P_j)$. Now consider $j<k$. Then $\omega\in\Omega\setminus P_j$, so $y^\omega\le_\omega x$ gives $-y^\omega(P_j)\le-s_j$, and monotonicity gives $y^\omega(P_{k-1})\ge y^\omega(P_j)$. Hence $0\le t_k\le(\overline s_k-\underline s_k)^+$.
 
 Let $k_1<\dots<k_r$ be the positions with $\overline s_k>\underline s_k$. For $i<r$, $\underline s_{k_{i+1}}\ge s_{k_i}\ge\overline s_{k_i}$. Hence
 \[
 \sum_{i}(\overline s_{k_i}-\underline s_{k_i})=\overline s_{k_r}-\underline s_{k_1}-\sum_{i<r}(\underline s_{k_{i+1}}-\overline s_{k_i})\le s_n-s_0=2.\tag{$\ast$}
 \]
 
-Suppose the chain has a descent $s_j>s_{j+1}$. Then every $k\le j$ has $\overline s_k\le s_{j+1}$ and every $k>j$ has $\underline s_k\ge s_j$. If cut positions lie on both sides of $j$, the gap $\underline s_{k_{i+1}}-\overline s_{k_i}$ across $j$ is $\ge s_j-s_{j+1}>0$. If all cut positions lie at or before $j$, then $\overline s_{k_r}\le s_{j+1}<1$. If all lie after $j$, then $\underline s_{k_1}\ge s_j>-1$. If there is no cut, the sum is $0$. In every case $(\ast)$ is strict.
+Suppose the chain has a descent $s_j>s_{j+1}$. Then every $k\le j$ has $\overline s_k\le s_{j+1}$ and every $k>j$ has $\underline s_k\ge s_j$. If positions $k_i$ lie on both sides of $j$, the gap $\underline s_{k_{i+1}}-\overline s_{k_i}$ across $j$ is $\ge s_j-s_{j+1}>0$. If all lie at or before $j$, then $\overline s_{k_r}\le s_{j+1}<1$. If all lie after $j$, then $\underline s_{k_1}\ge s_j>-1$. If there are none, the sum is $0$. In every case $(\ast)$ is strict.
 
-Since $x\notin\T$, $x$ is not monotone. So $x(B)>x(B\cup\{l\})$ for some $B$ and $l\notin B$, and this is a descent of every chain through $B$ and $B\cup\{l\}$. By Lemma~\ref{lem:SH}(v), $\sum_{m\in I}\psi_m(y^m)=\tfrac n2\,\mathbb E_\pi\bigl[\sum_{k:\pi_k\in I}t_k\bigr]$. The expectation is $\le 2$, and it is $<2$ because a chain of probability $\ge1/n!$ has a strict inequality. Hence the sum is $<n$, and it lies in $Q^{-1}\mathbb Z$ by Lemma~\ref{lem:SH}(vi).
+Since $x\notin\Y$, $x$ is not monotone. So $x(B)>x(B\cup\{l\})$ for some $B$ and $l\notin B$, and this is a descent of every chain through $B$ and $B\cup\{l\}$. By Lemma~\ref{lem:SH}(v), $\sum_{\omega\in I}\psi_\omega(y^\omega)=\tfrac n2\,\mathbb E_\pi\bigl[\sum_{k:\pi_k\in I}t_k\bigr]$. The expectation is $\le 2$, and it is $<2$ because a chain of probability $\ge1/n!$ has a strict inequality. Hence the sum is $<n$, and it lies in $Q^{-1}\mathbb Z$ by Lemma~\ref{lem:SH}(vi).
 \end{proof}
 
 \begin{lemma}\label{lem:cost}
-Let $S^\ast\coloneqq-n\Gamma$. Then:
+Let $\kappa^\ast\coloneqq-n\Gamma$. Then:
 \begin{enumerate}[label=\textup{(K\arabic*)}]
-\item if $x\le_mx'$ and $x\neq x'$, then $\kappa_m(x')\le\kappa_m(x)-1$;
-\item $\sum_m\kappa_m(y)=S^\ast$ for $y\in\T$, and $\sum_m\kappa_m(x)\ge S^\ast+1$ for every fibre response $x\notin\T$;
-\item $\kappa_m(x)=0$ for every $m$-neutral $x$;
-\item $\kappa_m(\operatorname{sort}_k(x))\le\kappa_m(x)$ for every unconfused $x$ and $k\neq m$.
+\item if $x\le_\omega x'$ and $x\neq x'$, then $\kappa_\omega(x')\le\kappa_\omega(x)-1$;
+\item $\sum_\omega\kappa_\omega(y)=\kappa^\ast$ for $y\in\Y$, and $\sum_\omega\kappa_\omega(x)\ge \kappa^\ast+1$ for every fibre response $x\notin\Y$;
+\item $\kappa_\omega(x)=0$ for every $\omega$-neutral $x$;
+\item $\kappa_\omega(\sort_k(x))\le\kappa_\omega(x)$ for every unconfused $x$ and every world $k\neq\omega$.
 \end{enumerate}
 \end{lemma}
+
 \begin{proof}
-\emph{Values on $\T$.} For $y\in\T$, $\Psi_m(y)=\psi_m(y)$. The anchor $y$ itself gives $\psi_m(y)$. We have $\varepsilon b_m(y)\le w\,b_m(y)\le\psi_m(y)$. For $y'\in\T$ with $y'\le_my$, $\psi_m(y')+\varepsilon(b_m(y)-b_m(y'))\le\psi_m(y)$ by Lemma~\ref{lem:SH}(iii).
+\emph{Values on $\Y$.} For $y\in\Y$, $\Psi_\omega(y)=\psi_\omega(y)$. The anchor $y$ itself gives $\psi_\omega(y)$. We have $\varepsilon b_\omega(y)\le w\,b_\omega(y)\le\psi_\omega(y)$. For an anchor $y'$ of $y$, $\psi_\omega(y')+\varepsilon(b_\omega(y)-b_\omega(y'))\le\psi_\omega(y)$ by Lemma~\ref{lem:SH}(iii).
 
-\emph{Range.} For unconfused $x$, $-\varepsilon N\le\Psi_m(x)\le n+\varepsilon N$, since $|b_m|\le N$, $b_m(y)\ge0$ and $\psi_m\le n$. As $2\varepsilon N\le1$, the range of $\Gamma\Psi_m$ has length $\le\Gamma(n+1)=\Lambda-1$.
+\emph{Range.} For unconfused $x$, $-\varepsilon N\le\Psi_\omega(x)\le n+\varepsilon N$, since $|b_\omega|\le N$, $b_\omega(y)\ge0$ for $y\in\Y$ and $\psi_\omega\le n$. As $2\varepsilon N\le1$, the range of $\Gamma\Psi_\omega$ has length $\le\Gamma(n+1)=\Lambda-1$.
 
-(K1) First let $x,x'$ be unconfused, and put $\delta\coloneqq b_m(x')-b_m(x)\ge1$. Every anchor of $x$ is an anchor of $x'$, and every term in $\Psi_m$ grows by $\varepsilon\delta$. So $\kappa_m$ drops by at least $\Gamma\varepsilon\delta\ge1$.
+(K1) First let $x,x'$ be unconfused, and put $\delta\coloneqq b_\omega(x')-b_\omega(x)\ge1$. Every anchor of $x$ is an anchor of $x'$, and every term in $\Psi_\omega$ grows by $\varepsilon\delta$. So $\kappa_\omega$ drops by at least $\Gamma\varepsilon\delta\ge1$.
 
-In general, a class confused in $x'$ is confused in $x$. Pass from $x$ to $x'$ in two stages. First change the classes not confused in $x$; this is the unconfused case for $\bar x$, so the cost drops by $\ge1$ if anything changes. Then remove the confusions one at a time. Each removal lowers $\Lambda\chi$ by $\Lambda$ and raises $-\Gamma\Psi_m$ by at most $\Lambda-1$.
+In general, a class confused in $x'$ is confused in $x$. Pass from $x$ to $x'$ in two stages. First change the classes not confused in $x$; this is the unconfused case for $\bar x$, so the cost drops by $\ge1$ if anything changes. Then remove the confusions one at a time. Each removal lowers $\Lambda\chi$ by $\Lambda$ and raises $-\Gamma\Psi_\omega$ by at most $\Lambda-1$.
 
-(K2) For $y\in\T$, $\sum_m\kappa_m(y)=-\Gamma\sum_m\psi_m(y)=S^\ast$ by Lemma~\ref{lem:SH}(i).
+(K2) For $y\in\Y$, $\sum_\omega\kappa_\omega(y)=-\Gamma\sum_\omega\psi_\omega(y)=\kappa^\ast$ by Lemma~\ref{lem:SH}(i).
 
-Let $x\notin\T$ be unconfused with $x(\Omega)=1$. Let $I$ be the set of $m$ at which the maximum defining $\Psi_m(x)$ is attained at an anchor $y^m$. Each anchor term is $\le\psi_m(y^m)+\varepsilon N$, and each other term is $\le\varepsilon N$. By Lemma~\ref{lem:CH}, $\sum_m\Psi_m(x)\le n-1/Q+n\varepsilon N=n-1/(2Q)$. So $\sum_m\kappa_m(x)\ge S^\ast+\Gamma/(2Q)\ge S^\ast+1$.
+Let $x\notin\Y$ be unconfused with $x(\Omega)=1$. Let $I$ be the set of $\omega$ at which the maximum defining $\Psi_\omega(x)$ is attained at an anchor $y^\omega$. Each anchor term is $\le\psi_\omega(y^\omega)+\varepsilon N$, and each other term is $\le\varepsilon N$. By Lemma~\ref{lem:CH}, $\sum_\omega\Psi_\omega(x)\le n-1/Q+n\varepsilon N=n-1/(2Q)$. So $\sum_\omega\kappa_\omega(x)\ge \kappa^\ast+\Gamma/(2Q)\ge \kappa^\ast+1$.
 
-If $x$ is unconfused with $x(\Omega)\neq1$, no $y\in\T$ has $y\le_mx$, since the class $\Omega$ is correct for $y$ at every world. So $\sum_m\Psi_m(x)\le n\varepsilon N\le n-1/(2Q)$\chg{, and again $\sum_m\kappa_m(x)\ge S^\ast+1$}.
+If $x$ is unconfused with $x(\Omega)\neq1$, then $x$ has no anchor at any world, since the class of $\Omega$ is correct for every $y\in\Y$ at every world. So $\sum_\omega\Psi_\omega(x)\le n\varepsilon N\le n-1/(2Q)$, and again $\sum_\omega\kappa_\omega(x)\ge \kappa^\ast+1$.
 
-If $x$ is confused, $\sum_m\kappa_m(x)=\sum_m\kappa_m(\bar x)+n\Lambda\chi(x)\ge S^\ast+n\Lambda$\chg{, since $\sum_m\kappa_m(\bar x)\ge S^\ast$ by the cases already treated}.
+If $x$ is confused, $\sum_\omega\kappa_\omega(x)=\sum_\omega\kappa_\omega(\bar x)+n\Lambda\chi(x)\ge \kappa^\ast+n\Lambda$, since $\sum_\omega\kappa_\omega(\bar x)\ge \kappa^\ast$ by the cases already treated.
 
-(K3) Let \chg{$x$ be unconfused with} $b_m(x)=0$, and let $y\in\T$ with $y\le_mx$. Then $0\le b_m(y)\le b_m(x)=0$, so the statuses of $y$ and $x$ coincide and $y=x$. By Lemma~\ref{lem:fibres}(b), $y$ is $m$-blind, so $\psi_m(y)=0$ by Lemma~\ref{lem:SH}(ii). Every term of $\Psi_m(x)$ is therefore $0$.
+(K3) Let $x$ be unconfused with $b_\omega(x)=0$, and let $y$ be an anchor of $x$ at $\omega$. Then $0\le b_\omega(y)\le b_\omega(x)=0$, so the statuses of $y$ and $x$ coincide and $y=x$. By Lemma~\ref{lem:fibres}(b), $y$ ignores $\omega$, so $\psi_\omega(y)=0$ by Lemma~\ref{lem:SH}(ii). Every term of $\Psi_\omega(x)$ is therefore $0$.
 
-(K4) \chg{The pairs $\{A,A\cup\{k\}\}$ with $A\ni m$, $k\notin A$ are disjoint and $\operatorname{sort}_k$ acts on each separately, so $\operatorname{sort}_k(x)$ arises from $x$ by exchanges on one pair at a time.} It suffices to treat one exchange: $A\ni m$, $k\notin A$, with $\mathrm{st}_m(x,A\cup\{k\})=\ell<h=\mathrm{st}_m(x,A)$, the exchange producing $z$. Then $b_m(z)=b_m(x)$. If $y\in\T$ with $y\le_mx$, monotonicity gives $\mathrm{st}_m(y,A)\le\mathrm{st}_m(y,A\cup\{k\})\le\ell$, so $y\le_mz$. The anchors of $x$ are anchors of $z$ with the same terms, so $\Psi_m(z)\ge\Psi_m(x)$.
+(K4) The pairs $\{A,A\cup\{k\}\}$ with $A\ni\omega$, $k\notin A$ are disjoint and $\sort_k$ acts on each separately, so $\sort_k(x)$ arises from $x$ by exchanges on one pair at a time. It suffices to treat one exchange: $A\ni\omega$, $k\notin A$, with $\mathrm{st}_\omega(x,A\cup\{k\})=\ell<h=\mathrm{st}_\omega(x,A)$, the exchange producing $z$. Then $b_\omega(z)=b_\omega(x)$. If $y$ is an anchor of $x$ at $\omega$, monotonicity gives $\mathrm{st}_\omega(y,A)\le\mathrm{st}_\omega(y,A\cup\{k\})\le\ell$, so $y\le_\omega z$. The anchors of $x$ are anchors of $z$ with the same terms, so $\Psi_\omega(z)\ge\Psi_\omega(x)$.
 \end{proof}
 
-\section{Realisation}\label{sec:realisation}
+\subsection{The ranking}
 
-\begin{definition}[The ranking $L_\F$]\label{def:witness}
-Let $\F\subseteq\C$ be nonempty and $d$-compact, and let $0<\theta<\tfrac12$. For $X,Y\in\M$ and $m\in\Omega$ put:
+\chg{The ranking scores a model at a world in two ways. The \emph{base score} rescales the cost of Definition~\ref{def:cost}, integrated over the fibres; higher is better. The \emph{benchmark score} compares the model with each member of $\G$: it is that member's base score less a multiple of how far the model's guidance at the world falls short of the member's, maximised over $\G$, or $0$ if every such amount is negative.
+
+For models $m,m'$ and a world $\omega$, write $m'\trianglelefteq_\omega m$ if $\sigma_\omega(m',f)\le\sigma_\omega(m,f)$ for almost every $f$: at $\omega$, the advice of $m$ is nowhere worse than that of $m'$. This relation is reflexive and transitive.
+
+To measure shortfalls, encode the statuses by $s(\conf)\coloneqq-2$, $s(-1)\coloneqq-1$, $s(0)\coloneqq0$ and $s(1)\coloneqq1$. For fibre responses $x,y$, a world $\omega$ and models $m,m'$, put
+\[
+D_\omega(x,y)\coloneqq\sum_{S\ni\omega}\bigl(s(\mathrm{st}_\omega(y,S))-s(\mathrm{st}_\omega(x,S))\bigr)^+,\qquad h_\omega(m,m')\coloneqq\int D_\omega\bigl(x_m(|f|),x_{m'}(|f|)\bigr)\,d\gamma(f),
+\]
+where $u^+\coloneqq\max\{u,0\}$. So $D_\omega(x,y)$ adds up, over the $N$ classes, the number of steps by which the world-$\omega$ status of $x$ falls below that of $y$; classes in which $x$ is at least as good as $y$ contribute nothing. Each term lies in $\{0,1,2,3\}$, so $0\le D_\omega\le3N$, and $D_\omega(x,y)\ge1$ whenever $D_\omega(x,y)>0$. We call $h_\omega(m,m')$ the \emph{shortfall} of $m$ against $m'$ at $\omega$.}
+
+\begin{lemma}\label{lem:shortfall}
+\chg{For models $m,m'$ and a world $\omega$, the following are equivalent: \textup{(i)} $m'\trianglelefteq_\omega m$; \textup{(ii)} for almost every $v$, $\mathrm{st}_\omega(x_{m'}(v),S)\le\mathrm{st}_\omega(x_m(v),S)$ for every $S\ni\omega$; \textup{(iii)} $h_\omega(m,m')=0$.}
+\end{lemma}
+
+\begin{proof}
+\chg{For each $S$, the map $v\mapsto g_S(v)$ carries $(0,\infty)^\Omega$ isometrically onto an open orthant, with inverse $f\mapsto|f|$, so it maps null sets to null sets in both directions. For $S\ni\omega$, $\sigma_\omega(m,g_S(v))=\mathrm{st}_\omega(x_m(v),S)$. Every gamble $f$ with no zero value is $g_S(|f|)$ with $S=\{\omega':f(\omega')>0\}$; if $\omega\notin S$, then $-f=g_{\Omega\setminus S}(|f|)$ with $\omega\in\Omega\setminus S$, and $\sigma_\omega(m,f)=\sigma_\omega(m,-f)$, because $r_m(-f)=-r_m(f)$: the two responses are confused together, and otherwise $\sgn(-f(\omega))\,r_m(-f)=\sgn(f(\omega))\,r_m(f)$. Hence the set of $f$ with $\sigma_\omega(m',f)>\sigma_\omega(m,f)$ is null if and only if, for each $S\ni\omega$, the set of $v$ with $\mathrm{st}_\omega(x_{m'}(v),S)>\mathrm{st}_\omega(x_m(v),S)$ is null. This gives (i)$\Leftrightarrow$(ii). Since $s$ is strictly increasing and $u^+>0$ if and only if $u>0$, $D_\omega(x_m(v),x_{m'}(v))=0$ exactly when the inequalities in (ii) hold at $v$. As $D_\omega\ge0$, and ``almost every $v$'' refers equally to the law of $|f|$ under $\gamma$ (Definition~\ref{def:fibres}), this gives (ii)$\Leftrightarrow$(iii).}
+\end{proof}
+
+\begin{definition}\label{def:witness}
+\chg{Let $\G\subseteq\C$ be nonempty and $d$-compact. Let $R_\kappa\coloneqq\max_{\omega,x}\kappa_\omega(x)-\min_{\omega,x}\kappa_\omega(x)$, the extremes being over the finitely many worlds and fibre responses, and $\eta\coloneqq R_\kappa/(n\Gamma)$. Fix $0<t<1$ and $\alpha>\eta$. For a model $m$ and a world $\omega$ put
 \begin{align*}
-\ell_m(X)&\coloneqq\int\kappa_m(X(|f|))\,d\gamma(f),\\
-\rho(X,Y)&\coloneqq\gamma\{f:X(|f|)\neq Y(|f|)\},\qquad\rho_\F(X)\coloneqq\min_{Y\in\F}\rho(X,Y),\\
-\iota_m(X)&\coloneqq\gamma\{f:X(|f|)\text{ is not $m$-neutral}\},\\
-V_m(X)&\coloneqq\ell_m(X)+\theta\,\iota_m(X)\,\rho_\F(X).
+\ell_\omega(m)&\coloneqq\int\kappa_\omega(x_m(|f|))\,d\gamma(f),\qquad \beta_\omega(m)\coloneqq-\frac{\ell_\omega(m)}{n\Gamma},\\
+e_\omega(m)&\coloneqq\max\Bigl\{0,\ \sup_{C\in\G}\bigl(\beta_\omega(C)-\alpha\,h_\omega(m,C)\bigr)\Bigr\},\\
+v_\omega(m)&\coloneqq t\,\beta_\omega(m)+(1-t)\,e_\omega(m).
 \end{align*}
-$L_\F$ is the ranking with $X\preceq_mY$ iff $V_m(X)\le V_m(Y)$.
+$L_\G$ is the ranking with $m\preceq_\omega m'$ if and only if $v_\omega(m)\ge v_\omega(m')$.}
 \end{definition}
 
-For a measurable $C$, let $\sat C\coloneqq\bigcup_{\eta\in\{\pm1\}^n}R_\eta C$, where $R_\eta$ reverses the coordinates $k$ with $\eta_k=-1$. Then $\gamma(\sat C)\le2^n\gamma(C)$. Moreover\chg{, for a.e.\ $f$,} $X(|f|)\neq Y(|f|)$ iff $f\in\sat C(X,Y)$, so $\rho(X,Y)=\gamma(\sat C(X,Y))$.
+\chg{The supremum defining $e_\omega$ is attained (Lemma~\ref{lem:benchmark}(b)). The benchmark score depends on $\G$ and penalises the shortfall of $m$ against members of $\G$. That shortfall is one-sided: by Lemma~\ref{lem:shortfall}, $h_\omega(m,C)=0$ whenever $C\trianglelefteq_\omega m$. So it is a shortfall in guidance at one world, not a distance from $m$ to $\G$, and neither score tests whether $m$ is coherent. The weight $\alpha$ must not be too small; see the remarks after Theorem~\ref{thm:realisation}.}
+
+For a measurable set $A$ of gambles, let $\sat A\coloneqq\bigcup_{K\subseteq\Omega}\tau_KA$, where $\tau_K$ reverses the signs at the worlds of $K$. Then $\gamma(\sat A)\le2^n\gamma(A)$. \chg{Put $\rho(m,m')\coloneqq\gamma\{f:x_m(|f|)\neq x_{m'}(|f|)\}$.} Moreover, for almost every $f$, $x_m(|f|)\neq x_{m'}(|f|)$ if and only if $f\in\sat\Ch(m,m')$, so $\rho(m,m')=\gamma(\sat\Ch(m,m'))$.
 
 \begin{lemma}\label{lem:lipschitz}
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $\rho$ is a \chg{metric on $\M$}, and $\rho(X,Y)\le 2^n\gamma(C(X,Y))$.
-\item The minimum defining $\rho_\F$ is attained.
-\item With $c\coloneqq\chg{\max_{m,x}\kappa_m(x)-\min_{m,x}\kappa_m(x)}$: $|\ell_m(X)-\ell_m(Y)|\le c\,\rho(X,Y)$, and
-\[|\iota_m(X)\rho_\F(X)-\iota_m(Y)\rho_\F(Y)|\le2\rho(X,Y).\]
-\item Each $V_m$ is $d$-continuous.
+\item $\rho$ is a metric on $\M$, and $\rho(m,m')\le 2^n d(m,m')$.
+\item \chg{$|\ell_\omega(m)-\ell_\omega(m')|\le R_\kappa\,\rho(m,m')$, so $|\beta_\omega(m)-\beta_\omega(m')|\le\eta\,\rho(m,m')$. Hence each $\beta_\omega$ is $d$-continuous.}
+\item \chg{$|h_\omega(m,C)-h_\omega(m',C)|\le3N\rho(m,m')$ and $|h_\omega(m,C)-h_\omega(m,C')|\le3N\rho(C,C')$ for all models $m,m',C,C'$.}
 \end{enumerate}
 \end{lemma}
+
 \begin{proof}
-(a) is immediate from the above, since $\gamma$ and $\mu$ have the same null sets.
+(a) is immediate from the above, since $\Ch(m,m')$ is null only if $m=m'$ in $\M$.
 
-(b) $Y\mapsto\rho(X,Y)$ is $1$-Lipschitz for $\rho$, and $\rho(Y,Y')\le2^n\gamma(C(Y,Y'))$. Since $\gamma\ll\mu$ with $\gamma$ finite, $\gamma(C)\to0$ as $\mu(C)\to0$. So the map is $d$-continuous on the $d$-compact set $\F$.
+\chg{(b) The integrands differ only on $\sat\Ch(m,m')$. Continuity of $\beta_\omega$ follows with (a).
 
-(c) The integrands differ only on $\sat C(X,Y)$. For the product, use $\iota_m,\rho_\F\in[0,1]$, $|\iota_m(X)-\iota_m(Y)|\le\rho(X,Y)$ and $|\rho_\F(X)-\rho_\F(Y)|\le\rho(X,Y)$.
-
-(d) follows from (c), (a) and absolute continuity of $\gamma$ with respect to $\mu$.
+(c) $D_\omega$ takes values in $[0,3N]$, and the integrands differ only where $x_m(|f|)\neq x_{m'}(|f|)$, respectively $x_C(|f|)\neq x_{C'}(|f|)$.}
 \end{proof}
+
+\begin{lemma}\label{lem:base}
+\chg{For every model $m$ and every world $\omega$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\sum_\omega\beta_\omega(m)\le1$, with equality if and only if $x_m(v)\in\Y$ for almost every $v$; in that case $\beta_\omega(m)\ge0$ for every $\omega$. In particular every coherent model $C$ has $\beta_\omega(C)\ge0$ and $\sum_\omega\beta_\omega(C)=1$.
+\item If $m'\trianglelefteq_\omega m$, then $\beta_\omega(m)-\beta_\omega(m')\ge\rho(m,m')/(n\Gamma)$; this is positive whenever $\Ch(m,m')$ is non-null.
+\item $\beta_\omega(\sort_km)\ge\beta_\omega(m)$ for every unconfused $m$ and every world $k\neq\omega$.
+\item $\beta_j(m)=0$ for every unconfused model $m$ that ignores $j$.
+\item $\sum_\omega\beta_\omega(m)^+\le1$.
+\end{enumerate}}
+\end{lemma}
+
+\begin{proof}
+\chg{Put $\beta^0_\omega(x)\coloneqq-\kappa_\omega(x)/(n\Gamma)$ for a fibre response $x$, so that $\beta_\omega(m)=\int\beta^0_\omega(x_m(|f|))\,d\gamma(f)$. For unconfused $x$, $\beta^0_\omega(x)=\Psi_\omega(x)/n$.
+
+(a) By (K2), $\sum_\omega\beta^0_\omega(y)=1$ for $y\in\Y$ and $\sum_\omega\beta^0_\omega(x)\le1-1/(n\Gamma)$ for $x\notin\Y$. Integrating gives the first claim. For $y\in\Y$, $\beta^0_\omega(y)=\psi_\omega(y)/n\ge0$, by the values on $\Y$ in the proof of Lemma~\ref{lem:cost} and Lemma~\ref{lem:SH}(iv); this gives the second. The third follows by Lemma~\ref{lem:fibres}(a).
+
+(b) Off the null set $\{f:f(\omega)=0\}$, statuses at $\omega$ differ exactly where responses differ. So $x_{m'}(|f|)\le_\omega x_m(|f|)$ for almost every $f$, with $x_{m'}(|f|)\neq x_m(|f|)$ for almost every $f\in\sat\Ch(m,m')$ and for almost no other $f$. By (K1), $\ell_\omega(m')-\ell_\omega(m)\ge\gamma(\sat\Ch(m,m'))=\rho(m,m')$, and $\rho(m,m')\ge\gamma(\Ch(m,m'))$.
+
+(c) is (K4), since $x_{\sort_km}(v)=\sort_k(x_m(v))$. (d) follows from Lemma~\ref{lem:fibres}(c) and (K3).
+
+(e) We show $\sum_\omega\Psi_\omega(x)^+\le n$ for every unconfused fibre response $x$. If $x\in\Y$, then $\Psi_\omega(x)=\psi_\omega(x)\ge0$ and $\sum_\omega\psi_\omega(x)=n$, by the values on $\Y$ and Lemma~\ref{lem:SH}(i),(iv). If $x(\Omega)\neq1$, then $x$ has no anchor at any world (the class of $\Omega$ is correct for every $y\in\Y$), so $\Psi_\omega(x)=\varepsilon b_\omega(x)\le\varepsilon N$ and $\sum_\omega\Psi_\omega(x)^+\le n\varepsilon N=1/(2Q)$. Now let $x\notin\Y$ with $x(\Omega)=1$. Let $I$ be the set of worlds $\omega$ with $\Psi_\omega(x)>0$ at which the maximum defining $\Psi_\omega(x)$ is attained at an anchor $y^\omega$. For $\omega\in I$, $\Psi_\omega(x)=\psi_\omega(y^\omega)+\varepsilon(b_\omega(x)-b_\omega(y^\omega))\le\psi_\omega(y^\omega)+\varepsilon N$, since $b_\omega(x)\le N$ and $b_\omega(y^\omega)\ge0$ by Lemma~\ref{lem:fibres}(b). For $\omega\notin I$ with $\Psi_\omega(x)>0$, $\Psi_\omega(x)=\varepsilon b_\omega(x)\le\varepsilon N$. By Lemma~\ref{lem:CH}, which holds for every set $I$ of worlds,
+\[
+\sum_\omega\Psi_\omega(x)^+\le\sum_{\omega\in I}\psi_\omega(y^\omega)+n\varepsilon N\le n-\frac1Q+\frac1{2Q}<n .
+\]
+Hence $\sum_\omega\beta^0_\omega(x)^+\le1$ for every unconfused $x$. For confused $x$, $\beta^0_\omega(x)=\beta^0_\omega(\bar x)-\Lambda\chi(x)/(n\Gamma)\le\beta^0_\omega(\bar x)$, so the same bound holds. Finally $\beta_\omega(m)^+\le\int\beta^0_\omega(x_m(|f|))^+\,d\gamma(f)$, and summing over the finitely many worlds gives the claim.}
+\end{proof}
+
+\begin{lemma}\label{lem:benchmark}
+\chg{Let $\G$, $t$ and $\alpha$ be as in Definition~\ref{def:witness}, and let $\omega$ be a world.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Repair inequality.} For all models $m$ and $C$,
+\[
+\beta_\omega(C)-\alpha\,h_\omega(m,C)\le\beta_\omega(m)-(\alpha-\eta)\,h_\omega(m,C).
+\]
+\item The supremum defining $e_\omega(m)$ is attained for every model $m$. Moreover $0\le e_\omega(m)\le\beta_\omega(m)^+$ for every model $m$, and $e_\omega(C)=\beta_\omega(C)$ for every $C\in\G$.
+\item For all models $m,m'$, $|e_\omega(m)-e_\omega(m')|\le3N\alpha\,\rho(m,m')$ and $|v_\omega(m)-v_\omega(m')|\le\bigl(t\eta+3(1-t)N\alpha\bigr)\rho(m,m')$. In particular $e_\omega$ and $v_\omega$ are Lipschitz for $d$, with an extra factor $2^n$.
+\end{enumerate}}
+\end{lemma}
+\begin{proof}
+\chg{(a) Let $E\coloneqq\{f:\sigma_\omega(m,f)<\sigma_\omega(C,f)\}$. It is measurable, and $E=-E$ because $\sigma_\omega(\cdot,-f)=\sigma_\omega(\cdot,f)$. Let $m'$ be the model with response $r_C$ on $E$ and $r_m$ off $E$; this response is odd, so $m'$ is a model (Section~\ref{sec:models}). Off $E$, $\sigma_\omega(m',f)=\sigma_\omega(m,f)\ge\sigma_\omega(C,f)$; on $E$, $\sigma_\omega(m',f)=\sigma_\omega(C,f)$. So $C\trianglelefteq_\omega m'$, and Lemma~\ref{lem:base}(b) gives $\beta_\omega(C)\le\beta_\omega(m')$.
+
+Now compare the fibres of $m$ and $m'$. For almost every $v$ and every $S\ni\omega$, $g_S(v)\in E$ if and only if $\mathrm{st}_\omega(x_m(v),S)<\mathrm{st}_\omega(x_C(v),S)$, and $g_{\Omega\setminus S}(v)=-g_S(v)$. So $x_{m'}(v)\neq x_m(v)$ if and only if some class has a lower world-$\omega$ status in $x_m(v)$ than in $x_C(v)$, that is, if and only if $D_\omega(x_m(v),x_C(v))>0$; and then $D_\omega(x_m(v),x_C(v))\ge1$. Hence $\rho(m,m')\le h_\omega(m,C)$. By Lemma~\ref{lem:lipschitz}(b), $\beta_\omega(m')\le\beta_\omega(m)+\eta\,h_\omega(m,C)$. Combining the two bounds gives the claim.
+
+(b) By Lemma~\ref{lem:lipschitz}, $C\mapsto\beta_\omega(C)-\alpha h_\omega(m,C)$ is Lipschitz for $\rho$, hence continuous for $d$ since $\rho\le2^nd$. It therefore attains its maximum on the nonempty compact set $\G$. By (a) and $\alpha>\eta$, every term is at most $\beta_\omega(m)$, so $e_\omega(m)\le\max\{0,\beta_\omega(m)\}$. For $C\in\G$, $h_\omega(C,C)=0$, so $e_\omega(C)\ge\beta_\omega(C)$; and $\beta_\omega(C)\ge0$ by Lemma~\ref{lem:base}(a), so $e_\omega(C)\le\beta_\omega(C)$.
+
+(c) For fixed $C$, $m\mapsto\beta_\omega(C)-\alpha h_\omega(m,C)$ is $3N\alpha$-Lipschitz for $\rho$ by Lemma~\ref{lem:lipschitz}(c). These functions are bounded above by $\max_{\G}\beta_\omega$, so their supremum is finite and $3N\alpha$-Lipschitz, and so is its maximum with $0$. The bound for $v_\omega$ follows with Lemma~\ref{lem:lipschitz}(b), and the bound for $d$ with Lemma~\ref{lem:lipschitz}(a).}
+\end{proof}
+
+We say that a ranking \emph{protects} a set $\G$ of models if no member of $\G$ is dominated, and that it satisfies (Tie) \emph{for} $\G$ if every model equivalent to a member of $\G$ belongs to $\G$.
 
 \begin{theorem}\label{thm:realisation}
-Let $\F\subseteq\C$ be nonempty and $d$-compact. Then $L_\F$ satisfies (P), (G), (G$^+$), (SM), (BP), (Comp), (Prot) and (Tie) for $\F$, and both $\{X:X\preceq_iY\}$ and $\{X:Y\preceq_iX\}$ are $d$-closed. Moreover:
+Let $\G\subseteq\C$ be nonempty and $d$-compact\chg{, $0<t<1$ and $\alpha>\eta$}. Then $L_\G$ satisfies \textup{(P)}, \textup{(Comp)}, \textup{(G)}, \textup{(G$^+$)}, \textup{(SM)} and \textup{(BP)}, protects $\G$ and satisfies \textup{(Tie)} for $\G$. \chg{Each $v_\omega$ is $d$-Lipschitz; in particular, for every world $\omega$ and model $m'$, both $\{m:m\preceq_\omega m'\}$ and $\{m:m'\preceq_\omega m\}$ are $d$-closed.} Moreover:
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item \chg{if there is $Y\in\F$ with $X\preceq_mY$ for every $m$, then $X\in\F$};
-\item \chg{if $\sigma_m(X,f)>\sigma_m(Y,f)$ for a.e.\ $f\in C(X,Y)$ and $C(X,Y)$ is non-null, then $X\prec_mY$};
-\item $V_m(\operatorname{sort}_k(X))\le V_m(X)$ for every unconfused $X$ and $k\neq m$;
-\item $V_j$ vanishes on every $j$-blind unconfused model.
+\item if some $m'\in\G$ satisfies $m\preceq_\omega m'$ at every world $\omega$, then $m\in\G$;
+\item if $\sigma_\omega(m,f)\ge\sigma_\omega(m',f)$ for almost every $f$ and $\Ch(m,m')$ is non-null, then $m\prec_\omega m'$\chg{; this includes changes from confused to wrong advice};
+\item \chg{$v_\omega(\sort_km)\ge v_\omega(m)$} for every unconfused $m$ and every world $k\neq\omega$;
+\item \chg{$v_j$} vanishes on every unconfused model that ignores $j$.
 \end{enumerate}
 \end{theorem}
+
 \begin{proof}
-(P) and (Comp) hold because the $V_m$ are real-valued. Closedness holds by Lemma~\ref{lem:lipschitz}(d).
+\chg{(P) and (Comp) hold because the $v_\omega$ are real-valued. Lipschitz continuity is Lemma~\ref{lem:benchmark}(c), and it makes both kinds of set closed.
 
-(G), (G$^+$) and (b). Suppose $\sigma_m(X,f)>\sigma_m(Y,f)$ for a.e.\ $f\in C\coloneqq C(X,Y)$. Then $Y(|f|)\le_mX(|f|)$ for a.e.\ $f$, \chg{with $Y(|f|)\neq X(|f|)$ exactly for a.e.\ $f\in\sat C$}. By (K1), $\ell_m(Y)-\ell_m(X)\ge\gamma(\sat C)=\rho(X,Y)$. With Lemma~\ref{lem:lipschitz}(c), $V_m(Y)-V_m(X)\ge(1-2\theta)\rho(X,Y)$. This is $\ge0$, and $>0$ whenever $C$ is non-null.
+(G), (G$^+$) and (b). Suppose $\sigma_\omega(m,f)\ge\sigma_\omega(m',f)$ for almost every $f$, that is, $m'\trianglelefteq_\omega m$. By Lemma~\ref{lem:shortfall}, for almost every $v$ the world-$\omega$ status of each class is at least as high in $x_m(v)$ as in $x_{m'}(v)$. As $s$ and $u\mapsto u^+$ are nondecreasing, $D_\omega(x_m(v),y)\le D_\omega(x_{m'}(v),y)$ for every fibre response $y$. So $h_\omega(m,C)\le h_\omega(m',C)$ for every $C\in\G$, and $e_\omega(m)\ge e_\omega(m')$. By Lemma~\ref{lem:base}(b), $v_\omega(m)-v_\omega(m')\ge t\rho(m,m')/(n\Gamma)$. This is $\ge0$, which gives (G), and $>0$ whenever $\Ch(m,m')$ is non-null, which gives (b). (G$^+$) follows from (b), since its hypothesis makes $\Ch(m,m')$ non-null.
 
-(Prot). By (K2), $\sum_m\ell_m(X)\ge S^\ast$, with equality iff $X(a)\in\T$ for a.e.\ $a$. For $Y\in\F$, equality holds by Lemma~\ref{lem:fibres}(a), and $\rho_\F(Y)=0$. So $Y$ minimises $\sum_mV_m$. A dominator of $Y$ would have strictly smaller sum.
+Protection. By Lemma~\ref{lem:base}(a),(e) and Lemma~\ref{lem:benchmark}(b), $\sum_\omega e_\omega(m)\le\sum_\omega\beta_\omega(m)^+\le1$ and $\sum_\omega\beta_\omega(m)\le1$, so $\sum_\omega v_\omega(m)\le t+(1-t)=1$ for every model $m$. For $C\in\G$, $v_\omega(C)=\beta_\omega(C)$ by Lemma~\ref{lem:benchmark}(b), so $\sum_\omega v_\omega(C)=1$ by Lemma~\ref{lem:base}(a). A model dominating $C$ would have $v_\omega\ge v_\omega(C)$ at every world and $>$ at some world, so a total greater than $1$, which is impossible.
 
-(a) and (Tie). Let $Y\in\F$ with $V_m(X)\le V_m(Y)$ for every $m$. Then $\sum_mV_m(X)\le S^\ast$. So $X(a)\in\T$ for a.e.\ $a$, and $\iota_m(X)\rho_\F(X)=0$ for every $m$. By Lemma~\ref{lem:fibres}(b), the sets $\{a:X(a)\text{ is not $m$-neutral}\}$, $m\in\Omega$, cover a.e.\ $a$, so $\iota_m(X)>0$ for some $m$. Hence $\rho_\F(X)=0$, and $X\in\F$ by Lemma~\ref{lem:lipschitz}(a, b).
+(a) and (Tie). Let $m'\in\G$ with $v_\omega(m)\ge v_\omega(m')$ at every world. Then $\sum_\omega v_\omega(m)\ge1$, so $\sum_\omega v_\omega(m)=1$. As both $\sum_\omega\beta_\omega(m)$ and $\sum_\omega e_\omega(m)$ are at most $1$ and $t,1-t>0$, both equal $1$. By Lemma~\ref{lem:base}(a), $\beta_\omega(m)\ge0$ at every world, so $e_\omega(m)\le\beta_\omega(m)$ by Lemma~\ref{lem:benchmark}(b), and equality of the totals gives $e_\omega(m)=\beta_\omega(m)$ at every world. Choose $\omega$ with $e_\omega(m)>0$, and by Lemma~\ref{lem:benchmark}(b) choose $C\in\G$ with $e_\omega(m)=\beta_\omega(C)-\alpha h$, where $h\coloneqq h_\omega(m,C)$. By Lemma~\ref{lem:benchmark}(a), $\beta_\omega(m)=\beta_\omega(C)-\alpha h\le\beta_\omega(m)-(\alpha-\eta)h$. As $\alpha>\eta$, $h=0$. So $C\trianglelefteq_\omega m$ by Lemma~\ref{lem:shortfall}, and $\beta_\omega(C)=\beta_\omega(m)$. By Lemma~\ref{lem:base}(b), $\Ch(C,m)$ is null, so $m=C\in\G$. Since a model equivalent to $m'$ satisfies the hypothesis of (a), (Tie) for $\G$ follows.
 
-(c) and (SM). Let $X$ be unconfused, $k\neq m$, and $X'\coloneqq\operatorname{sort}_k(X)$. Then:
-\begin{itemize}
-\item $\ell_m(X')\le\ell_m(X)$, by (K4);
-\item $\iota_m(X')=\iota_m(X)$, by Lemma~\ref{lem:fibres}(d);
-\item for $Y\in\F$, \chg{$Y(a)\in\T$ for a.e.\ $a$ by Lemma~\ref{lem:fibres}(a), and} $X(a)=Y(a)\in\T$ implies $X'(a)=Y(a)$, again by Lemma~\ref{lem:fibres}(d), so $\rho(X',Y)\le\rho(X,Y)$ and $\rho_\F(X')\le\rho_\F(X)$.
-\end{itemize}
-Hence $V_m(X')\le V_m(X)$, and $X\prec_mY$ implies $X'\prec_mY$ for every $Y$.
+(c) and (SM). Let $m$ be unconfused, $k\neq\omega$, and $m''\coloneqq\sort_km$. By Lemma~\ref{lem:base}(c), $\beta_\omega(m'')\ge\beta_\omega(m)$. We show that $h_\omega(m'',C)\le h_\omega(m,C)$ for every $C\in\G$; then $e_\omega(m'')\ge e_\omega(m)$. For almost every $v$, the fibre response $y\coloneqq x_C(v)$ lies in $\Y$ (Lemma~\ref{lem:fibres}(a)), $x\coloneqq x_m(v)$ is unconfused, and $x_{m''}(v)=\sort_k(x)$. The pairs $\{A,A\cup\{k\}\}$ with $A\ni\omega$ and $k\notin A$ partition the sets containing $\omega$, and $\sort_k$ acts on each pair separately: it leaves the pair alone if $x(A\cup\{k\})\ge x(A)$, and otherwise exchanges the two values. Consider an exchanged pair, with $p\coloneqq s(x(A\cup\{k\}))<q\coloneqq s(x(A))$, and put $y_1\coloneqq s(y(A\cup\{k\}))$ and $y_2\coloneqq s(y(A))$. Since $y$ is monotone, $y_1\ge y_2$. The pair contributes $(y_1-p)^++(y_2-q)^+$ to $D_\omega(x,y)$ and $(y_1-q)^++(y_2-p)^+$ to $D_\omega(\sort_k(x),y)$. The four numbers satisfy $y_1-p\ge\max\{y_1-q,\,y_2-p\}$ and $y_2-q\le\min\{y_1-q,\,y_2-p\}$, and $(y_1-p)+(y_2-q)=(y_1-q)+(y_2-p)$. So $y_1-q$ and $y_2-p$ are the two convex combinations $\lambda(y_1-p)+(1-\lambda)(y_2-q)$ and $(1-\lambda)(y_1-p)+\lambda(y_2-q)$ for some $\lambda\in[0,1]$, and convexity of $u\mapsto u^+$ gives $(y_1-q)^++(y_2-p)^+\le(y_1-p)^++(y_2-q)^+$. Summing over the pairs, $D_\omega(\sort_k(x),y)\le D_\omega(x,y)$, and integrating gives $h_\omega(m'',C)\le h_\omega(m,C)$. Therefore $v_\omega(m'')\ge v_\omega(m)$, and $m\prec_\omega m'$ implies $m''\prec_\omega m'$ for every model $m'$.
 
-(d) and (BP). If $X$ is $j$-blind and unconfused, a.e.\ fibre response is $j$-neutral by Lemma~\ref{lem:fibres}(c). So $\ell_j(X)=0$ by (K3), and $\iota_j(X)=0$.
+(d) and (BP). If $m$ is unconfused and ignores $j$, then $\beta_j(m)=0$ by Lemma~\ref{lem:base}(d), so $e_j(m)=0$ by Lemma~\ref{lem:benchmark}(b), and $v_j(m)=0$. Hence any two such models are tied at $j$.}
 \end{proof}
 
-\section{Coherence}\label{sec:coherence}
+\chg{Both $t>0$ and $t<1$ are needed. With $t=1$ the ranking compares base scores only, and tie exclusion fails. For $n=2$, the model
+\[
+X\coloneqq\{f:f(\omega_1)>0,\ \|f\|<1\}\cup\{f:f(\omega_2)>0,\ \|f\|\ge1\}
+\]
+has every fibre response in $\Y$, so its base scores sum to $1$ and it is undominated by Lemma~\ref{lem:base}(a); yet it is incoherent, by the argument in the proof of Proposition~\ref{prop:rescaled}. By Theorem~\ref{thm:main}(a) it is equivalent to a candidate, so (T) fails, in line with Corollary~\ref{cor:ties}. With $t=0$, $v_\omega=e_\omega$ and strict Guidance fails. Every fibre response $x$ of the model $\R^\Omega$ is confused in every class; $\bar x$ is silent in the class of $\Omega$, so it has no anchor and $\Psi_\omega(\bar x)=0$. Hence $\kappa_\omega(x)=\Lambda N$ and $\beta_\omega(\R^\Omega)=-\Lambda N/(n\Gamma)<0$ at every world. Let $E=-E$ be a non-null measurable set with $\gamma(E)<\Lambda N/(2^nn\Gamma\eta)$, and let $m\coloneqq\R^\Omega\setminus E$. Then $m$ is silent on $E$ and confused elsewhere, so its guidance is strictly better than that of $\R^\Omega$ at every world. Since $\Ch(m,\R^\Omega)=E$, $\rho(m,\R^\Omega)\le2^n\gamma(E)$, and Lemma~\ref{lem:lipschitz}(b) gives $\beta_\omega(m)<0$. By Lemma~\ref{lem:benchmark}(b), both models have benchmark score $0$ at every world, so with $t=0$ they are tied at every world.
 
-\begin{definition}\label{def:class}
-$\Lf$ is the class of rankings $L$ for which some admissible $\Phi_L$ has the following property: $L$ satisfies (P), (G), (SM), (BP), (Comp), (Cont), and (Prot) and (Tie) for $\Phi_L(\Delta)$.
-\end{definition}
+The weight $\alpha$ matters. The condition $\alpha>\eta$ is sufficient, and we do not know the least sufficient value in general. For $n=2$ the model $X$ shows that $\alpha$ must exceed $1/2$. Let $\G\coloneqq\{c_p:p\in\Delta\}$ for the radial family of any nonempty closed convex $M$; it contains $D_{\delta_1}$ and $D_{\delta_2}$ by Proposition~\ref{prop:radial}(a). For $n=2$, $\Y$ has three members, determined by $z\coloneqq y(\{\omega_1\})\in\{1,0,-1\}$, and the integrand of $\beta_\omega$ at $y\in\Y$ is $\psi_\omega(y)/n$ (proof of Lemma~\ref{lem:base}). Both weights $W(0),W(1)$ equal $1$, so $\psi_{\omega_1}(y)/2=(1+z)/2$ and $\psi_{\omega_2}(y)/2=(1-z)/2$.
 
-\begin{corollary}\label{cor:coherence}
-\begin{enumerate}[label=\textup{(\alph*)}]
-\item For every $L\in\Lf$, $\U_L=\Phi_L(\Delta)\subseteq\C$. In particular, every model that is not almost coherent is dominated under every $L\in\Lf$, through the KKM-selection $(\Phi_L,(A_i))$ of Theorem~\ref{thm:main}.
-\item For every $T\in\C$ there is $L\in\Lf$ with $T\in\U_L$.
-\end{enumerate}
-Hence $\C\cap\U_L\neq\varnothing$ for every $L\in\Lf$, and $\C=\bigcup_{L\in\Lf}(\C\cap\U_L)$.
-\end{corollary}
-\begin{proof}
-(a) is Theorem~\ref{thm:main} with ($\Phi$2).
+Let $m$ and $C$ be models whose fibre responses lie in $\Y$ almost everywhere, and write $z_m$ and $z_C$ for their values at $\{\omega_1\}$, as functions of $v=|f|$. The class of $\Omega$ is correct for both. So at $\omega_1$ only the class of $\{\omega_1\}$ can carry a shortfall, and at $\omega_2$ only the class of $\{\omega_2\}$, where the statuses are $-z_m$ and $-z_C$. Hence $h_{\omega_1}(m,C)=\int(z_C-z_m)^+\,d\gamma$ and $h_{\omega_2}(m,C)=\int(z_m-z_C)^+\,d\gamma$. Suppose $\alpha\le1/2$. Since $(1-z_m)-(z_C-z_m)^+=\min\{1-z_m,1-z_C\}\le1-z_C$ and $\tfrac12\int(1-z_C)\,d\gamma=1-\beta_{\omega_1}(C)$,
+\[
+\beta_{\omega_1}(C)-\alpha\,h_{\omega_1}(m,C)\le\beta_{\omega_1}(C)-\alpha\int(1-z_m)\,d\gamma+\tfrac12\int(1-z_C)\,d\gamma=1-2\alpha\bigl(1-\beta_{\omega_1}(m)\bigr),
+\]
+with equality for $C=D_{\delta_1}$, whose fibre responses have $z=1$. The right-hand side is at least $1-2\alpha\ge0$, so $e_{\omega_1}(m)=1-2\alpha\bigl(1-\beta_{\omega_1}(m)\bigr)$. In the same way, with $D_{\delta_2}$, $e_{\omega_2}(m)=1-2\alpha\bigl(1-\beta_{\omega_2}(m)\bigr)$. So at each world $v_\omega(m)$ depends on $m$ only through $\beta_\omega(m)$.
 
-(b) \chg{Let $T\in\C$; replacing $T$ by a coherent representative, we may assume $T$ coherent. Let} $M\coloneqq M_T$, and $\Phi\coloneqq\Phi_M$. By Proposition~\ref{prop:radial}, $\Phi$ is admissible and $\Phi(u)=T$. As a continuous image of $\Delta$, $\F\coloneqq\Phi(\Delta)$ is a nonempty $d$-compact subset of $\C$. By Theorem~\ref{thm:realisation}, $L_\F\in\Lf$ with $\Phi_{L_\F}\coloneqq\Phi$. By (Prot), $T\in\U_{L_\F}$.
+The fibre response of $X$ at $v$ has $z=1$ if $\|v\|<1$ and $z=-1$ otherwise. So its fibre responses lie in $\Y$, and $\beta(X)=(\pi,1-\pi)$ with $\pi\coloneqq\gamma\{f:\|f\|<1\}$. The base scores of the candidates are $(\beta_{\omega_1}(c_p),1-\beta_{\omega_1}(c_p))$, and $\beta_{\omega_1}(c_p)$ runs continuously from $0$ to $1$ as $p$ runs from $\delta_2$ to $\delta_1$ (Lemmas~\ref{lem:radial-cont} and~\ref{lem:lipschitz}(b)). So some candidate has the base scores of $X$. Its fibre responses lie in $\Y$ almost everywhere (Lemma~\ref{lem:fibres}(a)), so it has the same scores as $X$ at both worlds. Thus the incoherent model $X$ is equivalent to a candidate, and (T) fails, for every $t$ and every $\alpha\le1/2$. For $\alpha<1/2$ the common total is $t+(1-t)(2-2\alpha)>1$: the benchmark scores of $X$ and of the candidates then exceed their base scores, which Lemma~\ref{lem:benchmark}(b) rules out when $\alpha>\eta$.
+
+Other choices of the encoding $s$ and of the function $u\mapsto u^+$ also work. The proofs use that $s$ is strictly increasing and that the function is nondecreasing, zero on $(-\infty,0]$, positive on $(0,\infty)$ and convex; the threshold for $\alpha$ is then divided by the least value the function takes at a difference $s(\sigma)-s(\sigma')$ with $\sigma>\sigma'$, and the constant $3N$ in Lemma~\ref{lem:lipschitz}(c) becomes $N$ times its value at $s(1)-s(\conf)$. Convexity is used only for (SM).
+
+The benchmark need not ignore improvements altogether. Let $g_\omega(m,C)\coloneqq h_\omega(C,m)$, which measures how far the guidance of $m$ at $\omega$ rises above that of $C$. Replace $h_\omega(m,C)$ in Definition~\ref{def:witness} by $(1-r)\,h_\omega(m,C)+r\,\bigl(h_\omega(m,C)-g_\omega(m,C)\bigr)^+$ with $0<r<1$, so that improvements can offset up to the fraction $r$ of a shortfall. Then Theorem~\ref{thm:realisation} still holds, provided $\alpha(1-r)>\eta$. The proofs change at two points only. The new penalty is at least $(1-r)\,h_\omega(m,C)$, which takes the place of $h_\omega(m,C)$ in the repair inequality. And $h_\omega(m,C)-g_\omega(m,C)=\int\sum_{S\ni\omega}\bigl(s(\mathrm{st}_\omega(x_C(|f|),S))-s(\mathrm{st}_\omega(x_m(|f|),S))\bigr)\,d\gamma(f)$ is unchanged by sorting at a world $k\neq\omega$, which only permutes the world-$\omega$ statuses of $m$, while $h_\omega(m,C)$ does not increase. The two natural equal-step forms of full compensation ($r=1$) fail in general. If improvements offset shortfalls over all gambles, then for $n=2$ the model $X$ has the same scores as some candidate, for every $t$ and $\alpha$. If they offset shortfalls only among gambles with the same absolute values, protection fails for $n=3$ and the target whose credal set is the segment between $\delta_{\omega_1}$ and $\delta_{\omega_2}$. These failures concern the step count used to measure compensation; they do not show that a compensating benchmark is incompatible with the axioms.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:existence}]
+By Proposition~\ref{prop:radial}, the radial family is a candidate family with $c_u=D$ in $\M$, and by Lemma~\ref{lem:radial-cont} it is continuous. As a continuous image of the compact set $\Delta$, $\F\coloneqq\{c_p:p\in\Delta\}$ is a nonempty $d$-compact set of coherent models. Let $L_D\coloneqq L_\F$ (Definition~\ref{def:witness} with $\G=\F$\chg{, any $t\in(0,1)$ and any $\alpha>\eta$}). By Theorem~\ref{thm:realisation}, $L_D$ satisfies (P), (Comp), (G), (G$^+$), (SM) and (BP), and the radial family satisfies (Prot) and (Tie). \chg{For (Cl), we use the continuity of the scores on the family: $v_\omega(c_p)=\beta_\omega(c_p)$ by Lemma~\ref{lem:benchmark}(b), so $\{p\in\Delta:c_p\preceq_\omega m\}=\{p\in\Delta:\beta_\omega(c_p)\ge v_\omega(m)\}$, which is closed because $p\mapsto c_p$ and $\beta_\omega$ are $d$-continuous (Lemmas~\ref{lem:radial-cont} and~\ref{lem:lipschitz}(b)).} By Theorem~\ref{thm:main}(c), $\U_{L_D}=\F$, and $D=c_u\in\F$.
 \end{proof}
 
-\section{The multiplicative family}\label{sec:multiplicative}
+\begin{proof}[Proof of Corollary~\ref{cor:coherence}]
+(a) Let $L\in\Lf$, with a candidate family satisfying (Prot), (Cl) and (T). By Theorem~\ref{thm:main}(b), every incoherent model is dominated by a candidate, so $\U_L\subseteq\C$. By (Prot), the candidates are undominated and coherent, so $\U_L\cap\C\neq\varnothing$.
+
+(b) Let $m$ be a coherent model, and let $D$ be a coherent set that agrees with $m$ up to a null set. Theorem~\ref{thm:existence} gives $L_D\in\Lf^+$ with $\U_{L_D}$ equal to the radial family of $M_D$, which contains $D=m$. Since $(\mathrm{Tie})$ implies (T), $\Lf^+\subseteq\Lf$.
+
+By (a), $\bigcup_{L\in\Lf}\U_L\subseteq\C$; by (b), $\C\subseteq\bigcup_{L\in\Lf^+}\U_L$; and $\Lf^+\subseteq\Lf$.
+\end{proof}
+
+\section{A family that fails}\label{app:multiplicative}
+
+This appendix shows why the candidates are not obtained by rescaling gambles. For $p\in\Delta$ and a gamble $g$, write $p\ast g$ for the gamble $(p(\omega)g(\omega))_{\omega\in\Omega}$.
 
 \begin{proposition}\label{prop:rescaled}
-Let $T$ be coherent, and let $s_T(p)\coloneqq\{g:p\ast g\in T\}\cup(E_+\setminus\{0\})$, where $(p\ast g)_i\coloneqq p_ig_i$. Suppose $q_i=0$ for some $q\in M_T$ and some $i$. Let $H\coloneqq\{g:g_i>0>g_j\ \forall j\neq i\}$ and $X\coloneqq D_i\setminus\{g\in H:\|g\|<1\}$. \chg{Here $s_T$ depends on the coherent set $T$ itself, not only on its class in $\M$.} Then $X\notin\C$, and under every ranking satisfying (G$^+$), $X$ has no KKM-selection with map $s_T$.
+Let $D$ be a coherent set, and let $s_D(p)\coloneqq\{g:p\ast g\in D\}\cup\{g\neq0:g\ge0\}$ for $p\in\Delta$. Here $s_D$ depends on the coherent set $D$ itself, not only on the model it represents. Suppose that $q(i)=0$ for some $q\in M_D$ and some world $i$. Let $H\coloneqq\{g:g(i)>0>g(j)\text{ for every }j\neq i\}$, $E\coloneqq\{g\in H:\|g\|<1\}$ and $m\coloneqq\{g:g(i)>0\}\setminus E$. Then $m$ is incoherent, and under every ranking satisfying \textup{(G$^+$)} there are no closed sets $(A_\omega)_{\omega\in\Omega}$ satisfying \textup{(S1)} and \textup{(S2)} for $s_D$ and $m$. In particular $m$ has no KKM-selection with map $s_D$.
 \end{proposition}
+
 \begin{proof}
-\emph{$X\notin\C$.} Suppose $X=D$ in $\M$ with $D$ coherent. By Fubini in polar coordinates, some unit $v\in H$ has $tv\in X\Leftrightarrow tv\in D$ for a.e.\ $t>0$. Membership of $tv$ in $D$ does not depend on $t$, by (C3), while $tv\in X$ iff $t\ge1$.
+\emph{Each $s_D(p)$ is a model.} If $V$ is the subspace of gambles vanishing outside $\supp p$, then $g\mapsto p\ast g$ is a linear surjection onto $V$, and $\{g:p\ast g\in D\}$ is the preimage of the convex, hence measurable, set $D\cap V$.
 
-\emph{$s_T(e_i)=D_i$ in $\M$.} $e_i\ast g=g_ie_i$ lies in $T$ iff $g_i>0$, by (C1) and (C2).
+\emph{$m$ is incoherent.} Suppose $m=D'$ in $\M$ with $D'$ coherent. By Fubini's theorem in polar coordinates, some unit $v\in H$ has $tv\in m\Leftrightarrow tv\in D'$ for almost every $t>0$. Membership of $tv$ in $D'$ does not depend on $t$, by (C3), while $tv\in m$ if and only if $t\ge1$.
 
-\emph{$s_T(p)$ is worse than $X$ at $i$ for $p\in\interior\Delta$.} Let $g\in H$. Then $q\cdot(p\ast g)=\sum_{j\neq i}q_jp_jg_j<0$, so $p\ast g\notin T$; also $g\notin E_+$. So the response of $s_T(p)$ on $H$ is $0$ or $-$, and never $\conf$: since $g\mapsto p\ast g$ is an order-preserving linear bijection, $s_T(p)$ is coherent. At world $i$, $X$ is correct off $E\coloneqq\{g\in H:\|g\|<1\}$ and silent on $E$, and $s_T(p)$ is not correct on $H$. So every changed status of $X$ is higher, and $H\setminus E$ is changed. By (G$^+$), $X\prec_is_T(p)$.
+\emph{$s_D(\delta_i)=D_{\delta_i}$ in $\M$.} $\delta_i\ast g$ is the gamble with value $g(i)$ at $i$ and $0$ elsewhere. It lies in $D$ if and only if $g(i)>0$, by (C1) and (C2).
 
-\emph{$D_i$ is worse than $X$ at $j\neq i$.} On $E$, $D_i$ is wrong at $j$ and $X$ is silent. Elsewhere they agree. By (G$^+$), $X\prec_jD_i$.
+\emph{$s_D(p)$ is worse than $m$ at $i$ for $p\in\interior\Delta$.} Let $g\in H$. Then $E_q(p\ast g)=\sum_{j\neq i}q(j)p(j)g(j)<0$, so $p\ast g\notin D$; also $g\not\ge0$. So the response of $s_D(p)$ on $H$ is $0$ or $-1$, and never $\conf$: since $g\mapsto p\ast g$ is an order-preserving linear bijection, $s_D(p)$ is coherent. At world $i$, $m$ is correct off $E\cup-E$ and silent on $E\cup-E$, and $s_D(p)$ is not correct on $H$. So the statuses of $m$ at $i$ are nowhere lower than those of $s_D(p)$, and they are strictly higher on $H\setminus E$, where $m$ is correct and $s_D(p)$ is silent or wrong. By (G$^+$), $m\prec_is_D(p)$.
 
-\emph{Conclusion.} Let $(A_k)$ satisfy (S1) and (S2) for $s_T$ and $X$. Then $e_i\in A_i$ and $e_i\notin A_j$ for $j\neq i$. As the $A_j$ are closed, some neighbourhood $U$ of $e_i$ misses $\bigcup_{j\neq i}A_j$. By (S2), every interior $p\in U$ lies in $A_i$, so $s_T(p)\preceq_iX$. This is a contradiction.
+\emph{$D_{\delta_i}$ is worse than $m$ at $j\neq i$.} On $E\cup-E$, $D_{\delta_i}$ is wrong at $j$ and $m$ is silent. Elsewhere they agree. By (G$^+$), $m\prec_jD_{\delta_i}$.
+
+\emph{Conclusion.} Let closed sets $(A_\omega)$ satisfy (S1) and (S2) for $s_D$ and $m$. By (S2), $\delta_i\in A_i$; and $\delta_i\notin A_j$ for $j\neq i$, since (S1) would give $D_{\delta_i}\preceq_jm$. As the $A_j$ are closed, some neighbourhood $U$ of $\delta_i$ misses $\bigcup_{j\neq i}A_j$. By (S2), every $p\in U\cap\interior\Delta$ lies in $A_i$, so $s_D(p)\preceq_im$. This is a contradiction.
 \end{proof}
 
 \bibliographystyle{plain}

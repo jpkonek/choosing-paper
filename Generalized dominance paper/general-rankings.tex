@@ -7,6 +7,7 @@
 \usepackage{xcolor}
 \newcommand{\chg}[1]{{\color{red}#1}}
 \newcommand{\chgb}[1]{{\color{red}#1}}
+\newcommand{\chgc}[1]{{\color{red}#1}}
 \newenvironment{chgblockb}{\color{red}}{}
 \usepackage{comment}
 \usetikzlibrary{arrows.meta,calc}
@@ -206,11 +207,13 @@ Let $L\in\mathfrak L$ be a ranking and $m\in\M$ be a model. A \textit{KKM-select
 \begin{enumerate}[label=(S\arabic*),leftmargin=3em]
 \item\label{S1} for every $\omega\in\Omega$ and every $p\in A^m_\omega$ we have $s^m(p)\preceq_\omega m$;
 \item\label{S2} for every finitely supported $p\in\Delta$ there is $\omega\in\Omega$ with $p_\omega>0$ and $p\in A^m_\omega$;
-\item\label{S3} for every $p\in\Delta$ there is $\omega\in\Omega$ with $m\not\preceq_\omega s^m(p)$.
+\item\label{S3} for every $p\in\chgc{\bigcap_{\omega\in\Omega}A^m_\omega}$ there is $\omega\in\Omega$ with $m\not\preceq_\omega s^m(p)$.
 \end{enumerate}
 \end{definition}
 
-In what follows, we drop the superscripts and treat KKM-selections as pairs involving a map $s:\Delta\to\M$ and family $(A_\omega)_{\omega\in\Omega}$. But bear in mind that KKM-selections may vary from model to model. 
+In what follows, we drop the superscripts and treat KKM-selections as pairs involving a map $s:\Delta\to\M$ and family $(A_\omega)_{\omega\in\Omega}$. But bear in mind that KKM-selections may vary from model to model.
+
+\chgc{Condition \ref{S3} concerns only points that lie in every $A_\omega$. Once Theorem~\ref{thm:fan-kkm} supplies such a point $p$ (see the proof of Theorem~\ref{thm:selection} below), \ref{S1} makes $s(p)$ at least as good as $m$ at every world, and \ref{S3} excludes the only way in which $s(p)$ could then fail to dominate $m$: that $m$ is also at least as good as $s(p)$ at every world, so that the two are equivalent. \ref{S3} does not assume that a point lying in every $A_\omega$ exists. That is established by Theorem~\ref{thm:fan-kkm}, from the closedness of the sets $A_\omega$ and \ref{S2}. Requiring the condition in \ref{S3} at every $p\in\Delta$, rather than only at points of $\bigcap_\omega A_\omega$, gives a stronger condition, which is therefore also sufficient for everything that follows.}
 
 
 \begin{theorem}\label{thm:selection}
@@ -272,7 +275,7 @@ Secondly, it is worth noting that \ref{S3} holds automatically for any KKM selec
 \begin{enumerate}[label=(S\arabic*$^\prime$),leftmargin=3em]
 \item\label{S1'} for every $\omega\in\Omega$ and every $p\in A_\omega$ we have $s(p)\prec_\omega m$.
 \end{enumerate}
-\noindent Similarly, \ref{S3} holds if no selected model $s(p)$ is equivalent to $m$.
+\noindent \chgc{Indeed, at a point $p$ of $\bigcap_\omega A_\omega$, \ref{S1'} gives $s(p)\prec_\omega m$, and hence $m\not\preceq_\omega s(p)$, at every world.} Similarly, \ref{S3} holds if no selected model $s(p)$ is equivalent to $m$\chgc{: at a point of $\bigcap_\omega A_\omega$, \ref{S1} makes $s(p)$ at least as good as $m$ at every world, so if $m$ were also at least as good as $s(p)$ at every world the two would be equivalent}.
 
 
 Finally, definition~\ref{def:selection} allows KKM-selections to vary from model to model. But many extant dominance argument do not make use of this flexibility. They establish that there is a single selection map $s:\Delta\to\M$ such that every incoherent model has a KKM-selection with that same fixed selection map $s$. \chg{Section~\ref{sec:lindley} gives an application whose selection map depends on the model, and in which no selection taking Bayes models as values works (Example~\ref{ex:lindley}).} %A generalisation of this \emph{fixed selection} approach allows a countable sequence $(s^j)_{j\in\mathbb N}$ of such selection maps such that every incoherent model has a KKM-selection with selection map $s^j$ for some $j$.
@@ -312,7 +315,7 @@ Let $L$ be given by a loss $\ell$, and let $p\mapsto s(p)$ be a map $\Delta\to\c
 Let $m\in\chg{\M}$ and put $A_\omega\coloneqq\{p\in\Delta:\ell(s(p),\omega)\le\ell(m,\omega)\}$. Then \ref{S1} and \ref{S2} hold. If no $s(p)$ is tied at every world with $m$, then \ref{S3} holds, and some $s(p)$ dominates $m$.
 \end{lemma}
 \begin{proof}
-$A_\omega$ is closed by (i), and equals $\Delta$ if $\ell(m,\omega)=\infty$. \ref{S1} is the definition of $A_\omega$, and \ref{S2} is (ii) for this $m$. \chg{At a common point, $s(p)$ is at least as good as $m$ at every world; the absence of a tie therefore gives \ref{S3}.} Apply Theorem~\ref{thm:selection}.
+$A_\omega$ is closed by (i), and equals $\Delta$ if $\ell(m,\omega)=\infty$. \ref{S1} is the definition of $A_\omega$, and \ref{S2} is (ii) for this $m$. \chgc{Let $p\in\bigcap_\omega A_\omega$. By \ref{S1}, $\ell(s(p),\omega)\le\ell(m,\omega)$ for every $\omega$. If also $\ell(m,\omega)\le\ell(s(p),\omega)$ for every $\omega$, then $s(p)$ would be tied at every world with $m$. So some $\omega$ has $\ell(m,\omega)>\ell(s(p),\omega)$, that is, $m\not\preceq_\omega s(p)$; this is \ref{S3}.} Apply Theorem~\ref{thm:selection}.
 \end{proof}
 
 \chg{In each numerical application below other than \S\ref{sec:lindley}, the complete-class conclusion is (C) in \S\ref{sec:gen-dom}, under (D), for the one-ranking family $\Lf=\{L\}$: (S) follows from Lemma~\ref{lem:loss-one-stage}\chgb{ (in \S\ref{sec:probabilism}, from Proposition~\ref{prop:probabilism})}, and (LA) and (CA) follow from the stated protection argument.}
@@ -546,7 +549,7 @@ So no Bayes model is at least as good as $m$ at every world. By Theorem~\ref{thm
 \subsection{Tie exclusion is needed}
 
 \begin{example}\label{ex:ties}
-Let $\Omega=\{1,2\}$, $\chg{\M}=[0,1]^2$, $\C=\Delta$, and $\ell(x,1)=(1-x_1+x_2)^2$, $\ell(x,2)=(1+x_1-x_2)^2$. With $d\coloneqq x_1-x_2\in[-1,1]$, $\ell(x,1)$ is decreasing and $\ell(x,2)$ increasing in $d$. So models with different $d$ are incomparable, and $x$ is tied at every world with the probability $((1+d)/2,(1-d)/2)$. No model is dominated. Put $s(p)\coloneqq p$: $E_p\ell(x,\cdot)=p_1(1-d)^2+p_2(1+d)^2$ is minimised at $d=p_1-p_2$, so (ii) of Lemma~\ref{lem:loss-one-stage} holds, and (i) holds by continuity. For incoherent $x$ the candidates and sets of Lemma~\ref{lem:loss-one-stage} satisfy \ref{S1} and \ref{S2}, but \ref{S3} fails, and the conclusion of Theorem~\ref{thm:selection} fails.
+Let $\Omega=\{1,2\}$, $\chg{\M}=[0,1]^2$, $\C=\Delta$, and $\ell(x,1)=(1-x_1+x_2)^2$, $\ell(x,2)=(1+x_1-x_2)^2$. With $d\coloneqq x_1-x_2\in[-1,1]$, $\ell(x,1)$ is decreasing and $\ell(x,2)$ increasing in $d$. So models with different $d$ are incomparable, and $x$ is tied at every world with the probability $((1+d)/2,(1-d)/2)$. No model is dominated. Put $s(p)\coloneqq p$: $E_p\ell(x,\cdot)=p_1(1-d)^2+p_2(1+d)^2$ is minimised at $d=p_1-p_2$, so (ii) of Lemma~\ref{lem:loss-one-stage} holds, and (i) holds by continuity. For incoherent $x$ the candidates and sets of Lemma~\ref{lem:loss-one-stage} satisfy \ref{S1} and \ref{S2}, but \ref{S3} fails\chgc{ at the probability tied with $x$, which lies in every $A_\omega$}, and the conclusion of Theorem~\ref{thm:selection} fails.
 \end{example}
 
 \bibliographystyle{plain}

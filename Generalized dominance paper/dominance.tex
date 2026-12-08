@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+\newcommand{\chg}[1]{{\color{red}#1}}
+\hypersetup{pdftitle={Dominance and coherence for desirable gambles on compact spaces}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{axiom}[1]{\par\medskip\noindent\textbf{#1.}\ \itshape}{\par\smallskip}
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lf}{\mathfrak L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sort}{\operatorname{sort}}
+\newcommand{\lp}{\underline{P}}
+\newcommand{\conf}{\times}
+\newcommand{\gb}{\trianglelefteq}
+\newcommand{\Fw}{\Delta_{\mathrm f}}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+
+\title{Dominance and coherence for desirable gambles\\ on compact spaces}
+\author{Jason Konek\\[2pt]\small Department of Philosophy, University of Bristol, Bristol, UK}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A set of desirable gambles gives advice in binary decision problems, and at each possible world that advice is correct, silent, wrong or confused. We rank such models world by world by the quality of their guidance, using qualitative principles only: no numerical score and no additivity, and no continuity beyond a closedness condition on a family of candidates. For finitely many worlds it is known that, under such principles, the coherent models are exactly the models that are undominated under some admissible ranking. We show that the selection argument behind that result works when the worlds form an arbitrary compact metric space. Under six qualitative axioms, together with protection and closedness conditions on a family of coherent candidates indexed by probabilities, every model is weakly beaten, at every world, by an undominated candidate. Consequently, every incoherent model is dominated if and only if no incoherent model ties, at every world, with an undominated candidate. Four of the axioms are only ever applied to comparisons with candidates that look at finitely many worlds. A companion paper shows that, under conditions on the reference measure, rankings meeting all of these conditions exist for every coherent model.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Dominance arguments defend coherence by showing that every incoherent model is beaten, at every possible world, by a coherent one. Most such arguments measure performance by a numerical loss function with strong structural properties, and it is often unclear which of those properties the argument really needs \cite{Konek-general}. In earlier work we developed a different approach for sets of desirable gambles \cite{Konek-finite}. A gamble $f$ represents every binary decision problem between options $g$ and $h$ with $f=g-h$. A set of desirable gambles gives advice on those problems: it may favour $g$, favour $h$, favour neither, or favour both. At a given world this advice is correct, wrong, silent or confused. We compare models world by world by the quality of this guidance, using qualitative principles rather than a score.
+
+For finitely many worlds this approach yields a complete-class theorem \cite{Konek-finite}: under a short list of axioms, the coherent models are exactly the models that are undominated under some admissible ranking. The proof is a selection argument based on the Knaster--Kuratowski--Mazurkiewicz (KKM) lemma \cite{Konek-general}. This paper asks whether the result survives when there are infinitely many worlds. Three things stand in the way. First, some of the finite axioms change a gamble's value at a single world, and a continuous gamble on a connected space cannot be changed at one point alone. Second, the selection argument must now run over an infinite-dimensional set of probabilities. Third, without a score there is no continuity of losses to fall back on.
+
+The answer is that the selection argument survives intact. The paper has three main results.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Every model is weakly beaten by an undominated coherent candidate} (Theorem~\ref{thm:main}). Suppose a ranking satisfies six qualitative axioms, and a family of coherent candidates, one for each probability on the worlds, satisfies a protection condition (its candidates on finitely many worlds are undominated) and a closedness condition. Then every model has an undominated candidate that is at least as good as it at every world, and every undominated model is equivalent to such a candidate.
+\item \emph{Dominance of incoherent models reduces to excluding ties} (Corollary~\ref{cor:T}). Under the same hypotheses, every incoherent model is dominated if and only if no incoherent model is equivalent, at every world, to an undominated candidate. The selection argument therefore does everything except rule out exact ties, and the residual condition is about ties with undominated candidates only.
+\item \emph{The axioms speak only about finite information} (Remark~\ref{rem:finite}). The proof uses completeness, joint sorting, blind parity and finite approximation only to compare a model with a candidate that looks at finitely many worlds. This is what allows principles formulated for finitely many worlds to do the work on an infinite space.
+\end{enumerate}
+
+These results are conditional: they say what follows if a ranking and a candidate family meet the stated conditions. They do not say that such rankings exist, or that every coherent model is protected by one. Both questions are answered in the companion paper \cite{Konek-witness}. For every coherent model on every compact metric space, and for reference measures satisfying conditions stated there, it constructs a ranking that meets all of the conditions, tie exclusion included, and leaves that model undominated. Combining the two papers gives Corollary~\ref{cor:all}: the coherent models are exactly the models that are undominated under some admissible ranking. The construction in the companion paper is long and uses numerical devices; none of them appears in the axioms or in the proofs here.
+
+Section~\ref{sec:setting} introduces models, their guidance and rankings. Section~\ref{sec:finite} explains what it means for a model to look at finitely many worlds, and how to sort a model in one world. Section~\ref{sec:axioms} states the axioms. Section~\ref{sec:main} states the main results, and Section~\ref{sec:sketch} explains how the proof works. Section~\ref{sec:open} describes what is left to the companion paper. All proofs are in the appendices.
+
+\section{Models, guidance and rankings}\label{sec:setting}
+
+\subsection{Worlds, gambles and negligible sets}
+
+Let $\Omega$ be a nonempty compact metric space of \emph{worlds}. A \emph{gamble} is a continuous function $f:\Omega\to\R$; the gambles form the space $C(\Omega)$, with the supremum norm. We compare models by how they treat most gambles, ignoring negligible sets. To say which sets are negligible, fix a Borel probability measure $\mu$ on $C(\Omega)$. \emph{Null} means $\mu$-null, \emph{almost every} means outside a null set, and \emph{measurable} refers to the completion of $\mu$.
+
+For a finite nonempty set $F$ of worlds, the \emph{profile} of $f$ on $F$ is its restriction $f|_F\in\R^F$, and $\mu_F(A)=\mu\{f:f|_F\in A\}$ for Borel $A\subseteq\R^F$. For $k\in F$ and $b\in\R^F$, $\tau_kb$ is $b$ with the sign of its $k$-th coordinate reversed. We assume:
+\begin{description}[leftmargin=3.4em,style=sameline]
+\item[(Q1)] $\mu(A)=0$ if and only if $\mu(-A)=0$, for Borel $A\subseteq C(\Omega)$.
+\item[(FR)] For every finite nonempty $F$ and $k\in F$, $\mu_F\{b:b_k=0\}=0$, and $\mu_F(A)=0$ if and only if $\mu_F(\tau_kA)=0$, for Borel $A\subseteq\R^F$.
+\end{description}
+(Q1) says that a set of gambles is negligible exactly when the set of their negatives is. (FR) says that gambles which vanish at a given world are negligible, and that reversing the sign of the values at one world maps negligible sets of profiles to negligible sets. Both extend to measurable sets, since each differs from a Borel set by a null set. When $\Omega$ is finite, any probability measure on $\R^\Omega$ with the null sets of Lebesgue measure satisfies them.
+
+\subsection{Models and their guidance}
+
+\begin{definition}\label{def:models}
+A \emph{model} is a measurable set $m\subseteq C(\Omega)$: the gambles it judges desirable. Two models that differ by a null set are identified, and $\M$ is the set of models. For $f\neq0$, the \emph{response} of $m$ to $f$ is
+\[
+\begin{array}{c|cccc}
+r_m(f)&1&-1&0&\conf\\ \hline
+ f\in m&\text{yes}&\text{no}&\text{no}&\text{yes}\\
+-f\in m&\text{no}&\text{yes}&\text{no}&\text{yes}
+\end{array}
+\]
+A model is \emph{unconfused} if $r_m\neq\conf$ almost everywhere. Putting $-\conf=\conf$, we have $r_m(-f)=-r_m(f)$.
+\end{definition}
+
+If $f=g-h$, response $1$ favours $g$, response $-1$ favours $h$, response $0$ favours neither, and response $\conf$ favours both. A response describes the pair of judgments about $f$ and $-f$; it does not attach a payoff to silence or to confusion.
+
+\begin{definition}\label{def:status}
+Let $\omega$ be a world and $f(\omega)\neq0$. The \emph{status} of $m$ at $f$ at $\omega$ is $\sigma_\omega(m,f)=\conf$ if $r_m(f)=\conf$, and $\sigma_\omega(m,f)=\operatorname{sgn}(f(\omega))\,r_m(f)$ otherwise. Thus $1$ is \emph{correct}, $0$ \emph{silent}, $-1$ \emph{wrong} and $\conf$ \emph{confused}. Statuses are ordered by $\conf<-1<0<1$. We write $m'\gb_\omega m$ if $\sigma_\omega(m',f)\le\sigma_\omega(m,f)$ for almost every $f$: at $\omega$, the guidance of $m$ is nowhere worse than that of $m'$.
+\end{definition}
+
+The numerical labels serve only to record the order. The status of $m$ at $f$ and at $-f$ coincide, so the comparison is about complete binary decision problems rather than about single gambles. By (Q1) and (FR), changing a model on a null set changes its statuses only on a null set.
+
+\begin{example}\label{ex:cone}
+Let $\Omega=\{\omega_1,\omega_2\}$, so a gamble is a point $(f(\omega_1),f(\omega_2))$ of the plane, and take $\mu$ to be the standard Gaussian measure. Let $m$ judge desirable exactly the gambles whose direction lies strictly between $60^\circ$ and $200^\circ$, measured anticlockwise from the positive $f(\omega_1)$-axis. Then $-m$ is the cone from $240^\circ$ to $20^\circ$, which does not meet $m$, so $m$ is unconfused. It responds $1$ on its own cone, $-1$ on $-m$, and $0$ on the two remaining cones of $40^\circ$. The gamble $f=(-1,0.2)$ is judged desirable. Its status is wrong at $\omega_1$, where it loses, and correct at $\omega_2$, where it wins. The gamble $(1,0.2)$ is not, but its negative is: the response is $-1$, and the status is wrong at both worlds.
+\end{example}
+
+\subsection{Coherence}
+
+\begin{definition}\label{def:coherence}
+A set $D\subseteq C(\Omega)$ is \emph{coherent} if it contains every nonzero gamble $f\ge0$, contains no gamble $f\le0$, and is closed under addition and under multiplication by positive reals. $\C$ is the set of models that agree almost everywhere with a coherent set.
+\end{definition}
+
+The coherent models we use are generated by sets of probabilities. Let $\Delta$ be the set of Borel probabilities on $\Omega$ with the weak$^*$ topology; it is compact and metrizable. For a Borel set $A\subseteq\Omega$, $\Delta_A=\{p\in\Delta:p(A)=1\}$. A probability $p$ is \emph{finitely supported} if $p(F)=1$ for a finite $F$; then $\supp p=\{\omega:p(\{\omega\})>0\}$. $\Fw$ is the set of finitely supported probabilities. A \emph{credal set} is a nonempty closed convex set $N\subseteq\Delta$, with lower expectation $\lp_N(f)=\min_{p\in N}E_pf$. Its coherent model is
+\[
+D_N=\{f:\lp_N(f)>0\}\cup\{f\neq0:f\ge0\}.
+\]
+$D_N$ judges $f$ desirable if every probability in $N$ gives it positive expectation, or if $f$ is nonzero and nowhere negative. Each $D_N$ is a coherent Borel set (Lemma~\ref{lem:DN}).
+
+\subsection{Rankings and dominance}
+
+\begin{definition}\label{def:rankings}
+A \emph{ranking} is a family $L=(\preceq_\omega)_{\omega\in\Omega}$ of relations on $\M$. Read $m\preceq_\omega m'$ as: $m$ is at least as good as $m'$ at $\omega$. Write $m\prec_\omega m'$ if $m\preceq_\omega m'$ and not $m'\preceq_\omega m$, and $m\sim_\omega m'$ (\emph{tied at $\omega$}) if both comparisons hold. Models are \emph{equivalent} if they are tied at every world. A model $m'$ \emph{dominates} $m$ if $m'\preceq_\omega m$ at every world and $m'\prec_\omega m$ at some world. $\U_L$ is the set of models undominated under $L$.
+\end{definition}
+
+\section{Looking at finitely many worlds}\label{sec:finite}
+
+The key axioms concern models whose responses depend on the values of a gamble at finitely many worlds. For these models we can say what it means to ignore a world, and we can reorder their responses one world at a time.
+
+\begin{definition}\label{def:based}
+Let $F$ be a finite nonempty set of worlds. A model $m$ is \emph{based on} $F$ if, up to a null set, $m=\{f:f|_F\in B\}$ for a Borel set $B\subseteq\R^F$, its \emph{profile set} on $F$. A model is \emph{regular on} a finite set $S$ if it responds $1$ to almost every gamble that is positive at every world of $S$.
+\end{definition}
+
+A model based on $F$ responds to almost every gamble as $B$ responds to its profile, where the responses of profiles are read from $B$ by the table of Definition~\ref{def:models} (Lemma~\ref{lem:rep}). A model based on $F$ is also based on every larger finite set. Regularity on $S$ says that the model favours $g$ over $h$ whenever $g$ is better than $h$ at every world of $S$.
+
+To compare a model's treatment of the two signs at one world, pair each profile $b$ with $\tau_kb$, the profile that differs from it only in the sign at $k$.
+
+\begin{definition}\label{def:sort}
+Let $m$ be based on a finite $F$ containing $k$, with profile set $B$.
+\begin{itemize}
+\item $m$ \emph{ignores} $k$ if $\tau_kB=B$ up to a null set.
+\item $m$ is \emph{monotone in} $k$ if $\tau_kb\in B$ for almost every $b\in B$ with $b_k<0$.
+\item If $m$ is unconfused, its \emph{sorting in $k$}, $\sort_km$, is the model based on $F$ with profile set
+\[
+\{b\in B\cup\tau_kB:b_k>0\}\cup\{b\in B\cap\tau_kB:b_k<0\}.
+\]
+\end{itemize}
+\end{definition}
+
+In words: $m$ ignores $k$ if its profile set contains both or neither member of almost every pair. It is monotone in $k$ if, whenever the profile set contains the member that loses at $k$, it also contains the member that wins at $k$. Sorting includes the winning member if either member was included, and the losing member only if both were; equivalently, it gives the winning member the better and the losing member the worse of the two responses. Sorting acts on profiles, not on continuous gambles: it never requires changing a gamble at one point of $\Omega$. These notions do not depend on the choice of $F$ or $B$; sorting in $k$ makes a model monotone in $k$ and keeps monotonicity in other worlds; and a model based on $F$ ignores every world outside $F$ (Lemma~\ref{lem:sort}).
+
+\begin{example}\label{ex:sort}
+In Example~\ref{ex:cone}, $\tau_1$ reflects the plane in the vertical axis. The model $m$ judges $(-1,0.2)$ desirable, which loses at $\omega_1$, but not its mirror image $(1,0.2)$, which wins there; so it is not monotone in $\omega_1$. On the right half-plane, $\sort_1m$ consists of the union of $m$ and its mirror image, the directions from $-20^\circ$ to $90^\circ$. On the left half-plane it consists of their intersection, the directions from $90^\circ$ to $120^\circ$. So $\sort_1m$ is the cone from $-20^\circ$ to $120^\circ$: the responses to $(-1,0.2)$ and $(1,0.2)$ have been exchanged. The model consisting of the gambles with $f(\omega_2)>0$ ignores $\omega_1$: it is based on $\{\omega_2\}$.
+\end{example}
+
+The coherent models of credal sets on finitely many worlds are the basic examples of models based on a finite set.
+
+\begin{lemma}\label{lem:face-members}
+If $N$ is a credal set with $N\subseteq\Delta_S$ for a finite $S$, then $D_N$ is unconfused, based on $S$ and regular on $S$. If $S=\{\omega\}$, then $N=\{\delta_\omega\}$, and the status of $D_N$ at $\omega$ is correct almost everywhere.
+\end{lemma}
+
+\section{Axioms}\label{sec:axioms}
+
+The first three axioms concern comparisons at a single world.
+
+\begin{axiom}{(P) Preorder}
+Each $\preceq_\omega$ is reflexive and transitive.
+\end{axiom}
+\begin{axiom}{(Comp) Completeness}
+For all $\omega$, $m$ and $m'$, either $m\preceq_\omega m'$ or $m'\preceq_\omega m$.
+\end{axiom}
+\begin{axiom}{(G) Guidance}
+If $m'\gb_\omega m$, then $m\preceq_\omega m'$.
+\end{axiom}
+
+Guidance says that if, at $\omega$, the status of $m$ is at least as high as that of $m'$ on almost every gamble, then $m$ is at least as good as $m'$ at $\omega$. It is weak: it compares statuses gamble by gamble, it gives no strict preference, and it lets wrong and confused advice tie.
+
+The remaining three axioms concern finite information. The first says that making a model respect the direction of a world $k$ cannot cost it an advantage over a model that pays no attention to $k$.
+
+\begin{axiom}{(JS) Joint sorting}
+Let $S$ be a finite set of at least two worlds, and $k\notin S$. If $m$ is unconfused and based on a finite set, $m'$ is based on $S$, and $m\prec_im'$ for every $i\in S$, then $\sort_km\prec_im'$ for every $i\in S$.
+\end{axiom}
+
+The two members of each pair have the same values at every world of $S$. So at the worlds of $S$, sorting in $k$ only moves the responses of $m$ within pairs that $m'$ cannot tell apart. Joint sorting requires that such a rearrangement does not destroy an advantage that $m$ holds over $m'$ at every world of $S$.
+
+\begin{axiom}{(BP) Blind parity}
+Let $j$ be a world. Any two unconfused models that ignore $j$, and are each based on and regular on some finite set, are tied at $j$.
+\end{axiom}
+
+A model that ignores $j$ gives both members of each pair the same response. If that response is not silent, it is correct for one member at $j$ and wrong for the other. So at $j$ such a model cannot tell the two members of any pair apart: its advice to one member is correct exactly when its advice to the other is wrong. Blind parity asks the ranking to treat all such models alike at $j$. This is a principle about how a ranking aggregates statuses; it does not follow from Guidance.
+
+\begin{axiom}{(FA) Finite approximation}
+If $S$ is a finite set of worlds and $m\prec_im'$ for every $i\in S$, then some model $m''$ based on a finite set satisfies $m''\prec_im'$ for every $i\in S$.
+\end{axiom}
+
+A strict advantage at finitely many worlds can always be achieved by a model that looks at finitely many worlds. This is an existence claim; it does not require any sequence of approximations to converge.
+
+None of the axioms mentions a number, a sum or a limit. None requires strict preference between models that look at infinitely many worlds.
+
+\section{Main results}\label{sec:main}
+
+The candidates that will dominate incoherent models are coherent models indexed by probabilities.
+
+\begin{definition}\label{def:candidate}
+A \emph{candidate family} assigns a credal set $N_p$ to each probability $p\in\Delta$, such that $N_p\subseteq\Delta_{\supp p}$ whenever $p$ is finitely supported. The \emph{candidates} are the coherent models $c_p=D_{N_p}$.
+\end{definition}
+
+The family need not vary continuously with $p$; for example, $N_p=\Delta_{\supp p}$ on finitely supported $p$ jumps at the boundary of every face. Only the closedness condition (Cl) below links candidates for nearby probabilities. A continuous map $p\mapsto N_p$ into credal sets, with closedness required on its image, satisfies (Cl), since $\{p:c_p\preceq_\omega m\}$ is then the preimage of a closed set. For finitely supported $p$, the candidate $c_p$ looks only at the worlds in $\supp p$ (Lemma~\ref{lem:face-members}); for a point mass, $c_{\delta_\omega}$ is correct at $\omega$ almost everywhere. A ranking and a candidate family may satisfy three further conditions.
+
+\begin{description}[leftmargin=3.6em,style=sameline]
+\item[(Prot)] Every candidate $c_p$ with $p$ finitely supported on at least two worlds is undominated.
+\item[(Cl)] For every world $\omega$ and model $m$, the set $\{p\in\Delta:c_p\preceq_\omega m\}$ is closed in $\Delta$.
+\item[(T)] No incoherent model is equivalent to an undominated candidate.
+\end{description}
+
+Protection concerns only candidates that look at finitely many worlds. Closedness is the qualitative counterpart of lower semicontinuity of a loss: it asks that the probabilities whose candidates do at least as well as a fixed rival at a fixed world form a closed set \cite{Konek-general}. Tie exclusion rules out an incoherent model that matches an undominated candidate at every world; neither protection nor closedness does that.
+
+\begin{theorem}\label{thm:main}
+Suppose that $L$ satisfies \textup{(P)}, \textup{(Comp)}, \textup{(G)}, \textup{(JS)}, \textup{(BP)} and \textup{(FA)}, and that a candidate family satisfies \textup{(Prot)} and \textup{(Cl)}. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every model $m$ has an undominated candidate $c_p$ with $c_p\preceq_\omega m$ at every world $\omega$;
+\item every undominated model is equivalent to an undominated candidate.
+\end{enumerate}
+\end{theorem}
+
+Tie exclusion is not used. Part (a) is the infinite-world counterpart of the finite complete-class theorem: whatever a model does, some undominated coherent candidate does at least as well everywhere. Part (b) says that the undominated models are, up to equivalence, undominated candidates. The only question left is whether an incoherent model can be such an equivalent copy, and that is exactly what (T) excludes.
+
+\begin{corollary}\label{cor:T}
+Under the hypotheses of Theorem~\ref{thm:main}, $\U_L\subseteq\C$ if and only if \textup{(T)} holds. In that case every incoherent model is dominated by an undominated coherent candidate.
+\end{corollary}
+
+So excluding incoherent models comes down to one condition about ties with a family of coherent models. The selection argument does all the rest; it does not supply (T), which must be justified or verified separately. In the companion paper it is verified for the rankings constructed there.
+
+\begin{remark}\label{rem:finite}
+The proof applies (Comp) only to compare a candidate $c_p$, with $p$ finitely supported on at least two worlds, with another model at the worlds of $\supp p$. It applies (JS) and (FA) only with $m'$ such a candidate, and (BP) only to pairs in which one model is such a candidate. Theorem~\ref{thm:main} therefore holds when these four axioms are assumed only for comparisons with candidates that look at finitely many worlds. The preorder axiom is used for arbitrary models, and Guidance for models based on finite sets and, in the coverage lemma, to compare a point-mass candidate with an arbitrary model.
+\end{remark}
+
+Let $\Lf$ be the class of rankings that satisfy the six axioms and, for some candidate family, (Prot), (Cl) and (T).
+
+\begin{corollary}\label{cor:all}
+$\bigcup_{L\in\Lf}\U_L\subseteq\C$. If $\mu$ also satisfies the conditions imposed in \cite{Konek-witness}, then
+\[
+\C=\bigcup_{L\in\Lf}\U_L.
+\]
+\end{corollary}
+
+The first inclusion is Corollary~\ref{cor:T}. The reverse inclusion is the existence theorem of the companion paper: every coherent model is undominated under some ranking in $\Lf$. Different coherent models may need different rankings. Measures satisfying the companion's conditions exist on every compact metric space \cite{Konek-witness}.
+
+\section{How the proof works}\label{sec:sketch}
+
+The proof has three steps.
+
+\emph{Coverage on finite faces.} Fix a model $m$ and a finitely supported $p$. Some world in $\supp p$ is one at which $c_p$ is at least as good as $m$. If not, $m$ would be strictly better than $c_p$ at every world of $\supp p$ (by completeness). Finite approximation replaces $m$ by a model based on finitely many worlds; Guidance lets us remove its confusion and make it regular on $\supp p$; joint sorting lets us sort it in every other world without losing its advantage. The resulting model is monotone in every world outside $\supp p$. At each such world $j$, silencing the pairs on which it treats the two signs differently produces a model that ignores $j$, is no better at $j$, and is tied with $c_p$ at $j$ by blind parity. So the sorted model is at least as good as $c_p$ outside $\supp p$ and strictly better on it, contradicting protection (Lemmas~\ref{lem:face} and~\ref{lem:coverage}).
+
+\emph{A common candidate.} For each world $\omega$, let $A^m_\omega$ be the set of probabilities $p$ with $c_p\preceq_\omega m$. These sets are closed by (Cl), and coverage says that on each finite face $\Delta_F$ every point in the subface $\Delta_S$ lies in some $A^m_\omega$ with $\omega\in S$. This is the hypothesis of the KKM lemma. So the sets $A^m_\omega$ have the finite intersection property, and by compactness of $\Delta$ some $p$ lies in all of them: $c_p$ is at least as good as $m$ at every world (Theorem~\ref{thm:S}).
+
+\emph{An undominated candidate.} Among the candidates that are at least as good as $m$ everywhere, compactness and closedness give an upper bound to every chain, and Zorn's lemma gives a maximal one. If anything dominated it, the previous step applied to the dominator would produce a better candidate, contradicting maximality.
+
+\section{What is left to the companion paper}\label{sec:open}
+
+Theorem~\ref{thm:main} assumes a ranking and a candidate family with the stated properties. Whether such rankings exist is left to the companion paper \cite{Konek-witness}.
+
+\begin{itemize}
+\item \emph{Existence and protection of every coherent model.} For every compact metric space, every reference measure satisfying the conditions of \cite{Konek-witness}, and every coherent model $T$, is there a ranking satisfying the six axioms, with a candidate family satisfying (Prot), (Cl) and (T), under which $T$ is undominated? The companion paper answers yes, with a ranking that depends on $T$ and satisfies the six axioms as stated here. This gives the reverse inclusion in Corollary~\ref{cor:all}.
+\end{itemize}
+The rankings constructed there have two further properties \cite{Konek-witness}.
+\begin{itemize}
+\item \emph{No forced ties.} When $\Omega$ is infinite and the protected model $T$ is imprecise, the ranking that protects $T$ does not make $T$ equivalent to any precise coherent model; so protecting an imprecise model does not collapse it into a precise one.
+\item \emph{Stronger axioms.} They also satisfy strict Guidance and sorting monotonicity between models that look at finitely many worlds. These principles are natural, but Theorem~\ref{thm:main} does not need them.
+\end{itemize}
+
+Some questions remain open in both papers. Can tie exclusion be derived from more basic principles about rankings, rather than assumed or verified case by case? Can a single ranking protect every coherent model at once? And can the restriction to continuous gambles, compared up to null sets, be lifted?
+
+\appendix
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{lemma}\label{lem:DN}
+Every $D_N$ is a coherent Borel set.
+\end{lemma}
+\begin{proof}
+The lower expectation $\lp_N$ is Lipschitz, positively homogeneous and superadditive. Measurability and the coherence conditions follow directly.
+\end{proof}
+
+\begin{lemma}\label{lem:face}
+Assume \textup{(P)}, \textup{(G)}, \textup{(JS)}, \textup{(BP)} and \textup{(FA)}. Let $c$ be undominated, unconfused, based on and regular on a finite set $S$ with at least two worlds. Then no model is strictly better than $c$ at every world in $S$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. By (FA), some model $m$ based on a finite set is strictly better than $c$ at every world of $S$; take it based on a finite $F\supseteq S$, with profile set $B$. Let $O$ be the set of profiles positive at every world of $S$.
+
+\emph{Step 1.} Replace confusion by silence, add the profiles in $O$ to the profile set and remove those in $-O$: the new profile set is $((B\setminus-B)\cup O)\setminus-O$. Each change raises or keeps the status at every world of $S$. By (G) and (P), the new model is still strictly better than $c$ at every world of $S$.
+
+\emph{Step 2.} Sort successively in the worlds of $F\setminus S$. By (JS), the strict advantages over $c$ persist. By Lemma~\ref{lem:sort}, the result $m''$ is monotone in every world of $F\setminus S$. Flipping signs outside $S$ maps $O$ to itself, so the profile set of $m''$ still contains $O$ and is disjoint from $-O$; $m''$ is unconfused and regular on $S$.
+
+\emph{Step 3.} Fix $j\notin S$ and read $m''$ on $F\cup\{j\}$, with profile set $B''$; it is monotone in $j$ (if $j\notin F$, it ignores $j$, and the step below changes nothing). Let $m'_j$ be the model with profile set $B''\cap\tau_jB''$: it keeps the responses on pairs where the two responses agree and silences the others. It ignores $j$, is unconfused, is based on $F\cup\{j\}$, and its profile set contains every profile positive at every world of $S$ and none of their negatives; so it is regular on $S$, and hence on $F\cup\{j\}$. With the profile winning at $j$ listed first, the pairs on which $m''$ disagrees are, off a null set, $(1,0)$, $(0,-1)$ and $(1,-1)$; replacing any of them by $(0,0)$ only removes correct advice at $j$. So $m'_j\gb_jm''$, and by (G) and (BP),
+\[
+m''\preceq_jm'_j\sim_jc.
+\]
+All operations are Borel operations on profile sets, and (FR) keeps the exceptional sets null. Hence $m''$ is at least as good as $c$ at every world outside $S$ and strictly better at every world of $S$: it dominates $c$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:coverage}
+Assume the six axioms and \textup{(Prot)}. For every finitely supported $p$ and every model $m$, there is $\omega\in\supp p$ with $c_p\preceq_\omega m$.
+\end{lemma}
+\begin{proof}
+If $p=\delta_\omega$, then $c_p$ is correct at $\omega$ almost everywhere (Lemma~\ref{lem:face-members}), so $m\gb_\omega c_p$ and (G) gives $c_p\preceq_\omega m$. Otherwise $c_p$ is undominated by (Prot), and unconfused, based on and regular on $\supp p$ by Lemma~\ref{lem:face-members}. If $c_p\preceq_\omega m$ failed at every $\omega\in\supp p$, (Comp) would give $m\prec_\omega c_p$ there, contradicting Lemma~\ref{lem:face}.
+\end{proof}
+
+For a model $m$, put $A^m_\omega=\{p\in\Delta:c_p\preceq_\omega m\}$ and $A(m)=\bigcap_{\omega\in\Omega}A^m_\omega$.
+
+\begin{theorem}\label{thm:S}
+Assume the six axioms, \textup{(Prot)} and \textup{(Cl)}. For every model $m$, the set $A(m)$ is nonempty and compact.
+\end{theorem}
+\begin{proof}
+Let $F$ be a finite nonempty set of worlds, and identify $\Delta_F$ with the simplex with vertices $\delta_\omega$, $\omega\in F$. The sets $A^m_\omega\cap\Delta_F$, $\omega\in F$, are closed by (Cl), and Lemma~\ref{lem:coverage} gives $\Delta_S\subseteq\bigcup_{\omega\in S}A^m_\omega$ for every nonempty $S\subseteq F$. By the KKM lemma \cite{KKM1929}, $\bigcap_{\omega\in F}A^m_\omega\neq\varnothing$. So the closed sets $A^m_\omega$ have the finite intersection property in the compact space $\Delta$, and $A(m)$ is nonempty and compact.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:S}, $A(m)$ is nonempty. Order probabilities by $p\le q$ if $c_q\preceq_\omega c_p$ at every world. Let $\Gamma\subseteq A(m)$ be a nonempty chain. For $p\in\Gamma$, the sets $A(m)\cap A(c_p)$ are closed by (Cl), contain $p$ by (P), and decrease along $\Gamma$ by (P). By compactness some $q$ lies in all of them, and $q$ is an upper bound of $\Gamma$ in $A(m)$. By Zorn's lemma, applied after identifying probabilities with equivalent candidates, $A(m)$ has a maximal element $p^*$.
+
+Suppose some $m'$ dominated $c_{p^*}$. By Theorem~\ref{thm:S}, there is $q\in A(m')$. By (P), $c_q\preceq_\omega m'\preceq_\omega c_{p^*}\preceq_\omega m$ at every world, so $q\in A(m)$ and $p^*\le q$. By maximality $c_{p^*}\preceq_\omega c_q\preceq_\omega m'$ at every world, contradicting $m'\prec_\omega c_{p^*}$ at some world. So $c_{p^*}$ is undominated, which proves (a). If $m$ is undominated, then $c_{p^*}$, which is at least as good as $m$ everywhere, cannot be strictly better anywhere; so the two are equivalent, which proves (b).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:T}]
+Under (T), part (b) of Theorem~\ref{thm:main} makes every undominated model coherent. Conversely, a model equivalent to an undominated model is undominated, by (P); so if every undominated model is coherent, (T) holds. Finally, under (T) the candidate given by part (a) for an incoherent $m$ is at least as good as $m$ everywhere and not equivalent to it, so it dominates $m$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all}]
+The first inclusion is Corollary~\ref{cor:T}. The reverse inclusion is the existence theorem of \cite{Konek-witness}, applied to each coherent model.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:finite}]
+(Comp) is used only in Lemma~\ref{lem:coverage}, (JS), (FA) and (BP) only in Lemma~\ref{lem:face}, in the forms stated; Theorem~\ref{thm:S} and the proof of Theorem~\ref{thm:main} use these axioms only through Lemma~\ref{lem:coverage}.
+\end{proof}
+
+\section{Profile sets and sorting}\label{sec:technical}
+
+\begin{lemma}\label{lem:rep}
+Profile sets of a model on a fixed finite $F$ agree up to a $\mu_F$-null set. If $B$ is a profile set of $m$ on $F$ and $F\subseteq G$, then $B\times\R^{G\setminus F}$ is a profile set of $m$ on $G$. For almost every $f$, $r_m(f)$ is the response of $f|_F$ read from $B$. If $m$ is unconfused, $B$ can be chosen with $B\cap-B=\varnothing$.
+\end{lemma}
+\begin{proof}
+The first two claims follow from the definition of $\mu_F$. With $m_B=\{f:f|_F\in B\}$, the responses of $m$ and $m_B$ agree outside $(m\triangle m_B)\cup-(m\triangle m_B)$, which is null by (Q1); and the response of $m_B$ at $f$ is that of $f|_F$ read from $B$. If $m$ is unconfused, $B\cap-B$ is null, and removing it changes $m_B$ only by a null set.
+\end{proof}
+
+\begin{lemma}\label{lem:sort}
+Ignoring a world, monotonicity and sorting do not depend on the choice of finite set or profile set. A model based on $F$ ignores every world outside $F$. If $m$ is unconfused, $\sort_km$ is unconfused, based on the same finite sets as $m$ that contain $k$, and monotone in $k$; and it is monotone in every world $j\neq k$ in which $m$ is monotone.
+\end{lemma}
+\begin{proof}
+If $B$ and $B'$ agree outside a null set $E$, then $\tau_kB$ and $\tau_kB'$ agree outside $\tau_kE$, which is null by (FR); so ignoring, monotonicity and sorting are unchanged. For two finite sets, pass to their union: products with $\R^{G\setminus F}$ commute with $\tau_k$ for $k\in F$ and with unions and intersections. If $k\notin F$, then $B\times\R$ is invariant under $\tau_k$.
+
+Let $B'$ be the sorted profile set. It is Borel. It is monotone in $k$: if $b\in B'$ and $b_k<0$, then $\tau_kb\in B$ and $(\tau_kb)_k>0$, so $\tau_kb\in B'$. It is unconfused: if $b_k>0$ and $b,-b\in B'$, then $-b\in B\cap\tau_kB$, so either $b,-b\in B$ or $\tau_kb,-\tau_kb\in B$; both sets of such $b$ are null, the second by (FR).
+
+Finally let $B$ be monotone in $j\neq k$, and $b\in B'$ with $b_j<0$; $\tau_j$ commutes with $\tau_k$ and preserves the sign of $b_k$. If $b_k>0$, either $b\in B$, so $\tau_jb\in B$, or $\tau_kb\in B$ with $(\tau_kb)_j<0$, so $\tau_k\tau_jb\in B$; in both cases $\tau_jb\in B\cup\tau_kB$, hence $\tau_jb\in B'$. If $b_k<0$, then $b,\tau_kb\in B$, so $\tau_jb,\tau_k\tau_jb\in B$, hence $\tau_jb\in B'$. These implications hold outside null sets and their images under $\tau_k$, which are null by (FR).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:face-members}]
+Write $\varphi(b)=\min_{q\in N}\sum_{s\in S}q(\{s\})b_s$, so that $\lp_N(f)=\varphi(f|_S)$. By (FR), the nonzero gambles $f\ge0$ with $\varphi(f|_S)=0$ form a null set, so $D_N$ agrees almost everywhere with $\{f:\varphi(f|_S)>0\}$ and $B=\{\varphi>0\}$ is a profile set on $S$. Since $\varphi(b)+\varphi(-b)\le\varphi(0)=0$, $B\cap-B=\varnothing$; and $B$ contains every profile positive at every world of $S$. If $S=\{\omega\}$, then $N=\{\delta_\omega\}$ and $B=\{b_\omega>0\}$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KKM1929} B.~Knaster, C.~Kuratowski, S.~Mazurkiewicz, Ein Beweis des Fixpunktsatzes f\"ur $n$-dimensionale Simplexe, \emph{Fund.\ Math.} 14 (1929) 132--137.
+\bibitem{Konek-finite} J.~Konek, Coherence and dominance for desirable gambles, manuscript.
+\bibitem{Konek-general} J.~Konek, Dominance generalised, manuscript.
+\bibitem{Konek-witness} J.~Konek, Witnessing rankings for coherent imprecise models on compact spaces, manuscript.
+\end{thebibliography}
+\end{document}

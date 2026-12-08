@@ -1,0 +1,1171 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+% Changes made to match the revised version of the companion paper are set in red.
+\newcommand{\chg}[1]{{\color{red}#1}}
+\hypersetup{pdftitle={Witnessing rankings for coherent imprecise models on compact spaces}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{allocrule}[theorem]{Rule}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{axiom}[1]{\par\medskip\noindent\textbf{#1.}\ \itshape}{\par\smallskip}
+
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Kc}{\mathcal K}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Cs}{\mathsf C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Lf}{\mathfrak L}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sort}{\operatorname{sort}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\conf}{\times}
+\newcommand{\FSP}{\Delta_{\mathrm f}}
+\newcommand{\lp}{\underline{P}}
+\newcommand{\up}{\overline{P}}
+\newcommand{\gb}{\trianglelefteq}
+\newcommand{\cf}{c^{\flat}}
+\newcommand{\Dbl}{\mathrm{Dbl}}
+\newcommand{\Lo}{\mathrm{Lo}}
+\newcommand{\Up}{\mathrm{Up}}
+\newcommand{\Psis}{\Psi^\star}
+\newcommand{\Gs}{\G^\star}
+% Visible marker for a statement whose proof is to be imported; the key refers to proof-sources.md.
+\newcommand{\toimport}[1]{\textbf{[Proof to be imported; source #1.]}}
+\newcommand{\importproof}[1]{\begin{proof}\toimport{#1}\end{proof}}
+\newcommand{\Pone}[1]{\cite[#1]{Konek-dominance}}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+
+\title{Witnessing rankings for coherent imprecise models\\ on compact spaces}
+\author{Jason Konek\\[2pt]\small Department of Philosophy, University of Bristol, Bristol, UK}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+In \cite{Konek-dominance}, sets of desirable gambles on a compact metrizable space of worlds are compared by rankings that evaluate, world by world, the guidance they give. \chg{It is shown there that, under every ranking that satisfies six axioms, protects the face candidates of a candidate map and is closed along its candidate family (the conditions (Prot) and (Cl)), dominance of every incoherent model is equivalent to the tie-exclusion condition (T); so a ranking that satisfies all of these conditions has only coherent undominated models. This paper shows that all of these hypotheses, (T) included, can be met for every coherent target. For every coherent model $T$ we construct a ranking that satisfies the six axioms and two further conditions, satisfies (Prot), (Cl) and (T) relative to a candidate map, and leaves $T$ undominated. Together with \cite{Konek-dominance}, this shows that, for reference measures satisfying the conditions of Definition~\ref{def:admmeasure}, the coherent models are exactly the models that are undominated under some such ranking.}
+
+\subsection{The framework}\label{sec:framework}
+
+We use the setting, notation and terminology of \cite{Konek-dominance} throughout and recall them only briefly. $\Omega$ is a compact metrizable space of worlds, gambles are the elements of $C(\Omega)$, and $\mu$ is a reference measure on $C(\Omega)$ \Pone{Definition~2.1}, with the conditions (Q1) and (FR) of \Pone{Definition~2.2}. \chg{The probabilities on $\Omega$ form the space $\Delta$, with the weak$^*$ topology; in this setting $\Delta$ consists of Borel, that is countably additive, probabilities. For Borel $A\subseteq\Omega$, $\Delta_A\coloneqq\{p\in\Delta:p(A)=1\}$, and $p_\omega\coloneqq p(\{\omega\})$ \Pone{Definition~2.3}.} A gamble $f$ represents every binary decision problem with options $g$ and $h$ such that $f=g-h$. A model is a measurable set $m\subseteq C(\Omega)$, taken up to null sets; if $f\in m$, $m$ judges $f$ desirable, and the response $r_m(f)\in\{+,-,0,\conf\}$ records the guidance $m$ gives on the problems represented by $f$ \Pone{Definition~2.6}. At a world $\omega$ the status $\sigma_\omega(m,f)$ of this guidance is correct, wrong, silent or confused; statuses are ranked confused $<$ wrong $<$ silent $<$ correct, and $m'\gb_\omega m$ ($m'$ lies Guidance-below $m$ at $\omega$) if $\sigma_\omega(m',f)\le\sigma_\omega(m,f)$ for a.e.\ $f$ \Pone{Definition~2.7}. Credal sets, the space $\Kc(\Omega)$, the coherent model $D_N$ of a credal set $N$, coherence and the class $\C$ of coherent models are as in \Pone{Definitions~2.3, 2.4, 2.6}; rankings $L=(\preceq_\omega)_{\omega\in\Omega}$, \chg{equivalence}, dominance and the set $\U_L$ of undominated models as in \Pone{Definition~2.8}. Models based on a finite set $F$, models that look only at finitely many worlds, regular and grounded models, and the models $m_\rho$ are defined in \Pone{Definition~3.1}; ignoring a world, monotonicity in a world\chg{\ and the class $\B_j$ in \Pone{Definition~3.2}, and the sorting $\sort_x$, of representatives and of models, in \Pone{Definition~3.2}; the sign reversal of the $k$-th coordinate on $\R^F$ is $\tau_k$ \Pone{Definition~2.1}}. The six axioms (P) Preorder, (Comp) Completeness, (G) Guidance, (JS) Joint sorting, (BP) Blind parity and (FA) Finite approximation are stated in \Pone{Section~4}\chg{; the two further conditions (SG) Strict Guidance, between models based on one finite set, and (SM) Sorting monotonicity are stated in Definition~\ref{def:SGSM} below}. Candidate maps $\Psi$, with the conditions ($\Psi$1) and ($\Psi$2), the candidate family $\G$, \chg{candidates} and face candidates are defined in \Pone{Definition~5.1}. The approval sets $A^m_\omega$, and admissibility of a ranking relative to $\Psi$ by the conditions (Prot) Protection of face candidates, (Cl) Closedness along the family and (T) Tie exclusion, are defined in \Pone{Definition~5.3}. \chg{$\Lf$} is the class of rankings that satisfy the six axioms and are admissible relative to some candidate map \Pone{Section~6}\chg{; by \Pone{Corollary~6.2}, under the six axioms, (Prot) and (Cl), every undominated model is coherent if and only if (T) holds}.
+
+\subsection{Main results}\label{sec:headline}
+
+Admissible reference measures are defined in Definition~\chg{\ref{def:admmeasure}}, admissibility for a target in Definition~\ref{def:admissible}, and the ranking $L^M$ in Section~\ref{sec:ranking}.
+
+\begin{theorem}\label{thm:B}
+Let $\Omega$ be compact metrizable, $\mu$ an admissible reference measure on $C(\Omega)$, and $T=D_M$ a coherent model with credal set $M$. There are $u\in\Delta$, a candidate map $\Psi$ with $\Psi(u)=M$, and a ranking $L_T$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $L_T$ satisfies \textup{(P)}, \textup{(Comp)}, \textup{(G)}, \textup{(JS)}, \textup{(BP)}, \textup{(FA)}, \textup{(SG)} and \textup{(SM)}\chg{\ \textup{(}Definition~\textup{\ref{def:SGSM})}};
+\item $L_T$ is admissible relative to $\Psi$ in the sense of \Pone{Definition~5.3}, and $T$ is undominated under $L_T$; so $L_T$ is admissible for $T$ \textup{(}Definition~\textup{\ref{def:admissible})};
+\item if $\Omega$ is infinite and $M$ is imprecise, then for every $P\in\Delta$ some world $\omega$ has $T\prec_\omega D_P$; so $T$ is not \chg{equivalent to} any precise coherent model.
+\end{enumerate}
+\end{theorem}
+
+Models are identified modulo $\mu$-null sets, and (SG) and (SM) concern only models that look only at finitely many worlds \chg{(Definition~\ref{def:SGSM}, Remark~\ref{rem:limits})}. By \chg{\Pone{Corollary~6.2}}, under $L_T$ every incoherent model is dominated by an undominated \chg{candidate} $D_N$, $N\in\G$, and every undominated model is coherent. The witnesses are described in Sections~\ref{sec:map}--\ref{sec:alloc}. On a finite $\Omega$, $L_T$ is the ranking of the finite theorem (Proposition~\ref{prop:finite-admissible}). On an infinite $\Omega$, $L_T$ is the ranking $L^M$ of Definition~\ref{def:LM}, with the candidate map $\Psis$ of Definition~\ref{def:map} and the target credit given by Rule~\ref{rule:alloc}; Theorem~\ref{thm:witness} lists the properties proved for it (clauses 1--9 of Definition~\ref{def:clauses}).
+
+The following corollary is the second half of \chg{\Pone{Corollary~6.3}}.
+
+\begin{corollary}\label{cor:all}
+Let $\Omega$ be compact metrizable and $\mu$ admissible. Let \chg{$\Lf^+$} be the class of rankings that are admissible for some coherent target. Then \chg{$\Lf^+\subseteq\Lf$}, and every coherent model is undominated under some \chg{$L\in\Lf^+$}. Hence, by \chg{\Pone{Corollary~6.2}},
+\[
+\chg{\C=\bigcup_{L\in\Lf^+}\U_L=\bigcup_{L\in\Lf}\U_L}.
+\]
+\end{corollary}
+
+The identity holds for the smaller class \chg{$\Lf^+$} because the witnesses of Theorem~\ref{thm:B} satisfy all eight conditions. It holds for the larger class \chg{$\Lf$} because \chg{\Pone{Corollary~6.2} needs only the six axioms, (Prot), (Cl) and (T)}, and no protected target.
+
+\begin{remark}[Limits of the results]\label{rem:limits}
+Theorem~\ref{thm:B} and Corollary~\ref{cor:all} hold within the following framework, and nothing is claimed outside it.
+\begin{enumerate}[label=(\roman*)]
+\item Gambles are the continuous functions on a compact metrizable space. The standard setting, in which gambles are all bounded real functions on an arbitrary set of worlds, is not covered.
+\item A reference measure is fixed, and models are identified when they differ by a null set. Coherence of a model is coherence up to a null set.
+\item Strict Guidance is required, and proved, only between two models that are based on one finite set of worlds (condition (SG)); sorting monotonicity only on models that look only at finitely many worlds (condition (SM)). Strict Guidance at other pairs, and sorting monotonicity on other models, are neither assumed nor claimed. In particular, the results do not require strictness for every finitely detectable improvement between arbitrary infinite models. \chg{The results of \cite{Konek-dominance} use} neither (SG) nor (SM).
+\item The conclusion concerns every coherent target within this framework. The ranking depends on the target; no single ranking protecting every target is claimed.
+\item On a finite $\Omega$ the ranking is that of the finite theorem \cite{Konek-finite}; on an infinite $\Omega$ it is $L^M$. No single construction with all nine clauses is claimed across finite and infinite $\Omega$. In particular, clause 7 (item (c) of Theorem~\ref{thm:B}) is not claimed for finite $\Omega$.
+\end{enumerate}
+\end{remark}
+
+\subsection{How the witness works}\label{sec:how}
+
+This subsection explains the construction for infinite $\Omega$ in plain words. It makes no claim beyond the results it points to.
+
+\emph{Scores from anchors.} The ranking $L^M$ gives each model a score at each world; higher is better (Definitions~\ref{def:scored}, \ref{def:LM}). The score of a model $m$ at $\omega$ is built from the best credit of an \emph{anchor}: a member of the candidate family whose status at $\omega$ is almost nowhere above that of $m$, or an unconfused model that looks only at finitely many worlds and whose status at $\omega$ is almost nowhere above that of $m$ with its confused responses counted as wrong (Definition~\ref{def:anchors}). Credits come from one random experiment: a random cover of $\Omega$ by a closed subset of the Cantor space, a random order (a chain) on the Cantor space, and a random magnitude (Definitions~\ref{def:cover}, \ref{def:experiment}). On each realisation a coherent model has two transition points, and its credit at $\omega$ is half the expected number of transition points at the lift of $\omega$ (Definition~\ref{def:credit}). Anchors of one model at different worlds are compatible (Lemma~\ref{lem:compat}), and compatible anchors have total credit at most $1$ (Lemma~\ref{lem:chainbound}(a)).
+
+\emph{The leak.} For the target $T$, a transition may fall outside the credit atoms, the worlds with positive credit; such transitions are spread without atoms (Lemma~\ref{lem:basic}(c)). Then part of the target's value is not allocated to any world. This part is the leak $\ell_T=1-\sum_\omega c_\omega(T)$ (Definition~\ref{def:credit}). If the leak is positive, the target's own credits sum to less than $1$, and the protection argument, which needs a total of exactly $1$, does not apply.
+
+\emph{Restoring the leak.} The target-credit rule adds an assigned part $b$ of total $\ell_T$, chosen by a rule with four cases (Rule~\ref{rule:alloc}, Proposition~\ref{prop:split}). The target is then credited $a=c(T)+b$, of total $1$ (Lemma~\ref{lem:mass}; Theorem~\ref{thm:caseII}(i); case (I) by definition of $b$). In case (III) the assigned part is indexed by the random roots of the chain: the leaked part of a transition is credited to the root that starts or ends the chain.
+
+\emph{The joint bound protects the target.} Extra credit could let some model collect a total above $1$. The joint bound says this never happens: for every model the positive parts of the scores sum to at most $1$ (Definition~\ref{def:scored}; Lemma~\ref{lem:freeassign}, Theorem~\ref{thm:caseII}(ii), Corollary~\ref{cor:JB}, the last resting on the level count of Lemma~\ref{lem:LLplus}). The target and every face candidate have non-negative scores of total at least $1$, so a model that dominated one of them would have total above $1$. So they are undominated (Lemma~\ref{lem:protection}).
+
+\emph{Equality analysis excludes ties.} \chg{The results of \cite{Konek-dominance} need one more fact, the condition (T)}: no incoherent model is \chg{equivalent to} an undominated \chg{candidate}. A model \chg{equivalent to such a candidate} has family total exactly $1$ (Lemma~\ref{lem:C6R}). The equality theorems show that such a model is coherent (Theorems~\ref{thm:EQK}, \ref{thm:CE}, \ref{thm:CEsharp}; Proposition~\ref{prop:tie}). Here it matters where the assigned part sits; the carriage lemmas show that the target's credal set is carried by the closure of the worlds that receive target credit (Lemmas~\ref{lem:CARk}, \ref{lem:CARrho}).
+
+\emph{From the hypotheses to dominance.} With these properties the witness is admissible for $T$, and \chg{\cite[Theorem~6.1 and Corollary~6.2]{Konek-dominance} apply: the axioms and protection} give coverage of every finite face, closed approval sets along the compact family give a common point by the lemma of Knaster, Kuratowski and Mazurkiewicz, and tie exclusion turns that point into a dominating model. For the witness there is also a direct proof of the dominance conclusion from the scores (Proposition~\ref{prop:ND}, Proposition~\ref{prop:clause8}).
+
+%======================================================================
+\section{Setting}\label{sec:setting}
+
+\subsection{Reference measures}
+
+\begin{definition}[Measure conditions]\label{def:measure}
+For finite $F\subseteq\Omega$ and $v\in\R^F$ let $A_v\coloneqq\{f:f|_F=v\}$. Besides the conditions (Q1) and (FR) of \Pone{Definition~2.2}, the following conditions on a reference measure $\mu$ are used.
+\begin{description}[leftmargin=4.2em,style=sameline]
+\item[(Q4)] $\mu(\partial R)=0$ for every closed convex $R\subseteq C(\Omega)$ with $C(\Omega)_+\subseteq R$, $R+C(\Omega)_+\subseteq R$ and $R\cap\{f:\max f<0\}=\varnothing$.
+\item[(Q5)] Every nonempty open subset of $C(\Omega)$ has positive measure.
+\item[(FL)] For every finite $F$, $\mu_F$ has the same null sets as Lebesgue measure on $\R^F$.
+\item[(Q5$_F$)] For every finite $F$ and $\mu_F$-almost every $v$, the conditional law of $\mu$ given $f|_F=v$ has full support on $A_v$.
+\end{description}
+\end{definition}
+
+\chg{\begin{definition}[Admissible reference measure]\label{def:admmeasure}
+A reference measure $\mu$ on $C(\Omega)$ is \emph{admissible} if it satisfies (Q1), (Q4), (Q5), (FL) and (Q5$_F$). These are the conditions on the reference measure imposed in this paper.
+\end{definition}
+
+Admissibility is the condition on the reference measure under which the witnessing rankings of this paper are constructed; \Pone{Corollary~6.3} refers to it. }If $\Omega=\{1,\dots,n\}$ is finite, $C(\Omega)=\R^n$, and the admissible measures are the finite Borel measures with the null sets of Lebesgue measure, normalised; they satisfy all five conditions.
+
+(Q4) says that the boundary of every closed convex set of gambles that contains the nonnegative gambles, is closed under adding them, and contains no gamble whose maximum is negative, is negligible. (Q5) says that no nonempty open set of gambles is negligible. (FL) says that, at every finite set of worlds, the negligible sets of value profiles are those of Lebesgue measure. (Q5$_F$) says that, given the values at finitely many worlds, the conditional law charges every nonempty open set of gambles with those values, for almost every choice of values.
+
+(FL) implies (FR): for finite $F$ and $k\in F$, $\mu_F\{b:b_k=0\}=0$, and the \chg{sign reversal $\tau_k$ of the $k$-th coordinate \Pone{Definition~2.1}} preserves $\mu_F$-null sets. So every admissible reference measure satisfies the two conditions on $\mu$ used in \cite{Konek-dominance}.
+
+\begin{proposition}\label{prop:measure-exists}
+On every compact metrizable $\Omega$, let $(v_n)$ be dense in $C(\Omega)$, $c_n\coloneqq2^{-n}/(1+\|v_n\|)$, and $\zeta,\xi_1,\xi_2,\dots$ independent standard Gaussians. The law of $\zeta\one+\sum_nc_n\xi_nv_n$ is admissible.
+\end{proposition}
+\importproof{P1}
+
+\subsection{Probabilities, credal sets and coherent models}
+
+\begin{definition}[Further notation for probabilities and credal sets]\label{def:credal}
+In addition to \Pone{Definition~2.3}: $d_\Omega$ is a fixed compatible metric on $\Omega$, $\Iso(\Omega)$ is the set of isolated points of $\Omega$, and $\one$ is the constant $1$. For $P\in\Delta$, $\supp P$ is the support of $P$, the smallest closed set of full $P$-measure; for finitely supported $p$ it is the set $\supp p$ of \cite{Konek-dominance}. $\FSP$ is the set of finitely supported probabilities. For $N\in\Kc(\Omega)$ and bounded Borel $h$, $\lp_N(h)\coloneqq\inf_{q\in N}E_qh$ and $\up_N(h)\coloneqq\sup_{q\in N}E_qh$. A probability $q$ \emph{charges} $\omega$ if $q_\omega>0$. $N$ is \emph{precise} if it is a singleton, \emph{imprecise} otherwise, and \emph{finitely carried} if it is carried by a finite set. For $M\in\Kc(\Omega)$:
+\begin{itemize}
+\item $FS(M)$ is the set of finitely supported members of $M$, and $FS_1(M)\coloneqq\{x:\delta_x\in M\}$;
+\item $A(M)$ is the set of worlds charged by some member, and $U(M)$ the set charged by every member (\emph{universal atoms});
+\item $\tilde U(M)\coloneqq\{\omega:\text{every }q\in M\setminus\{\delta_{k_0}\}\text{ charges }\omega\}$ if $U(M)=\{k_0\}$ and $\delta_{k_0}\in M$, and $\tilde U(M)\coloneqq U(M)$ otherwise.
+\end{itemize}
+\end{definition}
+
+For continuous $h$ the infimum defining $\lp_N(h)$ is the minimum of \cite{Konek-dominance}. A world is a universal atom of $M$ if every probability in $M$ gives it positive probability; $\tilde U(M)$ is the same set computed after setting aside a point mass $\delta_{k_0}$ at the only universal atom.
+
+\begin{proposition}\label{prop:vietoris}
+$\Kc(\Omega)$ is compact metrizable, and its topology is that of pointwise convergence of $N\mapsto\lp_N(f)$, $f\in C(\Omega)$.
+\end{proposition}
+\importproof{P2}
+
+\begin{definition}[Further notation for models]\label{def:models}
+The \emph{change set} of models $m,m'$ is $C(m,m')\coloneqq\{f:r_m(f)\neq r_{m'}(f)\}$. For $P\in\Delta$ and $x\in\Omega$, $D_P\coloneqq D_{\{P\}}$ and $D_x\coloneqq D_{\{\delta_x\}}$. A \emph{target} is a coherent model $T$; its credal set is written $M$, so that $T=D_M$ (Proposition~\ref{prop:coherent-credal}).
+
+In Sections~\ref{sec:map}--\ref{sec:meas} we identify the responses $+,0,-$ with the numbers $1,0,-1$, so that responses can be added and subtracted; the order $-<0<+$ of \cite{Konek-dominance} is then the order of numbers, and $-\conf\coloneqq\conf$. $\sgn$ is the sign function. The \emph{resolution} $\underline m^\omega$ of $m$ at $\omega$ is the model whose response at $f$ is $r_m(f)$ where $r_m(f)\neq\conf$, and $-\sgn f(\omega)$, the response that is wrong at $\omega$, where $r_m(f)=\conf$.
+\end{definition}
+
+The change set is the set of gambles on which two models respond differently. The resolution of $m$ at $\omega$ counts each confused response of $m$ as wrong guidance at $\omega$. Statuses are never identified with numbers.
+
+\begin{proposition}\label{prop:coherent-credal}
+Assume \textup{(Q1)}, \textup{(Q4)}, \textup{(Q5)}. Every coherent set $D$ is measurable and identified with $D_{M_D}$, where $M_D\coloneqq\{q\in\Delta:E_qg\ge0\ \forall g\in D\}\in\Kc(\Omega)$. The map $N\mapsto D_N$ is a bijection from $\Kc(\Omega)$ onto $\C$, and a homeomorphism for the metric $\mu(C(m,m'))$ on $\C$. Moreover $\mu\{f:\lp_N(f)=0\}=\mu\{f:\up_N(f)=0\}=0$ for every $N\in\Kc(\Omega)$.
+\end{proposition}
+\importproof{P3}
+
+\subsection{Candidate maps for a target, and admissibility for a target}
+
+\begin{definition}[Candidate map for a target]\label{def:candidate}
+Let $M\in\Kc(\Omega)$ and $u\in\Delta$. A candidate map $\Psi$ \Pone{Definition~5.1} is a \emph{candidate map for $M$ at $u$} if moreover
+\begin{description}[leftmargin=4.2em,style=sameline]
+\item[($\Psi$3)] $\Psi(u)=M$;
+\end{description}
+it is \emph{imprecise on faces} if
+\begin{description}[leftmargin=4.2em,style=sameline]
+\item[($\Psi$4)] $\Psi(p)$ is imprecise for every $p\in\FSP$ with $|\supp p|\ge2$.
+\end{description}
+As in \cite{Konek-dominance}, $\G\coloneqq\Psi(\Delta)$ is the candidate family of $\Psi$, its \chg{candidates} are the $D_N$, $N\in\G$, and its face candidates are the $D_{\Psi(p)}$, $p\in\FSP$.
+\end{definition}
+
+A candidate map for $M$ at $u$ passes through the target's credal set at the probability $u$. It is imprecise on faces if every face candidate built on two or more worlds is imprecise.
+
+\begin{proposition}\label{prop:candidate}
+If $\Psi$ satisfies \textup{($\Psi$1)} and \textup{($\Psi$2)}, then $\G$ is compact, $\Psi(P)\subseteq\Delta_{\supp P}$ for every $P$, $\Psi(\delta_x)=\{\delta_x\}$ for every $x$, and $\Psi$ is a closed continuous surjection onto $\G$.
+\end{proposition}
+\begin{proof}
+Compactness of $\G$ and $\Psi(\delta_x)=\{\delta_x\}$ are \Pone{Lemma~5.2}. For the remaining assertions: \toimport{P4}
+\end{proof}
+
+\chg{\begin{definition}[Strict Guidance; sorting monotonicity]\label{def:SGSM}
+The following two conditions on a ranking $L=(\preceq_\omega)_{\omega\in\Omega}$ are used in addition to the six axioms of \Pone{Section~4}.
+\begin{axiom}{(SG) Strict Guidance} Let $m$ and $m'$ be based on one finite set, let $m'\gb_\omega m$, and suppose that the set of $f$ with $\sigma_\omega(m,f)\neq\sigma_\omega(m',f)$ and $(\sigma_\omega(m,f),\sigma_\omega(m',f))\neq(\text{wrong},\text{confused})$ is non-null. Then $m\prec_\omega m'$.\end{axiom}
+\begin{axiom}{(SM) Sorting monotonicity} Let $k\neq\omega$, let $m$ be unconfused and look only at finitely many worlds, and let $m'$ look only at finitely many worlds and ignore $k$. If $m\prec_\omega m'$, then $\sort_km\prec_\omega m'$.\end{axiom}
+\end{definition}
+
+(SG) says that if two models are based on one finite set and, at $\omega$, the status of $m$'s guidance is at least as high as that of $m'$'s on almost every problem and differs from it on a non-negligible set of problems, other than by $m$ being wrong where $m'$ is confused, then $m$ is strictly better than $m'$ at $\omega$. (SM) says that sorting $m$ in a world $k$ other than $\omega$ cannot destroy a strict advantage at $\omega$ over a model that ignores $k$. (SM) implies (JS), since a model based on $S$ ignores every $k\notin S$ \Pone{Lemma~3.3}.
+
+}\begin{definition}[Admissibility for a target]\label{def:admissible}
+Let $T=D_M$ be a target. A ranking $L$ is \emph{admissible for $T$} if
+\begin{enumerate}[label=(\roman*)]
+\item $L$ satisfies (P), (Comp), (G), (JS), (BP), (FA), (SG) and (SM) (the \emph{eight conditions}\chg{; Definition~\ref{def:SGSM}});
+\item there are $u\in\Delta$ and a candidate map $\Psi$ for $M$ at $u$ such that $L$ is admissible relative to $\Psi$ in the sense of \Pone{Definition~5.3}, that is, (Prot), (Cl) and (T) hold for $\Psi$; and
+\item $T$ is undominated under $L$.
+\end{enumerate}
+\end{definition}
+
+A ranking admissible for $T$ satisfies the six axioms \chg{of \cite{Konek-dominance} and the two conditions of Definition~\ref{def:SGSM}}, is admissible relative to a candidate map whose family passes through $T$'s credal set, and leaves $T$ undominated. In particular every ranking admissible for some target lies in the class \chg{$\Lf$} of \cite{Konek-dominance}.
+
+\subsection{Scored rankings}
+
+\begin{definition}[Scored ranking]\label{def:scored}
+A \emph{scored ranking} is given by $\eta\in(0,1)$ and functions $E'_\omega,F_\omega:\M\to[-\infty,1]$, $\omega\in\Omega$, with $F_\omega>-\infty$. Put $E_\omega\coloneqq\max(0,E'_\omega)$ and
+\[
+V_\omega\coloneqq(1-\eta)E_\omega+\eta\max(F_\omega,E'_\omega),\qquad m\preceq_\omega m'\iff V_\omega(m)\ge V_\omega(m').
+\]
+$V_\omega(m)$ is the \emph{score} of $m$ at $\omega$; higher is better. The \emph{joint bound} is $\sum_\omega V_\omega(m)^+\le1$ for every model $m$; its \emph{family half} is $\sum_\omega E_\omega(m)\le1$ and its \emph{mixed half} $\sum_\omega\max(F_\omega,E'_\omega)(m)^+\le1$, for every $m$. $m$ has \emph{full budget} if $\sum_\omega V_\omega(m)^+=1$, and a \emph{deficit} if $\sum_\omega V_\omega(m)^+<1$ or $V_\omega(m)<0$ for some $\omega$. For a scored ranking, the \emph{strong form} of (BP) is: every unconfused model that looks only at finitely many worlds and ignores $\omega$ has score $0$ at $\omega$.
+\end{definition}
+
+A scored ranking compares models at each world by a real number. Scores are part of the construction only. The axioms of \cite{Konek-dominance}, and (SG) and (SM), do not imply that a ranking is given by scores, and \chg{the results of \cite{Konek-dominance} use} no score. The strong form of (BP) implies (BP), since all members of $\B_\omega$ then have score $0$ at $\omega$.
+
+Since $E_\omega\ge0$, $V_\omega^+\le(1-\eta)E_\omega+\eta\max(F_\omega,E'_\omega)^+$, so the two halves imply the joint bound.
+
+%======================================================================
+\section{The candidate map \texorpdfstring{$\Psis$}{Psi*} and the family \texorpdfstring{$\Gs$}{G*}}\label{sec:map}
+
+\subsection{What the candidate family must do}\label{sec:mapprops}
+
+The candidate family $\Gs=\Psis(\Delta)$ of the map $\Psis$ of Definition~\ref{def:map} is used through the following properties, which are proved below. The map and the family depend on the target's credal set $M$, which is fixed.
+\begin{itemize}
+\item \emph{Continuous, with compact image.} $\Psis$ is continuous from the weak$^\ast$ to the Vietoris topology (Proposition~\ref{prop:map}(a)), so $\Gs$ is compact (Proposition~\ref{prop:map}(e), Proposition~\ref{prop:candidate}).
+\item \emph{It passes through the target.} $\Psis(u)=M$ (Definition~\ref{def:map}).
+\item \emph{Support on finite faces.} $\Psis(P)\subseteq\Delta_{\supp P}$ for every $P$ (Proposition~\ref{prop:candidate}); in particular $\Psis(p)\subseteq\Delta_{\supp p}$ for finitely supported $p$, and $\Psis(\delta_x)=\{\delta_x\}$ (Proposition~\ref{prop:map}(b)). So each face candidate $D_{\Psis(p)}$ is carried by the face $\supp p$, and is coherent, unconfused, based on $\supp p$ and regular on $\supp p$ \chg{\Pone{Lemmas~2.5, 3.4}}.
+\item \emph{Genuine imprecision where required.} $\Psis(p)$ is imprecise whenever $p$ is finitely supported with $|\supp p|\ge2$ (Proposition~\ref{prop:map}, first sentence), and for $P\neq u$, $\Psis(P)$ is precise exactly when $P$ is a point mass (Proposition~\ref{prop:map}(c)); $\Psis(P)$ has affine dimension at least $2$ when $|\supp P|\ge3$ and $P\neq u$ (Proposition~\ref{prop:map}(d)). The dimension property is used for clause 7 (Theorem~\ref{thm:gs}).
+\item \emph{Bands.} Every value $\Psis(P)$, $P\neq u$, lies between $\tfrac12\tau(P)P$ and a multiple of $P$ (Lemma~\ref{lem:LUD}). The lower band gives face support and the regularity used for upper semicontinuity of credit (Proposition~\ref{prop:reg}); upper domination is used in Theorem~\ref{thm:CEsharp}. At $M$ itself, if $M$ is not finitely carried, closedness rests on the saturation Theorem~\ref{thm:sat}.
+\end{itemize}
+The tempered kernel and the imprecision band of Definition~\ref{def:map} are devices for establishing these properties. The random cover, the rooted chains and the target-credit rule of Sections~\ref{sec:ranking} and \ref{sec:alloc}, including the root-indexed allocation, are devices for defining the scores and for proving that the ranking has the properties required of it (clauses 2--9 of Definition~\ref{def:clauses}).
+
+\subsection{The construction}
+
+Throughout this section $\Omega$ is infinite and $u\in\Delta$ has full support; $u$ is fixed once for all targets. The map depends on a cover law (Definition~\ref{def:cover}) only through three fixed scale functions.
+
+For $s>0$ let $\varphi_u(s)\coloneqq\min_{x\in\Omega}u(B(x,s))$, where $B(x,s)$ is the open ball; it is positive because $u$ has full support. For the cover of Definition~\ref{def:cover}, a word $p$ of length $j$ and $\theta\in\Theta$, let $O_p(\theta)$ be the open set of worlds $y$ having a neighbourhood $V$ on which the first $j$ digits of $\ell_\theta(z)$, $z\in V$, are the word $p$. For $s>0$ and $\xi\in\tilde\Omega_\theta$ let $e_{\theta,j,s}(\xi)$ be the supremum of $\varepsilon\in(0,s/16]$ for which some $z$ with $d_\Omega(z,\pi_\theta\xi)<s/16$ has $B(z,\varepsilon)\subseteq O_{\xi|j}(\theta)$ ($\sup\varnothing\coloneqq0$), and $\varepsilon_{\theta,j}(s)\coloneqq\min_{\xi\in\tilde\Omega_\theta}e_{\theta,j,s}(\xi)$.
+
+\begin{lemma}\label{lem:scale}
+There are a continuous nondecreasing $r:[0,1]\to[0,1]$ with $r(0)=0$ and $r(\tau)\ge\sqrt\tau$, thresholds $t_j(s)>0$ nondecreasing in $s$, and \chg{$\bar\tau\in(0,1]$}, such that for $\tau\in(0,\chg{\bar\tau}]$, with $r=r(\tau)$ and $J(\tau)\coloneqq\lfloor1/r\rfloor$:
+\begin{description}[leftmargin=3.4em,style=sameline]
+\item[(S0)] $2\tau(1+4/r)\le\tfrac12\varphi_u(r/4)$ and $4e^{-r/(4\tau)}/\varphi_u(r/4)\le r$;
+\item[(S1)] $P_\Theta(\varepsilon_{\theta,j}(r)<t_j(r))\le2^{-j}r$ for every $j$;
+\item[(S2$'$)] for every $j\le J(\tau)$: $2\tau(1+8/t_j(r))\le\tfrac12\varphi_u(t_j(r)/8)$ and $\tfrac12\varphi_u(t_j(r)/8)\ge e^{-r/(16\tau)}$.
+\end{description}
+The functions depend only on $u$, $d_\Omega$ and the cover law, not on the target.
+\end{lemma}
+\importproof{P5}
+
+Fix such $r$, put $C(\tau)\coloneqq e^{r(\tau)/(4\tau)}$, $t_\ast(\tau)\coloneqq\min_{j\le J(\tau)}t_j(r(\tau))$, and fix a continuous nonincreasing Lipschitz $L:(0,1]\to[1,\infty)$ with $L(\tau)\ge4C(\tau)/t_\ast(\tau)$. Proposition~\ref{prop:map} and Theorem~\ref{thm:sat} use these functions only through (S0)--(S2$'$), continuity of $C$ and $L$, and $C>1$.
+
+\begin{definition}[The map]\label{def:map}
+Let $d_\Delta\coloneqq\tfrac12d_{\mathrm{BL}}$, where $d_{\mathrm{BL}}$ is the bounded-Lipschitz metric on $\Delta$, and for $P\neq u$ let $\tau(P)\coloneqq d_\Delta(P,u)\in(0,1]$. The \emph{tempered kernel} is
+\[
+\kappa_P(x,dy)\coloneqq e^{-d_\Omega(x,y)/\tau(P)}P(dy)\big/Z_P(x),\qquad Z_P(x)\coloneqq E_P\,e^{-d_\Omega(x,\cdot)/\tau(P)}.
+\]
+With $r$, $C$ and $L$ as fixed after Lemma~\ref{lem:scale}, let $G(\tau)\coloneqq\{g\in C(\Omega):1\le g\le C(\tau),\ \mathrm{Lip}(g)\le L(\tau)\}$, and let $\mathfrak K_P$ be the set of kernels
+\[
+\kappa(x,\cdot)=g_x\,\kappa_P(x,\cdot)/E_{\kappa_P(x,\cdot)}g_x,\qquad x\mapsto g_x\in G(\tau(P))\ \text{Borel}.
+\]
+For $q\in\Delta$ write $q\kappa\coloneqq\int\kappa(x,\cdot)\,q(dx)$. The \emph{kernel term} $M\mathfrak K_P$ is the weak$^\ast$-closed convex hull of $\{q\kappa:q\in M,\kappa\in\mathfrak K_P\}$. Let
+\[
+B(P)\coloneqq\{q:\tfrac12P\le q\le2P\},\qquad B^{\mathrm c}(P)\coloneqq\{(1+g-E_Pg)P:\ g\ 1\text{-Lipschitz},\ \|g\|_\infty\le\tfrac14\}.
+\]
+A set $N\subseteq\Delta$ is \emph{TV-compact} if it is compact in total variation. The \emph{imprecision band} is $\mathfrak B_M(P)\coloneqq B(P)$ if $M$ is TV-compact and $B^{\mathrm c}(P)$ otherwise. The \emph{combined map} is
+\[
+\Psis(P)\coloneqq(1-\tau(P))\,M\mathfrak K_P+\tau(P)\,\mathfrak B_M(P)\quad(P\neq u),\qquad\Psis(u)\coloneqq M,
+\]
+and $\Gs\coloneqq\Psis(\Delta)$.
+\end{definition}
+
+For $P\neq u$, the kernel term moves the mass that a member of $M$ puts near a world $x$ onto the mass that $P$ puts near $x$, and the band consists of probabilities comparable to $P$; the band has weight $\tau(P)$, the distance from $P$ to $u$.
+
+\begin{definition}[Band properties]\label{def:LUD}
+A candidate map $\Psi$ has the \emph{lower band} (L) if for every $P\neq u$ every $q\in\Psi(P)$ satisfies $q\ll P$ and $q\ge\tfrac12\tau(P)P$; and \emph{upper domination} (UD) if for every $P\neq u$ there is $C_P<\infty$ with $q\le C_P\,P$ for every $q\in\Psi(P)$.
+\end{definition}
+
+\begin{lemma}\label{lem:LUD}
+$\Psis$ has \textup{(UD)} with $C_P=(1-\tau)C(\tau)e^{\mathrm{diam}(\Omega)/\tau}+2\tau$, $\tau=\tau(P)$, and \textup{(L)}.
+\end{lemma}
+\begin{proof}
+Fix $P\neq u$ and $\tau=\tau(P)$. Since $Z_P(x)\ge e^{-\mathrm{diam}(\Omega)/\tau}$, $\kappa_P(x,\cdot)\le e^{\mathrm{diam}(\Omega)/\tau}P$. For $\kappa\in\mathfrak K_P$, $g_x\le C(\tau)$ and $E_{\kappa_P(x,\cdot)}g_x\ge1$, so $\kappa(x,\cdot)\le C(\tau)e^{\mathrm{diam}(\Omega)/\tau}P$, and hence $q\kappa\le C(\tau)e^{\mathrm{diam}(\Omega)/\tau}P$ for every $q$. The set $\{\nu\in\Delta:\nu\le cP\}$ is convex and weak$^\ast$-closed, so it contains the kernel term. $B(P)\subseteq\{q\le2P\}$, and $B^{\mathrm c}(P)\subseteq\{q\le\tfrac32P\}$ because $|g-E_Pg|\le\tfrac12$. This gives (UD) with the stated constant, and in particular $q\ll P$. For the lower bound, every element of the kernel term is a positive measure, and every element of either band is $\ge\tfrac12P$ (for $B^{\mathrm c}$, $1+g-E_Pg\ge\tfrac12$). So every $q=(1-\tau)q_1+\tau q_2\in\Psis(P)$ has $q\ge\tfrac12\tau P$.
+\end{proof}
+
+\begin{proposition}\label{prop:map}
+Let $\Omega$ be infinite. $\Psis$ is a candidate map for $M$ at $u$ that is imprecise on faces, with:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{continuity}, at $u$ and away from it;
+\item \emph{face support}: $\Psis(p)\subseteq\Delta_{\supp p}$ for $p\in\FSP$, and $\Psis(\delta_x)=\{\delta_x\}$;
+\item the \emph{precision pattern}: for $P\neq u$, $\Psis(P)$ is precise iff $P$ is a point mass; $\Psis(u)=M$ is precise iff $M$ is;
+\item the \emph{dimension property}: $\Psis(P)$ has affine dimension at least $2$ whenever $|\supp P|\ge3$ and $P\neq u$;
+\item \emph{compactness}: $\Gs$ is a compact subset of $\Kc(\Omega)$;
+\item if $M$ is not TV-compact, every value $\Psis(P)$, $P\neq u$, is TV-compact; if $M$ is TV-compact, $\Psis(P)$ contains a translate of $\tau(P)B(P)$ for every $P\neq u$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Face support follows from (L) (Lemma~\ref{lem:LUD}): $q\ll p$ forces $q\in\Delta_{\supp p}$, and $q\ll\delta_x$ forces $q=\delta_x$; for $P=u$ there is nothing to prove because $u$ is not finitely supported ($\Omega$ is infinite and $u$ has full support). Compactness follows from continuity, since $\Gs$ is then a continuous image of the compact $\Delta$ in the Hausdorff space $\Kc(\Omega)$. For continuity, the precision pattern, the dimension property and (f): \toimport{P6}
+\end{proof}
+
+The \emph{saturation} statement below is what makes the default target credit compatible with closed approval sets at $M$ without any regularity hypothesis on $M$. The credit $c_\omega$ on $\Omega$ is defined in Section~\ref{sec:ranking}.
+
+\begin{theorem}\label{thm:sat}
+Let $\Omega$ be infinite and $M\in\Kc(\Omega)$ not finitely carried. With the cover and chain law of Section~\ref{sec:ranking}, $\gamma^\star_\omega\coloneqq\limsup\{c_\omega(N):N\to M,\ N\in\Gs\setminus\{M\}\}$ satisfies $\gamma^\star_\omega\le c_\omega(T)$ for every world $\omega$.
+\end{theorem}
+\importproof{P7}
+
+\begin{proposition}\label{prop:reg}
+For $\hat g\in C(\Cs)$ let $h^\theta_{\hat g}(x)\coloneqq\min\{\hat g(\xi):\xi\in\tilde\Omega_\theta,\ \pi_\theta(\xi)=x\}$. A credal set $N$ satisfies \textup{(Reg)} if for $P_\Theta$-a.e.\ $\theta$ and every $\hat g\in C(\Cs)$, $\lp_N(h^\theta_{\hat g})=\inf\{E_qh^\theta_{\hat g}:q\in N,\ q(\Dbl_\theta)=0\}$. Every $N\in\Kc(\Omega)$ that is dominated by a finite measure (some finite $\nu$ has $q\ll\nu$ for every $q\in N$) satisfies \textup{(Reg)}, and at such $N$ the credit $N'\mapsto c_\omega(N')$ is upper semicontinuous on $\Kc(\Omega)$, under the rooted law on the closed cover. By \textup{(L)}, every value $\Psis(P)$, $P\neq u$, is dominated by $P$; every finitely carried $M$ is dominated by counting measure on its carrier.
+\end{proposition}
+\importproof{P8}
+
+%======================================================================
+\section{The ranking \texorpdfstring{$L^M$}{L-M}}\label{sec:ranking}
+
+Throughout this section $\Omega$ is infinite and $\mu$ is admissible. The ranking is built from one random experiment on the Cantor space, transferred to $\Omega$ by a random cover.
+
+\subsection{The Cantor space, magnitudes and chains}
+
+\begin{definition}[Cantor space and magnitudes]\label{def:cantor}
+$\Cs\coloneqq\{0,1\}^\N$ with the product topology. For a finite binary word $s$, the \emph{cylinder} $[s]$ is the set of points beginning with $s$; $\Ac$ is the countable algebra of clopen subsets of $\Cs$. The \emph{magnitude law} $\mu_{\mathrm{mag}}$ is the law of $a=e^{G}$, $G\coloneqq v_J+\sum_n2^{-n}\zeta_n\one_{U_n}$, where $(U_n)$ enumerates $\Ac$, $(v_j)$ is dense in $C(\Cs)$, $J$ has full support on $\N$, the $\zeta_n$ are standard Gaussians, and all are independent. The \emph{sign law} is the law of a random clopen set $S$, independent of $a$, giving equal positive probability to $Q$ and $\Cs\setminus Q$ for every $Q\in\Ac$. For a magnitude $a$ and $Q\in\Ac$ put $f_Q\coloneqq a(\one_Q-\one_{\Cs\setminus Q})$.
+\end{definition}
+
+The magnitude law has full support in $\{a\in C(\Cs):a>0\}$; for each cylinder $U_n$, conditionally on everything else, $a$ is multiplied on $U_n$ by $e^{2^{-n}\zeta_n}$ and is unchanged off $U_n$.
+
+\begin{definition}[Chains and the rooted law]\label{def:chains}
+A \emph{chain} is a total order $<$ on $\Cs$ of the following kind: a finite partition of $\Cs$ into cylinders (\emph{blocks}) is ordered, and inside each block the points are ordered lexicographically, a binary \emph{coin} at each node deciding which child comes first. Its \emph{chain sets} are its clopen initial segments. Given two distinct points $\hat r_1,\hat r_2\in\Cs$, the \emph{rooted chain law with roots $\hat r_1,\hat r_2$} draws a finite cylinder partition separating $\hat r_1$ from $\hat r_2$ from a fixed law giving positive weight to every such partition, puts the block of $\hat r_1$ first and that of $\hat r_2$ last, orders the other blocks uniformly at random, and inside each block uses independent fair coins, except that the coins along the path of $\hat r_1$ (resp.\ $\hat r_2$) inside its block are forced so that $\hat r_1$ is the least (resp.\ $\hat r_2$ the greatest) point of the chain.
+\end{definition}
+
+\begin{lemma}\label{lem:chainfacts}
+On every chain: \textup{(i)} every cut of the family of chain sets has a one-point gap, and every point is the gap of exactly one cut; \textup{(ii)} if $y<z$ then some chain set contains $y$ and not $z$; \textup{(iii)} the set of points before a point $z$ is the increasing union of the chain sets missing $z$; \textup{(iv)} under the rooted law every cylinder contained in a block is an order interval, so a cylinder containing $\hat r_1$ and deeper than its block is an initial segment. For a finite set of points and a prescribed relative order of them, and for any finitely many clopen sets in nested position, the rooted law gives positive probability to that order, respectively to those sets all being chain sets, provided the roots are placed compatibly.
+\end{lemma}
+\importproof{P9}
+
+\subsection{The cover and the chain law on \texorpdfstring{$\Omega$}{Omega}}
+
+\begin{definition}[Root set and cover]\label{def:cover}
+Fix a countable dense \emph{root set} $D_\rho\subseteq\Omega$ (it contains $\Iso(\Omega)$) and a probability $\rho_0$ with full support on $D_\rho$. Every result below uses only that $D_\rho$ is countable and dense, that $\rho_0$ has full support, and that the lifted roots are dense in the cover, which holds by construction (Proposition~\ref{prop:Rprime}(c)). A \emph{cover datum} consists of a standard Borel probability space $(\Theta,P_\Theta)$; for each $\theta$ a nonempty closed $\tilde\Omega_\theta\subseteq\Cs$, depending Borel-measurably on $\theta$; continuous surjections $\pi_\theta:\tilde\Omega_\theta\to\Omega$, jointly Borel; a Borel selection $\ell_\theta(x)\in\pi_\theta^{-1}(x)$; and a Borel set $\Dbl$ whose sections $\Dbl_\theta$ contain every $x$ with two or more preimages and satisfy $P_\Theta\{\theta:x\in\Dbl_\theta\}=0$ for every $x$. The \emph{random-radius cover} is defined as follows. For each $n\ge1$ fix finitely many centres $c_{n,1},\dots,c_{n,N'_n}$ whose open balls of radius $2^{-n}$ cover $\Omega$, and pad the list to $N_n\coloneqq2^{b_n}$ entries by repeating $c_{n,1}$. Let $\Theta\coloneqq\prod_{n,i}[2^{-n},2^{1-n}]$ with $P_\Theta$ the product of uniform laws, and write $\rho_{n,i}$ for the coordinates (radii). The level-$n$ \emph{label} of $x$ is $\ell_n(x;\theta)\coloneqq\min\{i:d_\Omega(x,c_{n,i})\le\rho_{n,i}\}$; encoding $\ell_n$ in $b_n$ binary digits and concatenating over $n$ gives the \emph{code} $\ell_\theta(x)\in\Cs$. For a level-$n$ word $s$ let $C_s(\theta)$ be the set of $x$ whose first $n$ labels are $s$. Put $\tilde\Omega^{\mathrm{raw}}_\theta\coloneqq\{\xi:C_{\xi|n}(\theta)\neq\varnothing\ \forall n\}$, let $\pi_\theta(\xi)$ be the unique point of $\bigcap_n\cl C_{\xi|n}(\theta)$, and let $\Dbl$ be the union over $n,i$ of the spheres $\{(\theta,x):d_\Omega(x,c_{n,i})=\rho_{n,i}\}$. The cover used throughout is its closed form built on the root set: $\tilde\Omega_\theta\coloneqq\cl\,\ell_\theta(D_\rho)$, with $\pi_\theta$ restricted to it and the selection $\ell'_\theta(x)\coloneqq\ell_\theta(x)$ if $\ell_\theta(x)\in\tilde\Omega_\theta$, and otherwise the lexicographically least point of $\pi_\theta^{-1}(x)\cap\tilde\Omega_\theta$. Since $\ell'_\theta=\ell_\theta$ off $\Dbl_\theta$ (Proposition~\ref{prop:Rprime}), we write $\hat x\coloneqq\ell_\theta(x)$\chg{\ (in this paper a hat always denotes such a lift; the sorted representative written $\hat\rho$ in \cite{Konek-dominance} does not occur)}; for the countably many worlds used in any argument the two agree for a.e.\ $\theta$. A world is \emph{singly covered} at $\theta$ if it has one preimage. For $N\in\Kc(\Omega)$ the \emph{lift} is $\hat N_\theta\coloneqq\{\hat q\in\Pc(\Cs):\hat q(\tilde\Omega_\theta)=1,\ (\pi_\theta)_\ast\hat q\in N\}$.
+\end{definition}
+
+The cover codes each world by the sequence of labels of the random balls containing it, so that $\Omega$ becomes the image of a closed subset of the Cantor space; worlds on the boundary of some ball may receive two codes, and each fixed world does so with probability $0$.
+
+\begin{proposition}\label{prop:Rprime}
+\textup{(a)} $(\Theta,\{\tilde\Omega_\theta\},\pi,\ell',\Dbl)$ is a cover datum, and every $x$ has two or more preimages only for a $P_\Theta$-null set of $\theta$. \textup{(b)} $\ell'_\theta(x)=\ell_\theta(x)$ whenever $x\notin\Dbl_\theta$, for every $\theta$. \textup{(c)} $\ell_\theta(D_\rho)$ is dense in $\tilde\Omega_\theta$ for every $\theta$. \textup{(d)} For every $\hat g\in C(\Cs)$ and $P_\Theta$-a.e.\ $\theta$, $\min_\Omega h^\theta_{\hat g}=\inf\{h^\theta_{\hat g}(x):x\in D_\rho\}$ and $h^\theta_{\hat g}(x)=\hat g(\ell_\theta x)$ for $x\in D_\rho$, with $h^\theta_{\hat g}$ as in Proposition~\ref{prop:reg}.
+\end{proposition}
+\importproof{P10}
+
+\begin{definition}[The experiment and the law $\Lambda_D$]\label{def:experiment}
+The \emph{experiment} draws independently: $\theta\sim P_\Theta$; a root pair $(R_1,R_2)$ of distinct points of $D_\rho$, distributed as the first off-diagonal pair of an independent sequence of $\rho_0\otimes\rho_0$ draws, so that $P(R_1=r,R_2=r')=\rho_0(r)\rho_0(r')/(1-\sum_s\rho_0(s)^2)$ for $r\neq r'$ and $P(R_1=r)=P(R_2=r)$; a chain from the rooted chain law with roots $\hat R_1,\hat R_2$; and a magnitude $a\sim\mu_{\mathrm{mag}}$. We call this law $\Lambda_D$. A \emph{realisation} is a value of (roots, chain, magnitude) given $\theta$; $P_\theta$ and $\E_\theta$ are probability and expectation over realisations given $\theta$. For a countable set of worlds, $P_\Theta$-almost every $\theta$ has all of them singly covered; we call such $\theta$ \emph{good} for that set.
+
+A configuration of anchors (Definition~\ref{def:anchors}), together with a Borel odd representative (a \emph{version}) of each finite anchor, is \emph{fixed in advance} if it is chosen independently of the realisation. Every statement below that holds ``outside a null set of realisations'' is asserted for each configuration fixed in advance, with a null set that may depend on it; it is not asserted with one null set for all configurations, which is false (Remark~\ref{rem:formb}). The rooted chain law is coded so that the identities ``$\hat R_1$ is the least point and $\hat R_2$ the greatest'' hold outside a Borel null set (Lemma~\ref{lem:borel}); every use of them is almost sure.
+\end{definition}
+
+\subsection{Slices, steps, credits and leak}
+
+\begin{definition}[Credits]\label{def:credit}
+For $\hat N\in\Kc(\Cs)$, a realisation and a chain set $Q$, the \emph{slice value} of $D_{\hat N}$ is $+1$ if $\lp_{\hat N}(f_Q)>0$, $-1$ if $\up_{\hat N}(f_Q)<0$, and $0$ otherwise; it is nondecreasing in $Q$, equal to $-1$ at $\varnothing$ and $+1$ at $\Cs$. Its \emph{lower transition point} $g^0$ is the gap of the cut separating chain sets with slice value $-1$ from the others, and its \emph{upper transition point} $g^1$ the gap of the cut separating chain sets with slice value $+1$ from the others. The \emph{step} at $\xi\in\Cs$ is $\Delta_\xi\coloneqq\one\{g^0=\xi\}+\one\{g^1=\xi\}$. For $N\in\Kc(\Omega)$ and $\omega\in\Omega$ the \emph{credit} is
+\[
+c_\omega(N)\coloneqq c_\omega(D_N)\coloneqq\E_\theta\bigl[\tfrac12\E_\theta\,\Delta_{\hat\omega}(D_{\hat N_\theta})\bigr],
+\]
+the outer expectation over $\theta$. For a target $T=D_M$: $A_T\coloneqq\{\omega:c_\omega(T)>0\}$ is the countable set of \emph{credit atoms}, $\ell_T\coloneqq1-\sum_\omega c_\omega(T)\in[0,1]$ the \emph{leak}, and, writing $\hat T_\theta\coloneqq D_{\hat M_\theta}$ with transition points $\hat g^0,\hat g^1$, the \emph{leaked events} are $\Lo_\theta\coloneqq\{\hat g^0\notin\ell_\theta(A_T)\}$ and $\Up_\theta\coloneqq\{\hat g^1\notin\ell_\theta(A_T)\}$. Then $\ell_T=\E_\theta[\tfrac12P_\theta(\Lo_\theta)+\tfrac12P_\theta(\Up_\theta)]$, by Tonelli over the countable set $A_T$.
+\end{definition}
+
+Along a chain, the lifted coherent model passes from judging $-f_Q$ desirable, through judging neither, to judging $f_Q$ desirable; the two transition points mark where it stops judging $-f_Q$ desirable and where it starts judging $f_Q$ desirable. The credit of $N$ at $\omega$ is half the expected number of these points at the lift of $\omega$.
+
+\begin{definition}[Sorted credits]\label{def:fdcredit}
+Let $m'$ be unconfused and based on a finite set $F$, with odd representative $\rho_{m'}$ \Pone{Lemma~A.1}, and let $\theta$ be good for $F$. The \emph{lifted window} of $m'$ is the function $y(A)\coloneqq\rho_{m'}\bigl((a(\hat x)(\one_A-\one_{\hat F\setminus A})(\hat x))_{x\in F}\bigr)$ on subsets $A$ of $\hat F\coloneqq\ell_\theta(F)$. On a realisation, let $T_{p-1}$ and $T_p$ be the traces on $\hat F$ of the chain sets just before and just after $\hat\omega$; the \emph{raw increment} at $\omega$ is $y(T_p)-y(T_{p-1})$ (zero if $\omega\notin F$). For a finite sequence $\sigma$ of sorts \chg{\Pone{Definition~3.2}}, applied on subsets of $\hat F$, in directions other than $\hat\omega$, $\sigma y$ is the sorted window. The \emph{sorted credit} is
+\[
+\cf_\omega(m')\coloneqq\E_\theta\int\min_\sigma\tfrac12\E[\text{raw increment of }\sigma y\text{ at }\hat\omega\mid\theta,a]\,d\mu_{\mathrm{mag}}(a),
+\]
+where $\E[\,\cdot\mid\theta,a]$ is the conditional expectation over the roots and the chain, given $\theta$ and the magnitude.
+\end{definition}
+
+\begin{lemma}\label{lem:basic}
+Let $N\in\Kc(\Omega)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $N$ is carried by a finite set $S$, then for $P_\Theta$-a.e.\ $\theta$ and every realisation the steps of $D_{\hat N_\theta}$ vanish off $\hat S$ and sum to $2$; hence $\sum_{\omega\in S}c_\omega(N)=1$, the leak of $D_N$ is $0$, and $c_\omega(N)=0$ for $\omega\notin A(N)$.
+\item If no member of $N$ charges $k$, then $c_k(N)=0$.
+\item For every target, the laws $B\mapsto\E_\theta P_\theta(\pi_\theta(\hat g^i)\in B,\ \hat g^i\notin\ell_\theta(A_T))$, $i=0,1$, have no atoms and are carried by the perfect kernel of $\Omega$. Hence if $\ell_T>0$ then $\Omega$ is uncountable, and on a countable $\Omega$ every target has $\ell_T=0$.
+\item If $r\in D_\rho$ and $\delta_r\in M$, then $c_r(T)\ge\tfrac12P(R_1=r)>0$.
+\item If $\omega\notin A_T$, then for $P_\Theta$-a.e.\ $\theta$, $P_\theta(\hat g^0=\hat\omega)=P_\theta(\hat g^1=\hat\omega)=0$.
+\item The transition points of $D_{\hat N_\theta}$ lie in $\tilde\Omega_\theta$; and for $P_\Theta$-a.e.\ $\theta$ the lift of every isolated point of $\Omega$ is an isolated point of $\tilde\Omega_\theta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(d) On $\{R_1=r\}$, $\hat r$ is the least point of the chain, so the only chain set missing $\hat r$ is $\varnothing$; $\delta_{\hat r}$ lies in $\hat M_\theta$, so every nonempty chain set $Q$ has $\up_{\hat M_\theta}(f_Q)\ge a(\hat r)>0$ and slice value $\ge0$. So $\hat g^0=\hat r$ on that event. (e) $\E_\theta P_\theta(\hat g^0=\hat\omega)\le2c_\omega(T)=0$. For (a)--(c) and (f): \toimport{P11}
+\end{proof}
+
+\subsection{Anchors, compatibility and the chain bound}
+
+\begin{definition}[Anchors and compatibility]\label{def:anchors}
+Let $\G\subseteq\Kc(\Omega)$. A \emph{family anchor} of $m$ at $\omega$ is an $N\in\G$ with $D_N\gb_\omega m$; a \emph{finite anchor} is an unconfused model $m'$ that looks only at finitely many worlds and satisfies $m'\gb_\omega\underline m^\omega$. Anchors $A$ at $\omega$ and $A'$ at $\omega'\neq\omega$ are \emph{compatible} if $r_A\le r_{A'}$ a.e.\ on $\{f(\omega)>0>f(\omega')\}$ and $r_{A'}\le r_A$ a.e.\ on $\{f(\omega)<0<f(\omega')\}$. A \emph{configuration} of $m$ is a finite set $W_0$ of worlds with an anchor of $m$ at each.
+\end{definition}
+
+An anchor of $m$ at $\omega$ is a model whose guidance at $\omega$ has, on almost every problem, a status no higher than that of $m$ (for a finite anchor, than that of $m$ with confusion counted as wrong guidance). Compatibility says that, on gambles positive at $\omega$ and negative at $\omega'$, the anchor at $\omega$ responds no more favourably than the anchor at $\omega'$ in the order $-<0<+$, and symmetrically on gambles negative at $\omega$ and positive at $\omega'$.
+
+\begin{lemma}\label{lem:compat}
+Any two anchors of one model at distinct worlds are compatible.
+\end{lemma}
+\begin{proof}
+If $m$ has a coherent anchor it is unconfused and $\underline m^\omega=m$; on $\{f(\omega)>0>f(\omega')\}$, $r_A\le r_m\le r_{A'}$ from the two anchor relations. If $m$ is confused on a non-null set, only finite anchors exist there, and on that set $\underline m^\omega$ answers $-$ and $\underline m^{\omega'}$ answers $+$, so $r_A\le-<+\le r_{A'}$.
+\end{proof}
+
+\begin{lemma}\label{lem:chainbound}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every model $m$ and every configuration of $m$ in which each anchor is either a coherent model $D_N$, credited $c_\omega(N)$, or an unconfused model $m'$ that looks only at finitely many worlds, credited $\cf_\omega(m')$, the total is at most $1$. For a configuration fixed in advance and $\theta$ good for its worlds and for the finite sets on which its finite anchors are based, outside a null set of realisations depending on the configuration, the corresponding sum of steps and sorted window increments is at most $2$.
+\item If $D_{N'}\gb_\omega D_N$ then $\Delta_{\hat\omega}(D_{\hat N'_\theta})\le\Delta_{\hat\omega}(D_{\hat N_\theta})$ on every realisation for good $\theta$, so $c_\omega(N')\le c_\omega(N)$. If $m'$ is unconfused and looks only at finitely many worlds, and $D_N\gb_\omega\underline{m'}^\omega$, then $c_\omega(N)\le\cf_\omega(m')$. If $m'$ is unconfused and looks only at finitely many worlds, and $m'\gb_\omega D_N$, then $\cf_\omega(m')\le c_\omega(N)$. If $m',m''$ are unconfused and look only at finitely many worlds, and $m''\gb_\omega m'$, then $\cf_\omega(m'')\le\cf_\omega(m')$; hence $F_\omega(m)=\cf_\omega(\underline m^\omega)$ for every model $m$ that looks only at finitely many worlds.
+\end{enumerate}
+\end{lemma}
+\importproof{P12}
+
+We call (a) the \emph{mixed chain bound}.
+
+\subsection{The score}
+
+\begin{definition}[The ranking $L^M$]\label{def:LM}
+Let $T=D_M$ be a target, $\eta\in(0,1)$, and $b:\Omega\to[0,\infty)$ countably supported (the \emph{assigned part}). The \emph{target credit} is $a\coloneqq c(T)+b$. The family is $\Gs$; each $N\in\Gs\setminus\{M\}$ is credited $\kappa_\omega(N)\coloneqq c_\omega(N)$, and $M$ is credited $\kappa_\omega(M)\coloneqq a_\omega$. With $\sup\varnothing\coloneqq-\infty$,
+\begin{align*}
+E'_\omega(m)&\coloneqq\sup\{\kappa_\omega(N):N\in\Gs,\ D_N\gb_\omega m\},\qquad E_\omega(m)\coloneqq\max(0,E'_\omega(m)),\\
+F_\omega(m)&\coloneqq\sup\{\cf_\omega(m'):m'\text{ a finite anchor of $m$ at $\omega$}\},\\
+V_\omega(m)&\coloneqq(1-\eta)E_\omega(m)+\eta\max(F_\omega(m),E'_\omega(m)),
+\end{align*}
+and $m\preceq_\omega m'$ iff $V_\omega(m)\ge V_\omega(m')$. This is a scored ranking: the \emph{anti-dictator} of $\omega$ (the model based on $\{\omega\}$ with response $-\sgn f(\omega)$) is a finite anchor of every $m$ at $\omega$, with sorted credit $-1$, so $F_\omega\ge-1$. The \emph{total} of a configuration is the sum of the credits of its anchors ($\kappa_\omega(N)$ for family anchors, $\cf_\omega(m')$ for finite anchors). Its \emph{witness worlds} are the worlds of $\supp b$ at which the anchor is $M$. The target has \emph{full assigned mass} if $\sum_\omega b_\omega=\ell_T$, equivalently $\sum_\omega a_\omega=1$. We require $a_\omega\le1$, which holds for every allocation of Rule~\ref{rule:alloc} since $\sum_\omega a_\omega\le1$; so $L^M$ is a scored ranking.
+\end{definition}
+
+The score of $m$ at $\omega$ mixes the best credit of a family anchor of $m$ at $\omega$ with the best credit of any anchor; the target's credal set receives the target credit, which adds the assigned part to its own credit.
+
+Since configurations choose one anchor at each world independently, $\sum_\omega E_\omega(m)$ is the supremum of the totals of configurations of family anchors, and $\sum_\omega\max(F_\omega,E'_\omega)(m)^+$ the supremum of totals of configurations of family or finite anchors. So each half of the joint bound is equivalent to the statement that the corresponding configurations have total at most $1$.
+
+\begin{definition}[Slacks]\label{def:slack}
+For finite nonempty $S\subseteq\Omega$, $R^{\mathrm{mix}}_T(S)$ is the supremum of the totals of configurations, of any model, whose worlds include $S$ with anchor $M$ at each point of $S$, where every anchor $M$ is credited $c_\omega(T)$ in place of $a_\omega$; $R^{\mathrm{fam}}_T(S)$ is the same with family anchors only. $s^{\mathrm{mix}}_T(S)\coloneqq1-R^{\mathrm{mix}}_T(S)$ and $s^{\mathrm{fam}}_T(S)\coloneqq1-R^{\mathrm{fam}}_T(S)$; $s_T(d)\coloneqq s_T(\{d\})$.
+\end{definition}
+
+\begin{theorem}\label{thm:R}
+Let $a=c(T)+b$. The family half holds iff $b(S)\le s^{\mathrm{fam}}_T(S)$ for every finite nonempty $S\subseteq\supp b$, and the mixed half holds iff $b(S)\le s^{\mathrm{mix}}_T(S)$ for every such $S$. Always $0\le s^{\mathrm{mix}}_T\le s^{\mathrm{fam}}_T\le\ell_T$.
+\end{theorem}
+\begin{proof}
+A configuration whose witness worlds form $S'\subseteq\supp b$ has total equal to $b(S')$ plus its chain total, hence at most $b(S')+R_T(S')$; one with no witness world has total at most $1$ by Lemma~\ref{lem:chainbound}(a). Conversely, a configuration nearly attaining $R_T(S)$ has total near $b(S)+R_T(S)$. $s^{\mathrm{fam}}_T\le\ell_T$: take $m=T$ anchored by $M$ at a large finite part of $A_T\cup S$.
+\end{proof}
+
+\subsection{The capacity}
+
+\begin{definition}[Blocking events and capacity]\label{def:capacity}
+For a realisation and $\theta$ good for the worlds involved: $NN(Q)$ holds if some finitely supported $\hat q\in\hat M_\theta$ has $E_{\hat q}f_Q\ge0$, and $NP(Q)$ if some has $E_{\hat q}f_Q\le0$. For a world $d$: $\hat G^-_d$ is the event that $NN(Q)$ fails for every chain set $Q\not\ni\hat d$; $\hat G^+_d$ that $NP(Q)$ fails for every chain set $Q\ni\hat d$; $\hat H^-_d$ (resp.\ $\hat H^+_d$) that no point of $\ell_\theta(U(M))$ lies strictly between $\hat d$ and $\hat g^0$ (resp.\ $\hat g^1$); $\hat E^\pm_d\coloneqq\hat G^\pm_d\cap\hat H^\pm_d$. For finite $D'$,
+\[
+\beta(D')\coloneqq\E_\theta\Bigl[\tfrac12P_\theta\bigl(\Lo_\theta\cap\textstyle\bigcup_{d\in D'}\hat E^-_d\bigr)+\tfrac12P_\theta\bigl(\Up_\theta\cap\bigcup_{d\in D'}\hat E^+_d\bigr)\Bigr],
+\]
+and $\beta(D)\coloneqq\sup_{D'}\beta(D')$ over finite $D'\subseteq D$ for countable $D$. $\beta$ is well defined and measurable (Lemma~\ref{lem:betameas}), monotone and submodular, with $\beta\le\ell_T$.
+\end{definition}
+
+$\beta(D')$ is the part of the leak carried by leaked transitions for which some world $d\in D'$ satisfies the blocking event $\hat E^-_d$ (lower transition) or $\hat E^+_d$ (upper transition).
+
+For a finite $F\subseteq\Omega$, $\theta$ good for $F$, a magnitude $a$ and $A\subseteq\hat F$, put $h_A\coloneqq a(\one_A-\one_{\hat F\setminus A})$ on $\hat F$, and let $\chg{\chi^+}(A)\coloneqq+1$ if every $\hat q\in\hat M_\theta\cap\Pc(\hat F)$ has $E_{\hat q}h_A>0$ (in particular if there is none), and $0$ otherwise; $\chg{\chi^-}(A)\coloneqq-1$ if every such $\hat q$ has $E_{\hat q}h_A<0$, and $0$ otherwise. Always $\chg{\chi^-}(\varnothing)=-1$ and $\chg{\chi^+}(\hat F)=+1$.
+
+\begin{lemma}\label{lem:caplemmas}
+Let $M$ be not finitely carried.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every isolated point of $\Omega$ charged by some member of $M$ is a credit atom.
+\item Let $C\subseteq\Omega$ be closed with $A_T\cup U(M)\subseteq C$, $d\notin C$, $\delta_d\notin M$, and $M$ not carried by $C\cup\{d\}$. Then $\beta(\{d\})>0$.
+\item If $M$ is not carried by a closed set $C\supseteq A_T$, it is not carried by $C\cup\{x\}$ for any $x$.
+\item For every finite $S\subseteq\Omega\setminus(A_T\cup U(M))$, $\beta(S)\le s^{\mathrm{mix}}_T(S)$.
+\item Let $m$ be unconfused and based on the finite set $F$, and let $T\gb_\omega m$. Then $\omega\in F$; for $\theta$ good for $F$ and every finite sequence $\sigma$ of sorts in directions other than $\hat\omega$, outside a null set of realisations depending on $m$ and its version, the raw increment of $\sigma x$ at $\hat\omega$ is at least $\one\{\chg{\chi^-}(T_{p-1})=-1\}+\one\{\chg{\chi^+}(T_p)=+1\}$, where $x$ is the lifted window of $m$; hence $\cf_\omega(m)\ge\tfrac12\E_\theta[P_\theta(\hat G^-_\omega)+P_\theta(\hat G^+_\omega)]\ge\beta(\{\omega\})$. Moreover $T$ lies Guidance-below no unconfused model that looks only at finitely many worlds and ignores $\omega$.
+\end{enumerate}
+\end{lemma}
+\importproof{P13}
+
+\begin{definition}[Strict greedy mixture]\label{def:greedy}
+Let $\ell_T>0$ and $D=\{d_1,d_2,\dots\}$ countable. For each $i$, let $\pi^{(i)}$ be the greedy vector of $\beta/\ell_T$ for the enumeration of $D$ that starts at $d_i$ and then lists the rest in order: the increment of $\beta/\ell_T$ when each point is added. The \emph{strict greedy mixture} is $\bar\pi\coloneqq\sum_i2^{-i}\pi^{(i)}$.
+\end{definition}
+
+\begin{lemma}\label{lem:greedy}
+Each $\pi^{(i)}$ satisfies $\pi^{(i)}(A)\le\beta(A)/\ell_T$ for finite $A\subseteq D$ and has total $\beta(D)/\ell_T$. Hence $\bar\pi(A)\le\beta(A)/\ell_T$, $\bar\pi(d_i)\ge2^{-i}\beta(\{d_i\})/\ell_T$, and $\supp\bar\pi=\{d\in D:\beta(\{d\})>0\}$. If $d\in D$ has a partner $d'\in D$ with $\beta(\{d\})+\beta(\{d'\})>\beta(\{d,d'\})$, then $\bar\pi(d)<\beta(\{d\})/\ell_T$.
+\end{lemma}
+\begin{proof}
+For the enumeration $e_1,e_2,\dots$ and $E_n=\{e_1,\dots,e_n\}$, each increment $\beta(E_n)-\beta(E_{n-1})$ with $e_n\in A$ is at most $\beta((E_{n-1}\cap A)\cup\{e_n\})-\beta(E_{n-1}\cap A)$ by submodularity, and these telescope to $\beta(A)$. The totals telescope to $\beta(D)$ by continuity along increasing sets. The enumeration starting at $d_i$ gives $d_i$ the value $\beta(\{d_i\})/\ell_T$. In the enumeration starting at $d'$, the increment at $d$ is at most $(\beta(\{d,d'\})-\beta(\{d'\}))/\ell_T<\beta(\{d\})/\ell_T$, that enumeration has positive weight, and no greedy vector exceeds $\beta(\{d\})/\ell_T$ at $d$.
+\end{proof}
+
+\subsection{The target-credit rule}
+
+\begin{allocrule}\label{rule:alloc}
+Let $\Omega$ be infinite and $T=D_M$ a target. The assigned part $b$ is:
+\begin{enumerate}[label=\textup{(\Roman*)},start=0]
+\item if $\ell_T=0$: $b\coloneqq0$;
+\item if $\ell_T>0$ and $FS(M)=\varnothing$: $b\coloneqq\ell_T\rho_0$ (supported on the root set $D_\rho$);
+\item if $\ell_T>0$ and $FS(M)=\{\delta_k\}$ for some $k$: let $D$ be a countable set dense in $G_k\coloneqq\Omega\setminus(A_T\cup\tilde U(M)\cup\{k\})$ together with an enumeration, chosen once for the target before $\theta$ (every choice works; the ranking is $L^M$ with that choice), and $b\coloneqq\ell_T\bar\pi$, the strict greedy mixture of $\beta/\ell_T$ on $D$;
+\item otherwise: $b\coloneqq b^\rho$, the \emph{root-indexed allocation}
+\[
+b^\rho_r\coloneqq\tfrac12\E_\theta\bigl[P_\theta(\Lo_\theta\cap\{R_1=r\})+P_\theta(\Up_\theta\cap\{R_2=r\})\bigr]\qquad(r\in D_\rho),
+\]
+and $b^\rho\coloneqq0$ off $D_\rho$.
+\end{enumerate}
+The ranking for $T$ is $L^M$ with this $b$, the map $\Psis$, the cover and law of this section, and any fixed $\eta\in(0,1)$.
+\end{allocrule}
+
+In case (II) a dense $D$ exists: $G_k$ is a separable metric space. The rule uses one construction per target, unique up to this choice in case (II); no target receives two allocations.
+
+\subsection{Lemmas common to all cases}
+
+\begin{lemma}\label{lem:familyscore}
+For every $b\ge0$: $V_\omega(T)=a_\omega$ at every world, and for $N\in\Gs\setminus\{M\}$, $V_\omega(D_N)=\max\bigl(c_\omega(N),a_\omega\one[T\gb_\omega D_N]\bigr)\ge0$.
+\end{lemma}
+\begin{proof}
+For $N\neq M$, $D_N$ anchors itself; a non-target family anchor $N'$ of $D_N$ has $c_\omega(N')\le c_\omega(N)$, and a finite anchor $m'$ has $\cf_\omega(m')\le c_\omega(N)$ (Lemma~\ref{lem:chainbound}(b)); so
+\[E'_\omega(D_N)=\max(c_\omega(N),a_\omega\one[T\gb_\omega D_N])\ge F_\omega(D_N),\] and $V_\omega(D_N)=E'_\omega(D_N)$. For $T$ the same argument gives $E'_\omega(T)=\max(a_\omega,\sup c_\omega(N'))$ with $c_\omega(N')\le c_\omega(T)\le a_\omega$, so $V_\omega(T)=a_\omega$.
+\end{proof}
+
+\begin{lemma}\label{lem:protection}
+Assume the joint bound and full assigned mass. Then $T$ and every face candidate $D_{\Psis(p)}$, $p\in\FSP$, are undominated.
+\end{lemma}
+\begin{proof}
+Let $m''$ be $T$ or a face candidate, and $v_\omega\coloneqq\kappa_\omega(N_{m''})$ its self-credit ($a_\omega$ for $T$; $c_\omega(\Psis(p))$ for a face candidate, or $a_\omega$ if $\Psis(p)=M$). Then $V_\omega(m'')\ge v_\omega\ge0$ (Lemma~\ref{lem:familyscore}) and $\sum_\omega v_\omega=1$: for $T$ by full assigned mass; for a face candidate because $\Psis(p)$ is carried by $\supp p$ (Proposition~\ref{prop:map}(b)) and has zero leak (Lemma~\ref{lem:basic}(a)). If $m'$ dominated $m''$, then $V_\omega(m')\ge V_\omega(m'')\ge0$ for all $\omega$ with strict inequality at some $\omega_0$, so $\sum_\omega V_\omega(m')^+>\sum_\omega v_\omega=1$, against the joint bound.
+\end{proof}
+
+\begin{lemma}\label{lem:closed}
+For every $b\ge0$, \textup{(Cl)} holds for $\Psis$.
+\end{lemma}
+\begin{proof}
+$A^{m'}_\omega=\{N\in\Gs:V_\omega(D_N)\ge V_\omega(m')\}$ is closed if $N\mapsto V_\omega(D_N)$ is upper semicontinuous on $\Gs$. By Lemma~\ref{lem:familyscore}, $V_\omega(D_N)=\max(c_\omega(N),a_\omega\one[T\gb_\omega D_N])$ for $N\neq M$ and $V_\omega(T)=a_\omega$. The set $\{N\in\Kc(\Omega):T\gb_\omega D_N\}$ is closed: on $\{f(\omega)>0\}$, $T\gb_\omega D_N$ is equivalent, a.e., to $[\lp_M(f)>0\Rightarrow\lp_N(f)\ge0]$ and $[\up_M(f)>0\Rightarrow\up_N(f)\ge0]$, and symmetrically on $\{f(\omega)<0\}$; these pass to pointwise limits $\lp_{N_n}(f)\to\lp_N(f)$ (Proposition~\ref{prop:vietoris}), the zero sets at the limit $N$ are null (Proposition~\ref{prop:coherent-credal}), and countably many $N_n$ suffice, since $\Kc(\Omega)$ is metrizable. At $N\in\Gs\setminus\{M\}$, $N$ is dominated by a finite measure, so $c_\omega$ is upper semicontinuous at $N$ (Proposition~\ref{prop:reg}). At $M$: if $M$ is not finitely carried, $\limsup_{N\to M}c_\omega(N)\le c_\omega(T)\le a_\omega$ by Theorem~\ref{thm:sat}; if $M$ is finitely carried, $M$ is dominated by a finite measure and Proposition~\ref{prop:reg} gives the same. Hence $\limsup_{N\to M}V_\omega(D_N)\le a_\omega=V_\omega(T)$.
+\end{proof}
+
+\begin{lemma}\label{lem:package}
+Let $b\ge0$, and suppose:
+\begin{description}[leftmargin=3.4em,style=sameline]
+\item[(FC)] for every $\omega$ with $b_\omega>0$ and every unconfused model $m$ that looks only at finitely many worlds and has $T\gb_\omega m$, $\cf_\omega(m)\ge a_\omega$; and at every such $\omega$, $T$ lies Guidance-below no unconfused model that looks only at finitely many worlds and ignores $\omega$;
+\item[(JB)] the joint bound holds.
+\end{description}
+Then $L^M$ satisfies the eight conditions, with \textup{(BP)} in the strong form.
+\end{lemma}
+\begin{proof}
+(P) and (Comp) hold because the scores are real. (G): if $m'\gb_\omega m$, then $\underline{m'}^\omega\gb_\omega\underline m^\omega$ (a confused response of $m$ forces one of $m'$), so every anchor of $m'$ at $\omega$ is an anchor of $m$; hence $E'_\omega(m)\ge E'_\omega(m')$, $F_\omega(m)\ge F_\omega(m')$ and $V_\omega(m)\ge V_\omega(m')$. On an unconfused model $m$ that looks only at finitely many worlds, $F_\omega(m)=\cf_\omega(m)$ (Lemma~\ref{lem:chainbound}(b)), and every family anchor at $\omega$ has credit at most $F_\omega(m)$: a non-target anchor $N$ has $c_\omega(N)\le\cf_\omega(m)$ (Lemma~\ref{lem:chainbound}(b)); an anchor $M$ at $\omega$ with $b_\omega=0$ has $a_\omega=c_\omega(T)\le\cf_\omega(m)$ by the same lemma; and at $\omega$ with $b_\omega>0$, (FC) gives $a_\omega\le\cf_\omega(m)\le F_\omega(m)$. So $\max(F_\omega,E'_\omega)=F_\omega$ on models that look only at finitely many worlds, and (SG) follows from the strict monotonicity of the sorted credit between pairs of models, based on one finite set, that satisfy the hypotheses of (SG), which holds under $\Lambda_D$ \toimport{P14(a)} For the strong form of (BP): on an unconfused $m$ that looks only at finitely many worlds and ignores $\omega$, $F_\omega(m)=\cf_\omega(m)=0$, since the raw increment at $\hat\omega$ of a window that ignores $\omega$ vanishes, non-target and target anchors with $b_\omega=0$ earn at most $\cf_\omega(m)=0$, and by (FC) $T$ is no anchor where $b_\omega>0$; so $V_\omega(m)=0$. (SM) and (JS): coherent anchors of $m$ at $\omega$ remain anchors of $\sort_km$ for $k\neq\omega$, and sorting does not lower the sorted credit \toimport{P14(b)} So $V_\omega(\sort_km)\ge V_\omega(m)$. (FA): if $m\prec_im'$ for $i$ in a finite $S$, choose a probability vector $r$ on $S$ with $r_i\ge V_i(m)^+$ (possible by (JB)); some $q\in\Delta_S$ has $c_i(\Psis(q))=r_i$ for $i\in S$ (realisation on faces, condition (DD1) of Lemma~\ref{lem:DDhyp}), and the face candidate $D_{\Psis(q)}$ is based on $S$ \chg{\Pone{Lemma~3.4}} with $V_i(D_{\Psis(q)})\ge r_i>V_i(m')$.
+\end{proof}
+
+\begin{definition}[Zero-step caps]\label{def:ZC}
+The target satisfies \textup{(ZC)} if for all $k\neq d$ and every $N\in\Gs\setminus\{M\}$ such that $D_N$ at $k$ is compatible with $T$ at $d$, $c_k(N)=0$. It satisfies the \emph{strong cap} \textup{(Z0)} if, for every such $k$, $d$ and $N$, no member of $N$ charges $k$.
+\end{definition}
+
+(ZC) says that if the model of a non-target member $N$ of the family, at a world $k$, is compatible with the target at another world $d$, then $N$ receives no credit at $k$.
+
+By Lemma~\ref{lem:basic}(b), (Z0) implies (ZC).
+
+\begin{lemma}\label{lem:FSX}
+Let $M$ be not finitely carried, and let $N=\Psis(P)\in\Gs\setminus\{M\}$ at $k$ be compatible with $T$ at $d\neq k$. If $FS(M)$ contains a member other than $\delta_k$, then $N=\{\delta_d\}$. If $k\notin U(M)$, then no member of $N$ charges $k$. Consequently, if $FS(M)\neq\varnothing$ and $FS(M)\neq\{\delta_x\}$ for every $x\in\Omega$, then \textup{(ZC)} holds.
+\end{lemma}
+\importproof{P15}
+
+\subsection{Two theorems for clause 7}
+
+\begin{theorem}\label{thm:gs}
+Let $T=D_M$ with $M$ imprecise and not finitely carried, and let $L^M$ have any target credit $a=c(T)+b$, $b\ge0$. Assume \textup{(N1)}: for every finite $F\subseteq\Omega$ some $\omega\notin F$ has $a_\omega>0$. Then for every $\eta\in(0,1)$ and every $P\in\Delta$ some world $\omega$ has $V_\omega(T)>V_\omega(D_P)$.
+\end{theorem}
+\importproof{P16}
+
+The proof uses the map only through (L) and the dimension property, which give the condition that for every $P$ that is not finitely supported only finitely many worlds $\omega$ have a member of $\Gs$ inside the segment $\{(P-s\delta_\omega)/(1-s):0\le s\le P(\{\omega\})\}$.
+
+\begin{theorem}\label{thm:ntf}
+Let $M$ be imprecise and carried by a finite set, $\ell_T=0$, and $L^M$ with $b=0$. Then for every $\eta\in(0,1)$ and every $P\in\Delta$ some world $\omega$ has $V_\omega(T)>V_\omega(D_P)$.
+\end{theorem}
+\importproof{P17}
+
+%======================================================================
+\section{Allocation}\label{sec:alloc}
+
+\subsection{The nine clauses and the witness theorem}\label{sec:clauses}
+
+\begin{definition}[The nine clauses]\label{def:clauses}
+Let $T=D_M$ be a target with $\Omega$ infinite, $u\in\Delta$ of full support, $\Psi$ a candidate map for $M$ at $u$ with candidate family $\G$, and $L$ a scored ranking. The \emph{nine clauses} for $(L,\Psi,T)$ are:
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+\item \emph{Map.} $\Psi$ satisfies ($\Psi$1)--($\Psi$4), (L) and (UD) (Definition~\ref{def:LUD}), the precision pattern and the dimension property (Proposition~\ref{prop:map}); $\G$ is compact.
+\item \emph{Joint bound.} Both halves of the joint bound hold (Definition~\ref{def:scored}).
+\item \emph{Axioms.} $L$ satisfies the eight conditions (P), (Comp), (G), (JS), (BP), (FA), (SG), (SM), with (BP) in the strong form.
+\item \emph{Protection.} $T$ and every face candidate $D_{\Psi(p)}$, $p\in\FSP$, are undominated.
+\item \emph{Closedness.} (Cl) holds for $\Psi$.
+\item \emph{Tie exclusion.} (T) holds for $\Psi$: every model \chg{equivalent to} an undominated \chg{candidate} $D_N$, $N\in\G$, is coherent.
+\item \emph{No tie with a precise model.} If $M$ is imprecise, then for every $\eta\in(0,1)$ and every $P\in\Delta$ some world $\omega$ has $V_\omega(T)>V_\omega(D_P)$.
+\item \emph{Dominance.} Every incoherent model is dominated by an undominated \chg{candidate} $D_N$, $N\in\G$, and every undominated model is \chg{equivalent to} an undominated \chg{candidate}.
+\item \emph{Measurability.} Every credit and every expectation used to define $L$ is the integral of a bounded Borel function on the product space $\Xi$ of Section~\ref{sec:meas}, and is independent of the choice of versions of finite anchors; the envelopes $E_\omega,E'_\omega,F_\omega,V_\omega$ are well-defined real numbers, suprema of such integrals, and are never integrated.
+\end{enumerate}
+\end{definition}
+
+Clauses 1 and 3--6 make $L$ admissible for $T$, with $\Psi$ (Definition~\ref{def:admissible}): clause 4 contains (Prot) and the undominatedness of $T$, clause 5 is (Cl), and clause 6 is (T). For $L^M$, clause 8 is proved directly by Proposition~\ref{prop:clause8}, which rests on Proposition~\ref{prop:ND}; it also follows from \chg{\cite[Theorem~6.1 and Corollary~6.2]{Konek-dominance}} (Remark~\ref{rem:clause8}). Clause 2 and the strong form of (BP) are used to verify clauses 3, 4 and 6. Clause 3 includes (SG) and (SM); they are proved for the witness and are not used \chg{in \cite{Konek-dominance}}. Clause 7 says that protected imprecision is not merely a tie with a precise model.
+
+\begin{theorem}\label{thm:witness}
+Let $\Omega$ be infinite, $\mu$ admissible, $T=D_M$ a target and $u\in\Delta$ of full support. Let $L^M$ be the ranking of Definition~\ref{def:LM} with the target credit of Rule~\ref{rule:alloc}. Then $(L^M,\Psis,T)$ satisfies clauses 1--9. In particular $L^M$ is admissible relative to $\Psis$ in the sense of \Pone{Definition~5.3}, and admissible for $T$ with the candidate map $\Psis$ for $M$ at $u$.
+\end{theorem}
+The proof is given in Section~\ref{sec:conclusion}: clauses 1--8 are proved case by case in this section and Section~\ref{sec:ties}, and clause 9 in Section~\ref{sec:meas}.
+
+\subsection{The case split}
+
+\begin{proposition}\label{prop:split}
+Let $\Omega$ be infinite and $T=D_M$ a target. Exactly one of the cases \textup{(0)--(III)} of Rule~\ref{rule:alloc} holds. In cases \textup{(I)--(III)}, $M$ is not finitely carried and $\Omega$ is uncountable. Every finitely carried target, and every target on a countable $\Omega$, is in case \textup{(0)}. In case \textup{(III)}, $FS(M)\neq\varnothing$, $FS(M)$ contains a member other than $\delta_x$ for every $x\in\Omega$, $M$ is imprecise, and \textup{(ZC)} holds. In particular, a target with $\ell_T>0$ whose only finitely supported member is a single probability $p$ that is not a point mass lies in case \textup{(III)}.
+\end{proposition}
+\begin{proof}
+The cases are defined by $\ell_T=0$ or $\ell_T>0$ and then by $FS(M)=\varnothing$, $FS(M)=\{\delta_k\}$ for some $k$, or neither; these alternatives are exhaustive and mutually exclusive. A finitely carried $M$ has $\ell_T=0$ by Lemma~\ref{lem:basic}(a), and $\ell_T>0$ forces $\Omega$ uncountable by Lemma~\ref{lem:basic}(c). In case (III), $FS(M)\neq\varnothing$; if $FS(M)$ contained no member other than $\delta_x$ for some $x$, then $FS(M)\subseteq\{\delta_x\}$, so $FS(M)=\{\delta_x\}$, which is case (II). A precise $M=\{p\}$ with $p$ finitely supported is finitely carried, so in case (III) $M$ is imprecise. (ZC) is Lemma~\ref{lem:FSX}. If $FS(M)=\{p\}$ with $p$ not a point mass and $\ell_T>0$, then $FS(M)\neq\varnothing$ and $FS(M)\neq\{\delta_x\}$ for every $x$, which is case (III).
+\end{proof}
+
+\subsection{Finite \texorpdfstring{$\Omega$}{Omega}}
+
+Let $\Omega=\{1,\dots,n\}$ be finite and discrete. Then $C(\Omega)=\R^n$, every model is based on $\Omega$, $\FSP=\Delta$, and the measure conditions hold for every admissible $\mu$. The conditions reduce to those of the finite theorem \cite{Konek-finite}: (SG) is its strict Guidance condition, written (G$^+$) there, (SM) its sorting monotonicity (SM), and (BP) its blind parity (BP), since $\B_j$ is the set of unconfused models that are regular on $\Omega$ and ignore $j$; (SM) implies (JS), and (FA) holds trivially.
+
+\begin{theorem}\label{thm:finite}
+Let $n\ge2$, $T$ coherent with credal set $M$, $u\coloneqq\one/n$, $K_p\coloneqq p+n\min_ip_i\,(M-u)$ for $p\in\Delta$, $\Phi_M(p)\coloneqq D_{K_p}$, and $\F\coloneqq\Phi_M(\Delta)$. The witnessing ranking $L_\F$ of \cite{Konek-finite} satisfies \textup{(P)}, \textup{(G)}, \textup{(G$^+$)}, \textup{(SM)}, \textup{(BP)} and \textup{(Comp)} of \cite{Konek-finite}, closedness of $\{m:m\preceq_im'\}$ for every $m'$, protection of every member of $\F$, and \textup{(Tie)} for $\F$: if $m'\in\F$ and $m\sim_im'$ for every $i$, then $m\in\F$.
+\end{theorem}
+\importproof{P18}
+
+\begin{proposition}\label{prop:finite-admissible}
+In the setting of Theorem~\ref{thm:finite}, $L_\F$ is admissible for $T$, with the candidate map $\Psi(p)\coloneqq K_p$ for $M$ at $u$.
+\end{proposition}
+\begin{proof}
+The eight conditions hold by the reduction above. $p\mapsto K_p$ is continuous in the Hausdorff metric, hence Vietoris continuous; $K_p=\{p\}$ for $p$ on the boundary of $\Delta$ and $K_p\subseteq\Delta$ always, so ($\Psi$2) holds; $K_u=M$. (Prot) and the undominatedness of $T=\Phi_M(u)$ are protection of $\F$. (Cl): $A^{m'}_i$ is the preimage of $\{m:m\preceq_im'\}$ under the homeomorphism $N\mapsto D_N$ (Proposition~\ref{prop:coherent-credal}), intersected with $\G$. (T): a model \chg{equivalent to} a member of $\F$ lies in $\F\subseteq\C$.
+\end{proof}
+
+If $n=1$, $\Omega=\{x\}$, $\Delta=\{\delta_x\}$, and the only coherent model is $D_x$. The scored ranking $V_x(m)\coloneqq\int\varphi(\sigma_x(m,f))\,d\mu(f)$, where $\varphi$ gives correct status the value $1$, silent status $0$, wrong status $-1$ and confused status $-2$, satisfies the eight conditions ((SM) and (JS) are vacuous, $\B_x=\varnothing$, and (FA) is trivial); with $\Psi\equiv\{\delta_x\}$ it is admissible for $D_x$, since $V_x(D_x)=1$ is the maximum score and is attained only by $D_x$ \chg{\Pone{Lemma~3.4}}.
+
+\subsection{Case (0): zero leak}
+
+\begin{theorem}\label{thm:zero}
+Let $\Omega$ be infinite, $T=D_M$ with $\ell_T=0$, and $L^M$ with $b=0$. Then clauses 1--8 hold.
+\end{theorem}
+\begin{proof}
+\emph{Clause 1.} Proposition~\ref{prop:map} and Lemma~\ref{lem:LUD}.
+\emph{Clause 2.} With $b=0$ every anchor is credited with its chain credit or its sorted credit, the target included ($a=c(T)$). By Lemma~\ref{lem:compat} the anchors of one configuration are pairwise compatible, and Lemma~\ref{lem:chainbound}(a) bounds every total by $1$. So both halves hold.
+\emph{Clause 3.} Lemma~\ref{lem:package}: (FC) is vacuous, and (JB) is clause 2.
+\emph{Clause 4.} Lemma~\ref{lem:protection}: $\sum_\omega a_\omega=\sum_\omega c_\omega(T)=1-\ell_T=1$.
+\emph{Clause 5.} Lemma~\ref{lem:closed}.
+\emph{Clause 6.} Proposition~\ref{prop:tie}, case (0).
+\emph{Clause 7.} If $M$ is precise it is vacuous. If $M$ is imprecise and finitely carried, Theorem~\ref{thm:ntf}. If $M$ is imprecise and not finitely carried, Theorem~\ref{thm:gs}: (N1) holds because, at zero leak, $A_T$ is infinite when $M$ is not finitely carried (Lemma~\ref{lem:Ainf}).
+\emph{Clause 8.} Proposition~\ref{prop:clause8}.
+\end{proof}
+
+\begin{lemma}\label{lem:Ainf}
+Let $\Omega$ be infinite, $M$ not finitely carried and $\ell_T=0$. Then $A_T$ is infinite.
+\end{lemma}
+\begin{proof}
+Suppose $\sum_{\omega\in F}c_\omega(T)=1$ for a finite $F$. Then for a.e.\ $\theta$ both transitions of $\hat T_\theta$ lie in $\hat F$ almost surely. Take $q\in M$ not carried by $F$; $\hat q\coloneqq(\ell_\theta)_\ast q\in\hat M_\theta$ has $\hat q(\Cs\setminus\hat F)>0$, so some cylinder $G$ disjoint from $\hat F$ has $\hat q(G)>0$. $G$ and $\Cs\setminus G$ both meet $\tilde\Omega_\theta=\cl\ell_\theta(D_\rho)$, so each contains a lifted root. With positive probability $R_1$ has its lift in $G$, $R_2$ outside, and $G$ is a union of the first blocks, hence a chain set (Lemma~\ref{lem:chainfacts}); independently, with positive probability $\hat q(G)\min_Ga>\max_{\Cs\setminus G}a$. Then $E_{\hat q}f_G>0$, so the slice value at $G$ is $\ge0$ and $\hat g^0\in G$, outside $\hat F$: a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:countable}
+On a countably infinite compact metrizable $\Omega$, every target is in case \textup{(0)}, and clauses 1--8 hold for $L^M$ with $b=0$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:basic}(c) and Theorem~\ref{thm:zero}.
+\end{proof}
+
+Finitely carried targets on an infinite $\Omega$ are in case (0) by Lemma~\ref{lem:basic}(a), and Theorem~\ref{thm:zero} covers them; clause 7 for them is Theorem~\ref{thm:ntf}, not Theorem~\ref{thm:gs}, because (N1) fails ($A_T\subseteq A(M)$ is finite).
+
+\subsection{Case (I): positive leak, no finitely supported member}
+
+\begin{lemma}\label{lem:PJ}
+Let $\Omega$ be infinite and $FS(M)=\varnothing$. If $M$ is carried by a countable set, is order-bounded (some finite measure $\nu$ satisfies $q\le\nu$ for every $q\in M$) and has $U(M)\neq\varnothing$, then $\ell_T=0$.
+\end{lemma}
+\importproof{P19}
+
+\begin{lemma}\label{lem:Z0}
+Let $\Omega$ be infinite and $FS(M)=\varnothing$. \textup{(Z0)} holds if $M$ is not order-bounded, or not TV-compact, or not countably carried, or $U(M)=\varnothing$. Consequently every target in case \textup{(I)} satisfies \textup{(Z0)} and \textup{(ZC)}.
+\end{lemma}
+\begin{proof}
+For the first sentence: \toimport{P20} A countably carried, order-bounded set is TV-compact. So if (Z0) failed, $M$ would be countably carried, order-bounded and have $U(M)\neq\varnothing$, and Lemma~\ref{lem:PJ} would give $\ell_T=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:freeassign}
+Let $FS(M)=\varnothing$, \textup{(Z0)}, $b\ge0$ with $\sum_\omega b_\omega\le\ell_T$, and $W(m)\coloneqq\{\omega:T\gb_\omega m\}$. For every model $m$ and every configuration of $m$: if $M$ is the anchor on a nonempty set $W_T$ of worlds, the total is at most $a(W_T)\le a(W(m))$; otherwise it is at most $1$. Hence both halves of the joint bound hold.
+\end{lemma}
+\begin{proof}
+Fix $d\in W_T$. Every other anchor of the configuration, at $k\neq d$, is compatible with $T$ at $d$ (Lemma~\ref{lem:compat}). No member of a non-target family anchor $N$ at $k$ charges $k$, by (Z0), so $c_k(N)=0$ (Lemma~\ref{lem:basic}(b)). A finite anchor at $j\neq d$ has sorted credit at most $0$: since $FS(M)=\varnothing$, for each such finite anchor with a fixed version, and $\theta$ good for the finite set on which it is based and for $d$, the raw increment is $\le0$ outside a null set of realisations depending on the anchor and its version \toimport{P21} Integrating gives $\cf_j(m')\le0$ (Lemma~\ref{lem:SAI}). The anchors $M$ contribute $a_\omega$ each. So the total is at most $a(W_T)$, and $W_T\subseteq W(m)$. Without $M$, Lemma~\ref{lem:chainbound}(a) applies. Finally $a(W_T)\le\sum_\omega a_\omega\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:1G}
+Let $FS(M)=\varnothing$. If $m$ is unconfused, looks only at finitely many worlds and has $T\gb_\omega m$, then $m$ is the dictator of $\omega$ (the model with response $\sgn f(\omega)$), so $\cf_\omega(m)=1$; in particular $m$ does not ignore $\omega$.
+\end{lemma}
+\importproof{P22}
+
+\begin{theorem}\label{thm:caseI}
+Let $\Omega$ be infinite, $\ell_T>0$, $FS(M)=\varnothing$, and $L^M$ with $b=\ell_T\rho_0$. Then clauses 1--8 hold.
+\end{theorem}
+\begin{proof}
+\emph{Clause 1.} Proposition~\ref{prop:map}.
+\emph{Clause 2.} Lemmas~\ref{lem:Z0} and \ref{lem:freeassign}.
+\emph{Clause 3.} Lemma~\ref{lem:package}, with (FC) from Lemma~\ref{lem:1G}: $\cf_\omega(m)=1\ge a_\omega$, and no model that looks only at finitely many worlds and ignores $\omega$ has $T$ Guidance-below it.
+\emph{Clause 4.} Lemma~\ref{lem:protection}, since $\sum_\omega b_\omega=\ell_T$.
+\emph{Clause 5.} Lemma~\ref{lem:closed}.
+\emph{Clause 6.} Proposition~\ref{prop:tie}, case (I).
+\emph{Clause 7.} If $M$ is precise it is vacuous. Otherwise Theorem~\ref{thm:gs}, with (N1) because $a_\omega\ge\ell_T\rho_0(\omega)>0$ on the infinite set $D_\rho$.
+\emph{Clause 8.} Proposition~\ref{prop:clause8}.
+\end{proof}
+
+\subsection{Case (II): positive leak, a single point mass}
+
+Throughout this subsection $\Omega$ is infinite, $\ell_T>0$, $FS(M)=\{\delta_k\}$, and $E\coloneqq A_T\cup\tilde U(M)\cup\{k\}$, $G_k\coloneqq\Omega\setminus E$, $D$ and $b=\ell_T\bar\pi$ are as in Rule~\ref{rule:alloc}, and $B\coloneqq\supp b$. Every member of $M$ charges every universal atom and $\delta_k\in M$, so $U(M)\subseteq\{k\}$; $M\neq\{\delta_k\}$, so $\tilde U(M)$ is contained in the atoms of one member other than $\delta_k$ together with $k$, and is countable. Credit atoms are charged points (Lemma~\ref{lem:basic}(b)), so $E\subseteq A(M)$ is countable.
+
+\begin{lemma}\label{lem:meetD}
+Every nonempty open $O\subseteq\Omega$ with $O\cap A_T=\varnothing$ meets $D$.
+\end{lemma}
+\begin{proof}
+If $O\cap G_k=\varnothing$, then $O\subseteq E$ is countable and open, so by the Baire category theorem it contains a point $x$ isolated in $\Omega$. Then $x\in E\subseteq A(M)$ is charged, so $x\in A_T$ by Lemma~\ref{lem:caplemmas}(a), a contradiction. So $O\cap G_k$ is a nonempty relatively open subset of $G_k$, and meets the dense $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:EV}
+For $P_\Theta$-a.e.\ $\theta$ and every $d\in\Omega\setminus\{k\}$, outside null sets of realisations: $\Lo_\theta\cap\hat E^-_d=\Lo_\theta\cap\{\hat d<\hat k\}$ and $\Up_\theta\cap\hat E^+_d=\Up_\theta\cap\{\hat d>\hat k\}$.
+\end{lemma}
+\begin{proof}
+Fix $\theta$ good for $k$ and $d$. A finitely supported lifted member pushes forward to a finitely supported member of $M$, which is $\delta_k$; so the finitely supported members of $\hat M_\theta$ are exactly $\{\delta_{\hat k}\}$, and $NN(Q)\Leftrightarrow\hat k\in Q$, $NP(Q)\Leftrightarrow\hat k\notin Q$. Chain sets containing $\hat k$ have $\up_{\hat M_\theta}(f_Q)\ge a(\hat k)>0$, so $\hat g^0\le\hat k\le\hat g^1$. On $\Lo_\theta$, $\hat g^0\neq\hat k$ outside a null set: if $k\in A_T$ a transition at $\hat k$ is not leaked, and if $k\notin A_T$ it is null (Lemma~\ref{lem:basic}(e)). So $\hat g^0<\hat k$ on $\Lo_\theta$. If $\hat d<\hat k$, every chain set missing $\hat d$ misses $\hat k$, so $\hat G^-_d$ holds; and both $\hat d$ and $\hat g^0$ precede $\hat k$, so no point of $\ell_\theta(U(M))\subseteq\{\hat k\}$ lies between them, and $\hat H^-_d$ holds. If $\hat d>\hat k$, the set of points before $\hat d$ is the increasing union of chain sets missing $\hat d$ (Lemma~\ref{lem:chainfacts}(iii)), so one of them contains $\hat k$, $NN$ holds there, and $\hat G^-_d$ fails. The upper unit is symmetric.
+\end{proof}
+
+\begin{lemma}\label{lem:LD}
+For $P_\Theta$-a.e.\ $\theta$, every point of $\tilde\Omega_\theta$ over $\cl D$ is a limit of points of $\ell_\theta(D)$.
+\end{lemma}
+\importproof{P23}
+
+\begin{lemma}\label{lem:EXk}
+$\beta(D)=\ell_T$.
+\end{lemma}
+\begin{proof}
+By monotone convergence and $\ell_T=\E_\theta[\tfrac12P_\theta(\Lo_\theta)+\tfrac12P_\theta(\Up_\theta)]$ it suffices that, for a.e.\ $\theta$, almost surely on $\Lo_\theta$ some $d\in D$ has $\hat d<\hat k$ (then $\hat E^-_d$ holds by Lemma~\ref{lem:EV}), and symmetrically on $\Up_\theta$. Fix $\theta$ good for the countable set $D\cup D_\rho\cup E$, with steps of $\hat T_\theta$ at lifts of points of $E\setminus A_T$ null, and such that every cover point over $\cl D$ is a limit of points of $\ell_\theta(D)$ (this holds for a.e.\ $\theta$; Lemma~\ref{lem:LD}). On $\Lo_\theta$ put $y\coloneqq\pi_\theta(\hat g^0)$. If $y\in E$ then $\hat g^0=\hat y$; for $y\in A_T$ this contradicts the leak, and for $y\notin A_T$ it is null. So $y\in G_k\subseteq\cl D$, and $\hat g^0\in\cl\ell_\theta(D)$. For $n$ beyond the depth of the block of $\hat g^0$, the cylinder $[\hat g^0|n]$ is an order interval (Lemma~\ref{lem:chainfacts}(iv)) which, for large $n$, misses $\hat k$; since it contains $\hat g^0<\hat k$, all its points precede $\hat k$, and it contains a lifted point of $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:CARk}
+$B=\{d\in D:\beta(\{d\})>0\}$, and $M$ is carried by $\cl(A_T\cup B)$.
+\end{lemma}
+\begin{proof}
+The first statement is Lemma~\ref{lem:greedy} with Lemma~\ref{lem:EXk}. Suppose $q(O)>0$ for some $q\in M$ and some nonempty open $O$ disjoint from $F\coloneqq\cl(A_T\cup B)$. By Lemma~\ref{lem:meetD}, $O$ contains some $d\in D$; then $d\notin\cl A_T$, $d\neq k$, and $\delta_d\notin M$. Let $C\coloneqq\cl A_T\cup U(M)$. $M$ is not carried by $C$: if $U(M)=\varnothing$ or $k\in\cl A_T$, then $C\subseteq F$; otherwise $C=\cl A_T\cup\{k\}$, and Lemma~\ref{lem:caplemmas}(c) would make $M$ carried by $\cl A_T$, which $\delta_k\in M$ excludes. By Lemma~\ref{lem:caplemmas}(c) again $M$ is not carried by $C\cup\{d\}$, and Lemma~\ref{lem:caplemmas}(b) gives $\beta(\{d\})>0$, so $d\in B\cap O$: a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:SMk}
+$b(d)<\beta(\{d\})$ for every $d\in B$.
+\end{lemma}
+\begin{proof}
+For a.e.\ $\theta$, almost surely on $\Lo_\theta$ the cylinders $[\hat g^0|n]$ of the proof of Lemma~\ref{lem:EXk} contain infinitely many lifted points of $D$, all before $\hat k$ (since $\hat g^0\in\cl\ell_\theta(D)$, and $\hat g^0\notin\ell_\theta(D)$ almost surely because steps at lifts of points of $D\subseteq\Omega\setminus A_T$ are null). By Lemma~\ref{lem:EV} all of them satisfy $\hat E^-$. So $\Lo_\theta\cap\hat E^-_d\subseteq\bigcup_{d'\in D\setminus\{d\}}\hat E^-_{d'}$ outside null sets, and similarly for $\Up_\theta$. For $d\in B$, countable subadditivity under $\E_\theta$ gives $d'\neq d$ with $\E_\theta[P_\theta(\Lo_\theta\cap\hat E^-_d\cap\hat E^-_{d'})+P_\theta(\Up_\theta\cap\hat E^+_d\cap\hat E^+_{d'})]>0$, which is $2(\beta(\{d\})+\beta(\{d'\})-\beta(\{d,d'\}))$ by inclusion--exclusion for coverage functions. Lemma~\ref{lem:greedy} gives $\bar\pi(d)<\beta(\{d\})/\ell_T$.
+\end{proof}
+
+\begin{theorem}\label{thm:caseII}
+In case \textup{(II)}, the allocation $b=\ell_T\bar\pi$ satisfies:
+\textup{(i)} $\sum_\omega b_\omega=\ell_T$;
+\textup{(ii)} $b(S)\le s^{\mathrm{mix}}_T(S)$ for every finite $S\subseteq D$, hence both halves of the joint bound;
+\textup{(iii)} $M$ is carried by $\cl(A_T\cup B)$;
+\textup{(iv)} $b(d)<s^{\mathrm{fam}}_T(d)$ for $d\in B$;
+\textup{(v)} $A_T\cup B$ is infinite;
+\textup{(vi)} $B\cap(A_T\cup\tilde U(M))=\varnothing$.
+With this allocation $L^M$ satisfies clauses 1--8.
+\end{theorem}
+\begin{proof}
+(i) Lemmas~\ref{lem:greedy} and \ref{lem:EXk}. (ii) $b(S)\le\beta(S)$ by Lemma~\ref{lem:greedy}, and $\beta(S)\le s^{\mathrm{mix}}_T(S)$ by Lemma~\ref{lem:caplemmas}(d), since $D\cap(A_T\cup U(M))=\varnothing$; then Theorem~\ref{thm:R}. (iii) Lemma~\ref{lem:CARk}. (iv) $b(d)<\beta(\{d\})\le s^{\mathrm{mix}}_T(d)\le s^{\mathrm{fam}}_T(d)$ by Lemma~\ref{lem:SMk}, Lemma~\ref{lem:caplemmas}(d) and Theorem~\ref{thm:R}. (v) If $A_T\cup B$ were finite it would be closed, and (iii) would make $M$ finitely carried. (vi) $B\subseteq D\subseteq G_k$.
+
+\emph{Clause 1.} Proposition~\ref{prop:map}.
+\emph{Clause 2.} (ii).
+\emph{Clause 3.} Lemma~\ref{lem:package}. (FC): for $\omega\in B$, $c_\omega(T)=0$ by (vi), so $a_\omega=b_\omega\le\beta(\{\omega\})\le\cf_\omega(m)$ by Lemma~\ref{lem:caplemmas}(e); its last sentence gives the part of (FC) about models that ignore $\omega$.
+\emph{Clause 4.} Lemma~\ref{lem:protection} with (i).
+\emph{Clause 5.} Lemma~\ref{lem:closed}.
+\emph{Clause 6.} Proposition~\ref{prop:tie}, case (II).
+\emph{Clause 7.} $M$ is imprecise (it is not finitely carried and contains $\delta_k$). Theorem~\ref{thm:gs} with (N1) from (v).
+\emph{Clause 8.} Proposition~\ref{prop:clause8}.
+\end{proof}
+
+This case contains every target with finitely supported members for which (ZC) can fail: by Lemma~\ref{lem:FSX}, failure of (ZC) with $FS(M)\neq\varnothing$ forces $FS(M)=\{\delta_k\}$. No zero-step cap is used.
+
+\subsection{Case (III): the root-indexed allocation}
+
+Throughout this subsection $\Omega$ is infinite, $\ell_T>0$, $T$ is in case (III), and $b=b^\rho$. For a world $d$ and a realisation, the \emph{target count} at $d$ is
+\[
+\alpha_d\coloneqq\Delta_{\hat d}(\hat T_\theta)+\one\{R_1=d\}\one_{\Lo_\theta}+\one\{R_2=d\}\one_{\Up_\theta};
+\]
+the last two terms are the \emph{virtual units} at $d$. By definition $a_d=c_d(T)+b^\rho_d=\E_\theta[\tfrac12\E_\theta\alpha_d]$.
+
+\begin{lemma}\label{lem:mass}
+$\sum_{r\in D_\rho}b^\rho_r=\ell_T$.
+\end{lemma}
+\begin{proof}
+For a.e.\ $\theta$, $\Lo_\theta$ is the disjoint union over $r\in D_\rho$ of $\Lo_\theta\cap\{R_1=r\}$, and likewise for $\Up_\theta$; countable additivity and Tonelli (the integrands are non-negative and measurable) give the total $\E_\theta[\tfrac12P_\theta(\Lo_\theta)+\tfrac12P_\theta(\Up_\theta)]=\ell_T$.
+\end{proof}
+
+\begin{lemma}\label{lem:FCrho}
+Let $r\in D_\rho$ and let $m$ be unconfused and based on the finite set $F$, with $T\gb_rm$. Fix a version of $m$. For $\theta$ good for $F\cup\{r\}$ and every sort sequence $\sigma$ in directions other than $\hat r$: outside a null set of realisations depending on $m$ and its version, the raw increment of $\sigma x$ at $\hat r$ is at least $\alpha_r$. Hence $\cf_r(m)\ge a_r$.
+\end{lemma}
+\begin{proof}
+Let $t_-$ and $t_+$ be the slice values of $\hat T_\theta$ just before and just after $\hat r$; the chain sets realising them have traces $T_{p-1}$ and $T_p$ on $\hat F$. If $t_-=-1$, every $\hat q\in\hat M_\theta$ has $E_{\hat q}f_Q<0$ on such a chain set $Q$; for $\hat q\in\hat M_\theta\cap\Pc(\hat F)$, $E_{\hat q}f_Q=E_{\hat q}h_{T_{p-1}}$, so $\chg{\chi^-}(T_{p-1})=-1$. Likewise $t_+=+1$ implies $\chg{\chi^+}(T_p)=+1$. The real lower step at $\hat r$ requires $t_-=-1$, and on $\{R_1=r\}$, $T_{p-1}=\varnothing$ and $\chg{\chi^-}(\varnothing)=-1$. The real lower step and the lower virtual unit occur together only on $N_r\coloneqq\{R_1=r,\ \hat g^0=\hat r\}\cap\Lo_\theta$, which forces $r\notin A_T$ and is null by Lemma~\ref{lem:basic}(e). So outside a null set the lower part of $\alpha_r$ is at most $\one\{\chg{\chi^-}(T_{p-1})=-1\}$, and symmetrically the upper part is at most $\one\{\chg{\chi^+}(T_p)=+1\}$. Lemma~\ref{lem:caplemmas}(e) bounds the raw increment of $\sigma x$ below by the sum of these indicators. Taking $\tfrac12\E_\theta$, the minimum over $\sigma$, and averaging over magnitudes and $\theta$ gives $\cf_r(m)\ge a_r$.
+\end{proof}
+
+The next lemma is the per-realisation level count on which the joint bound rests. It combines the window and comparison functions of the mixed chain bound (Lemma~\ref{lem:chainbound}(a)) with the level bound for anchors compatible with the target at a witness.
+
+\begin{lemma}\label{lem:levelcount}
+Let $T$ be in case \textup{(III)}. Let $m$ be a model, $W_0$ a configuration of $m$, and $D'\subseteq W_0$ a nonempty set of worlds at which the anchor is $M$. For $\omega\in W_0\setminus D'$ let $\mathrm{inc}_\omega$ be, on a realisation, the step at $\hat\omega$ of the lifted anchor if it is coherent, and the raw increment at $\hat\omega$ of its lifted window sorted in the directions of the window frame if it is a finite anchor. The \emph{window frame} is: $F\coloneqq$ the union of the configuration's worlds and the finite sets on which its finite anchors are based; $I_1\coloneqq$ the worlds of the finite anchors; $J\coloneqq F\setminus I_1$, sorted in a fixed order. $J$ is determined by the configuration and $\theta$, not by the chain or the magnitude, and does not contain the anchor's world, so the sort in the directions of $J$ is admissible in Definition~\ref{def:fdcredit}; since the minimum over sort sequences there is taken inside the magnitude integral but outside the conditional expectation over roots and chain, the sorted credit of a finite anchor is at most $\tfrac12\E$ of this increment. Let the configuration, with versions of its finite anchors, be fixed in advance. For $\theta$ good for $W_0$ and for the finite sets on which the finite anchors are based, outside one null set of realisations depending on the configuration:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item every non-target family anchor $N$ at $k\in W_0\setminus D'$ has zero step at $\hat k$;
+\item there is a Borel function $\Phi$ on $(-1,1)$ with $\Phi\le1$ everywhere and $\sum_{\omega\in W_0\setminus D'}\mathrm{inc}_\omega\le\int_{(-1,1)}\Phi(s)\,ds$;
+\item for every $d\in D'$, $\Phi\le0$ on the open interval between the slice values of $\hat T_\theta$ just before and just after $\hat d$;
+\item for every $d\in D'$, $\Phi\le0$ on $(-1,0)$ on the event $\Lo_\theta\cap\hat G^-_d$, and $\Phi\le0$ on $(0,1)$ on the event $\Up_\theta\cap\hat G^+_d$.
+\end{enumerate}
+The null set contains, for every $\omega\in W_0\setminus A_T$, the event that $\hat T_\theta$ steps at $\hat\omega$.
+\end{lemma}
+\importproof{P24}
+
+Part (a) uses Lemma~\ref{lem:FSX}: a non-target anchor at $k\in U(M)$ is $\{\delta_d\}$, and at $k\notin U(M)$ none of its members charges $k$. Part (c) holds because the comparison functions of the frame depend only on the common fibre and the finite anchors, so adding $T$ at the witnesses as a monotone anchor changes no non-witness quantity, while the interval of $T$ at $\hat d$ contains its real step and is disjoint from every other counted interval. Part (d) is the blocking step of the level bound; it uses witnesses only through $T\gb_dm$ and the events $\hat G^\pm_d$, and no condition on whether $d$ is a credit atom or a universal atom.
+
+\begin{lemma}\label{lem:LLplus}
+In the setting of Lemma~\ref{lem:levelcount}, with the configuration fixed in advance and $D'$ its set of witness worlds (worlds of $\supp b^\rho$ at which the anchor is $M$), outside a null set of realisations depending on the configuration
+\[
+\sum_{\omega\in W_0\setminus D'}\mathrm{inc}_\omega+\sum_{d\in D'}\alpha_d\le2.
+\]
+\end{lemma}
+\begin{proof}
+If $D'=\varnothing$ this is the per-realisation form of Lemma~\ref{lem:chainbound}(a). Otherwise work outside the null set of Lemma~\ref{lem:levelcount}. There, if $\Lo_\theta$ holds then $\hat g^0\notin\hat W_0$: for $\omega\in A_T$ a transition at $\hat\omega$ is not leaked, and for $\omega\notin A_T$ it is in the null set; likewise for $\Up_\theta$ and $\hat g^1$. For $d\in D'$ let $R_d$ be the open interval between the slice values of $\hat T_\theta$ just before and just after $\hat d$, of length $\Delta_{\hat d}(\hat T_\theta)$; let $V_d\coloneqq(-1,0)$ on $\{R_1=d\}\cap\Lo_\theta$, $V_d\coloneqq(0,1)$ on $\{R_2=d\}\cap\Up_\theta$, and $V_d\coloneqq\varnothing$ otherwise; and $\Lambda_d\coloneqq R_d\cup V_d$.
+
+\emph{$|\Lambda_d|=\alpha_d$.} $R_1\neq R_2$, so $|V_d|$ is the sum of the virtual units. On $\{R_1=d\}\cap\Lo_\theta$, $\hat d$ is the least point, so the slice value just before $\hat d$ is that of $\varnothing$, namely $-1$; and $\hat g^0\neq\hat d$ lies after $\hat d$, so the value just after $\hat d$ is also $-1$ and $R_d=\varnothing$. Symmetrically on $\{R_2=d\}\cap\Up_\theta$. So $R_d\cap V_d=\varnothing$.
+
+\emph{The $\Lambda_d$ are pairwise disjoint.} $\hat T_\theta$ is monotone, so its jump intervals at distinct points are disjoint. On $\Lo_\theta$ no $R_{d'}$ meets $(-1,0)$, since that would require $\hat g^0=\hat d'\in\hat W_0$; and at most one $d$ is $R_1$. The upper half is symmetric, and $(-1,0)\cap(0,1)=\varnothing$.
+
+\emph{$\Phi\le0$ on each $\Lambda_d$.} On $R_d$ by Lemma~\ref{lem:levelcount}(c). On $\{R_1=d\}$ the only chain set missing $\hat d$ is $\varnothing$, and $NN(\varnothing)$ fails because $E_{\hat q}f_\varnothing=-E_{\hat q}a<0$; so $\hat G^-_d$ holds, and Lemma~\ref{lem:levelcount}(d) gives $\Phi\le0$ on $V_d=(-1,0)$. On $\{R_2=d\}$ the only chain set containing $\hat d$ is $\Cs$, $NP(\Cs)$ fails, and the upper half follows likewise.
+
+\emph{Sum.} By Lemma~\ref{lem:levelcount}(b),
+\[
+\sum_{\omega\notin D'}\mathrm{inc}_\omega+\sum_{d\in D'}\alpha_d\le\int_{(-1,1)}\Bigl(\Phi+\sum_{d\in D'}\one_{\Lambda_d}\Bigr)ds\le\int_{(-1,1)}1\,ds=2,
+\]
+since on $\bigcup_d\Lambda_d$ the integrand is $\Phi+1\le1$, and elsewhere it is $\Phi\le1$.
+\end{proof}
+
+\begin{corollary}\label{cor:JB}
+In case \textup{(III)} every configuration of every model, of family or finite anchors, has total at most $1$. Hence both halves of the joint bound hold, and $b^\rho(S)\le s^{\mathrm{mix}}_T(S)$ for every finite $S\subseteq\supp b^\rho$.
+\end{corollary}
+\begin{proof}
+For each configuration separately, take $\tfrac12\E_\theta$ of Lemma~\ref{lem:LLplus} and average over $\theta$ (Lemma~\ref{lem:SAI}); the totals of all configurations are then bounded, and the suprema in the score are suprema of these numbers (Lemma~\ref{lem:S}). A non-target family anchor contributes its credit; a finite anchor contributes at most its sorted increment; $M$ at a non-witness world $\omega$ contributes $c_\omega(T)=a_\omega$; $M$ at a witness $d$ contributes $\tfrac12\E\alpha_d=a_d$. The last statement is Theorem~\ref{thm:R}.
+\end{proof}
+
+\begin{lemma}\label{lem:CARrho}
+Every target $T=D_M$ on an infinite $\Omega$ is carried by $F\coloneqq\cl(A_T\cup\supp b^\rho)$.
+\end{lemma}
+\begin{proof}
+$F\neq\varnothing$, since $\sum_\omega c_\omega(T)+\sum_rb^\rho_r=1$ (Lemma~\ref{lem:mass}). Suppose $q_0\in M$ and an open $O$ with $O\cap F=\varnothing$ have $q_0(O)>0$. Choose, in this order:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Shrink $O$.} Replace $O$ by a smaller open set, containing a point of the support of $q_0$ restricted to $O$, still of positive $q_0$-mass, such that some root $r_2\in D_\rho$ lies outside $\cl O$.
+\item \emph{The root $r$.} If $q_0$ restricted to $O$ is $c\delta_x$ with $x$ isolated, put $r\coloneqq x$, which lies in $D_\rho$ because $D_\rho$ is dense. Otherwise choose a root $r\in O$ with $q_0(O\setminus\{r\})>0$: any root in $O$ if $q_0|_O$ is not a single atom, and a root in the nonempty open set $O\setminus\{x\}$ if it is a single atom at a non-isolated $x$.
+\item \emph{Good $\theta$.} Take $\theta$ good for $\{r,r_2\}$ with $q_0(\Dbl_\theta)=0$ (true for a.e.\ $\theta$, since $\E_\theta q_0(\Dbl_\theta)=0$), and put $\hat q_0\coloneqq(\ell_\theta)_\ast q_0\in\hat M_\theta$.
+\item \emph{The cylinders.} Choose a cylinder $V\ni\hat r$ with $V\cap\tilde\Omega_\theta\subseteq\pi_\theta^{-1}(O)$, $\hat r_2\notin V$ and $\hat q_0(V)<q_0(O)$, possible since $\hat q_0(V)\downarrow q_0(\{r\})<q_0(O)$. Then $\hat q_0(\pi_\theta^{-1}(O)\setminus V)>0$, so some cylinder $G$ disjoint from $V$, with $\hat r_2\notin G$ and $G\cap\tilde\Omega_\theta\subseteq\pi_\theta^{-1}(O)$, has $\hat q_0(G)>0$. Put $\hat W\coloneqq V\cup G$. In the isolated case, take $V$ with $V\cap\tilde\Omega_\theta=\{\hat r\}$ (Lemma~\ref{lem:basic}(f)) and $G\coloneqq\varnothing$.
+\end{enumerate}
+With positive $P_\theta$-probability: $R_1=r$, $R_2=r_2$; the partition has $V$ as the block of $R_1$, blocks tiling $G$ placed immediately after it, and the block of $R_2$ last; and $a\in[e^{-c},e^{c}]$ off $G$ while $a\ge\varrho$ on $G$ (on $V$ in the isolated case). Then $\hat W$ is a chain set and $E_{\hat q_0}f_{\hat W}\ge\varrho\,\hat q_0(G)-e^{c}>0$ for large $\varrho$ (in the isolated case $E_{\hat q_0}f_V\ge\varrho\,q_0(\{r\})-e^{c}$). So the slice value at $\hat W$ is $\ge0$, $\hat g^0\in\hat W\cap\tilde\Omega_\theta$ (Lemma~\ref{lem:basic}(f)), and $\pi_\theta(\hat g^0)\in O$. Since $O\cap A_T=\varnothing$, the lower unit is leaked. Hence $P_\theta(\Lo_\theta\cap\{R_1=r\})>0$ for a.e.\ $\theta$, $b^\rho_r>0$, and $r\in F\cap O$: a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:RI}
+In case \textup{(III)}, $L^M$ with $b=b^\rho$ satisfies clauses 1--8.
+\end{theorem}
+\begin{proof}
+\emph{Clause 1.} Proposition~\ref{prop:map}.
+\emph{Clause 2.} Corollary~\ref{cor:JB}.
+\emph{Clause 3.} Lemma~\ref{lem:package}: (FC) is Lemma~\ref{lem:FCrho} at roots and Lemma~\ref{lem:caplemmas}(e) for the part about models that ignore $\omega$.
+\emph{Clause 4.} Lemma~\ref{lem:protection} with Lemma~\ref{lem:mass}.
+\emph{Clause 5.} Lemma~\ref{lem:closed}.
+\emph{Clause 6.} Proposition~\ref{prop:tie}, case (III).
+\emph{Clause 7.} $M$ is imprecise (Proposition~\ref{prop:split}). (N1): $\supp a=A_T\cup\supp b^\rho$ is infinite, since a finite one would be closed and Lemma~\ref{lem:CARrho} would make $M$ finitely carried. Theorem~\ref{thm:gs}.
+\emph{Clause 8.} Proposition~\ref{prop:clause8}.
+\end{proof}
+
+Lemma~\ref{lem:LLplus} is asserted for configurations fixed in advance; for configurations chosen after the realisation it is false (Remark~\ref{rem:formb}).
+
+\begin{remark}[A strict form of the joint bound]\label{rem:strict}
+The following strengthening of the joint bound is recorded here; no result of this paper uses it: not the eight conditions, protection, closedness, tie exclusion, dominance or measurability. Let $\ell_T>0$, let $b$ be the assigned part, $\pi_0\coloneqq b/\ell_T$, $W(m)\coloneqq\{\omega:T\gb_\omega m\}$, and let $S_m$ be the set of assigned worlds (worlds of $\supp b$) at which $T\gb_\omega m$. The \emph{strict form} says: a model $m$ with $\pi_0(S_m)<1$ has every configuration of family anchors with a witness world of total at most $1-\delta(m)$, for some $\delta(m)>0$.
+\begin{itemize}
+\item \emph{Case (0).} There is no assigned part, and the strict form is vacuous.
+\item \emph{Case (I).} With $\pi_0=\rho_0$ and $S_m=\{d\in D_\rho:T\gb_dm\}$, by Lemma~\ref{lem:freeassign} a configuration with a witness world has total at most $a(W(m))\le(1-\ell_T)+\ell_T\rho_0(S_m)=1-\ell_T(1-\rho_0(S_m))$.
+\item \emph{Case (II).} \toimport{P25}
+\item \emph{Case (III).} Let $m$ have a configuration of family anchors with a witness world $d_0$. Every non-target anchor at $k\neq d_0$ is compatible with $T$ at $d_0$ and has credit $0$ by (ZC) (Proposition~\ref{prop:split}); every world with anchor $M$ lies in $W(m)$. So the total is at most $a(W(m))\le1-b^\rho(\supp b^\rho\setminus S_m)=1-\ell_T(1-\pi_0(S_m))$ with $\pi_0\coloneqq b^\rho/\ell_T$.
+\end{itemize}
+\end{remark}
+
+The root-indexed allocation may charge credit atoms, universal atoms and non-isolated roots; none of Lemmas~\ref{lem:mass}--\ref{lem:CARrho} uses a condition on where $b^\rho$ sits, and none uses any exhaustion property of a capacity.
+
+\subsection{The constructions and where each clause is proved}
+
+Table~\ref{tab:cases} lists, for each case, the one construction used and where each clause is proved for that construction. Every entry for a case refers to the same ranking.
+
+\begin{table}[!htb]
+\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}*{5}{>{\raggedright\arraybackslash}p{0.15\textwidth}}@{}}
+\toprule
+Clause & finite $\Omega$ & (0) $\ell_T=0$ & (I) $FS=\varnothing$ & (II) $FS=\{\delta_k\}$ & (III) other\\
+\midrule
+ranking & $L_\F$, radial $K_p$ & $L^M$, $b=0$ & $L^M$, $b=\ell_T\rho_0$ & $L^M$, $b=\ell_T\bar\pi$ & $L^M$, $b=b^\rho$\\
+1 map & --- & \ref{prop:map} & \ref{prop:map} & \ref{prop:map} & \ref{prop:map}\\
+2 joint bound & --- & \ref{lem:chainbound} & \ref{lem:freeassign} & \ref{thm:caseII}(ii) & \ref{cor:JB}\\
+3 axioms & \ref{prop:finite-admissible} & \ref{lem:package} & \ref{lem:package}, \ref{lem:1G} & \ref{lem:package}, \ref{lem:caplemmas}(e) & \ref{lem:package}, \ref{lem:FCrho}\\
+4 protection & \ref{thm:finite} & \ref{lem:protection} & \ref{lem:protection} & \ref{lem:protection}, \ref{lem:EXk} & \ref{lem:protection}, \ref{lem:mass}\\
+5 closedness & \ref{prop:finite-admissible} & \ref{lem:closed} & \ref{lem:closed} & \ref{lem:closed} & \ref{lem:closed}\\
+6 ties & \ref{prop:finite-admissible} & \ref{prop:tie}: \ref{thm:EQK} & \ref{prop:tie}: \ref{thm:CE} & \ref{prop:tie}: \ref{thm:CEsharp} & \ref{prop:tie}: \ref{thm:CE}, \ref{lem:CARrho}\\
+7 precise & --- & \ref{thm:gs} or \ref{thm:ntf} & \ref{thm:gs} & \ref{thm:gs} & \ref{thm:gs}\\
+8 dominance & \chg{\cite[6.1, 6.2]{Konek-dominance}} & \ref{prop:clause8}; \chg{\cite[6.1, 6.2]{Konek-dominance}} & \ref{prop:clause8}; \chg{\cite[6.1, 6.2]{Konek-dominance}} & \ref{prop:clause8}; \chg{\cite[6.1, 6.2]{Konek-dominance}} & \ref{prop:clause8}; \chg{\cite[6.1, 6.2]{Konek-dominance}}\\
+9 measurability & --- & \ref{thm:C9} & \ref{thm:C9} & \ref{thm:C9}, \ref{lem:betameas} & \ref{thm:C9}\\
+\bottomrule
+\end{tabular}
+\caption{One construction per case, and where each clause is proved for it. A dash means that the clause is not asserted for that construction. Clause 2 is the joint bound (both halves); its strict form is not used (Remark~\ref{rem:strict}). For clause 8, the first entry is the direct proof and \chg{\cite[Theorem~6.1, Corollary~6.2]{Konek-dominance}} gives a second proof.}\label{tab:cases}
+\end{table}
+
+%======================================================================
+\section{Equality, tie exclusion and dominance}\label{sec:ties}
+
+Throughout this section $\Omega$ is infinite and $L^M$ has target credit $a=c(T)+b$ with $b\ge0$.
+
+\subsection{Deficits are dominated}
+
+\begin{lemma}\label{lem:DD}
+Assume:
+\begin{description}[leftmargin=4.2em,style=sameline]
+\item[(DD1)] \emph{face realisation}: for every finite $F\subseteq\Omega$, the map $p\mapsto(c_y(\Psis(p)))_{y\in F}$ sends $\Delta_F$ onto $\Delta_F$;
+\item[(DD2)] \emph{score bounds on the family}: for $p\in\FSP$, $V_\omega(D_{\Psis(p)})\ge c_\omega(\Psis(p))$; and every family score is non-negative;
+\item[(DD3)] \emph{upper semicontinuity}: for each $\omega$, $P\mapsto V_\omega(D_{\Psis(P)})$ is upper semicontinuous on $\Delta$;
+\item[(DD4)] $\Delta$ is compact metrizable.
+\end{description}
+\textup{(a)} If $\sum_\omega V_\omega(m)^+<1$, then some $D_{\Psis(P)}$ dominates $m$. \textup{(b)} If moreover the joint bound holds at $m$, then $m$ is dominated as soon as it has a deficit; so every undominated model has full budget.
+\end{lemma}
+\begin{proof}
+Let $v\coloneqq V(m)^+$, which is countably supported since $\sum_\omega v_\omega\le1$. In (a) choose $\omega_0$ and $\varepsilon>0$ with $\sum_\omega v_\omega+\varepsilon\le1$ and put $\zeta\coloneqq v+\varepsilon e_{\omega_0}$. In (b), if $V_{\omega_0}(m)<0$ put $\zeta\coloneqq v$, which has total $\le1$ by the joint bound. Let finite sets $F_n$ increase to $\supp\zeta\cup\{\omega_0\}$, and choose probability vectors $r_n$ on $F_n$ with $r_n\ge\zeta$ on $F_n$. By (DD1) pick $q_n\in\Delta_{F_n}$ with $c(\Psis(q_n))=r_n$ on $F_n$. By (DD2), $V_\omega(D_{\Psis(q_n)})\ge\zeta_\omega$ for $\omega\in F_n$. By (DD4) a subsequence has $q_n\to P$, and by (DD3) $V_\omega(D_{\Psis(P)})\ge\limsup_nV_\omega(D_{\Psis(q_n)})\ge\zeta_\omega$ for $\omega\in\bigcup_nF_n$; off that set $\zeta_\omega=0\le V_\omega(D_{\Psis(P)})$. So $V_\omega(D_{\Psis(P)})\ge\zeta_\omega\ge V_\omega(m)$ at every $\omega$, with strict inequality at $\omega_0$.
+\end{proof}
+
+\begin{lemma}\label{lem:DDhyp}
+For every $b\ge0$, \textup{(DD1)--(DD4)} hold for $L^M$ with $\Psis$.
+\end{lemma}
+\begin{proof}
+(DD2) is Lemma~\ref{lem:familyscore}. (DD3) is the upper semicontinuity established in the proof of Lemma~\ref{lem:closed}, transported to $\Delta$ through the continuous map $\Psis$. (DD4) is standard. (DD1): \toimport{P26} Its proof uses face support, single covering of finite faces, the zero leak of finitely carried sets (Lemma~\ref{lem:basic}(a)), continuity of credit on credal sets carried by a fixed finite set, and the surjectivity of face-preserving self-maps of a simplex.
+\end{proof}
+
+Lemma~\ref{lem:DD} uses no density or carriage of $\supp b$, no zero-step cap, and of the allocation only $b\ge0$. Its part (a) is all that tie exclusion needs.
+
+\begin{lemma}\label{lem:C6R}
+Assume both halves of the joint bound. If $m$ is \chg{equivalent to} an undominated $D_N$, $N\in\Gs$, then $\sum_\omega E_\omega(m)=1$.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{lem:DD}(a) and \ref{lem:DDhyp}, $\sum_\omega V_\omega(D_N)^+\ge1$; the tie gives $\sum_\omega V_\omega(m)^+\ge1$. Since $E_\omega\ge0$, $V_\omega^+\le(1-\eta)E_\omega+\eta\max(F_\omega,E'_\omega)^+$; summing and using the mixed half, $1\le(1-\eta)\sum_\omega E_\omega(m)+\eta$, so $\sum_\omega E_\omega(m)\ge1$, and the family half gives equality.
+\end{proof}
+
+\subsection{Undominated models of the witness}
+
+For a model $m$ write $V(m)\coloneqq(V_\omega(m))_{\omega\in\Omega}$ and $V(m)^+\coloneqq(V_\omega(m)^+)_{\omega\in\Omega}$; inequalities between such vectors hold at every world. Under the joint bound $V(m)^+$ has countable support and total at most $1$, so all sums below are sums of non-negative terms, or differences of such sums with finite totals, and may be rearranged.
+
+\begin{proposition}\label{prop:ND}
+Let $\Omega$ be infinite and $L=L^M$, with an assigned part $b\ge0$ under which the joint bound holds at every model.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every model $m$ and every $\zeta\in[0,\infty)^\Omega$ with $\zeta\ge V(m)^+$ and $\sum_\omega\zeta_\omega=1$, there is $P\in\Delta$ such that $m'\coloneqq D_{\Psis(P)}$ has $V(m')=\zeta$. Such an $m'$ is undominated, and $m'\preceq_\omega m$ for every $\omega$.
+\item If $\sum_\omega V_\omega(m)^+<1$, then $m$ is dominated by an undominated \chg{candidate} $D_N$, $N\in\Gs$.
+\item $m$ is undominated if and only if $V_\omega(m)\ge0$ for every $\omega$ and $\sum_\omega V_\omega(m)=1$. Every undominated $m$ is \chg{equivalent to} an undominated \chg{candidate} $D_N$, $N\in\Gs$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:DDhyp}, (DD1)--(DD4) hold.
+
+(a) $\zeta$ has countable support, since its total is finite, and the support is nonempty. Run the proof of Lemma~\ref{lem:DD} with this $\zeta$. Let finite nonempty sets $F_n$ increase to $\supp\zeta$, and choose probability vectors $r_n$ on $F_n$ with $r_n\ge\zeta$ on $F_n$; this is possible since $\zeta(F_n)\le1$. By (DD1) pick $q_n\in\Delta_{F_n}$ with $c(\Psis(q_n))=r_n$ on $F_n$. By (DD2), $V_\omega(D_{\Psis(q_n)})\ge\zeta_\omega$ for $\omega\in F_n$. By (DD4) a subsequence has $q_n\to P$, and by (DD3) $V_\omega(D_{\Psis(P)})\ge\zeta_\omega$ for $\omega\in\bigcup_nF_n$. Off that set $\zeta_\omega=0$, and family scores are non-negative by (DD2). So $m'\coloneqq D_{\Psis(P)}$ has $V(m')\ge\zeta\ge0$. Then $\sum_\omega V_\omega(m')^+=\sum_\omega V_\omega(m')\ge1$, and the joint bound at $m'$ gives $\sum_\omega V_\omega(m')=1$. Hence $\sum_\omega(V_\omega(m')-\zeta_\omega)=0$, a sum of non-negative terms, so $V(m')=\zeta$.
+
+$m'$ is weakly better than $m$ at every world: $V(m')=\zeta\ge V(m)^+\ge V(m)$, so $m'\preceq_\omega m$ for every $\omega$. $m'$ is undominated: if $m''$ dominated $m'$, then $V(m'')\ge V(m')\ge0$ with strict inequality at some $\omega_1$, so $\sum_\omega V_\omega(m'')^+>\sum_\omega\zeta_\omega=1$, against the joint bound at $m''$.
+
+(b) Let $s\coloneqq\sum_\omega V_\omega(m)^+<1$, fix $\omega_0$, and put $\zeta\coloneqq V(m)^++(1-s)e_{\omega_0}$. Then $\zeta\ge V(m)^+$, $\sum_\omega\zeta_\omega=1$ and $\zeta_{\omega_0}>V_{\omega_0}(m)^+\ge V_{\omega_0}(m)$. By (a), $m'$ dominates $m$, strictly at $\omega_0$, and $m'$ is undominated.
+
+(c) ``If'': a model $m''$ dominating $m$ has $V(m'')\ge V(m)\ge0$, strictly at some world, so $\sum_\omega V_\omega(m'')^+>1$, against the joint bound at $m''$.
+
+``Only if'': if $\sum_\omega V_\omega(m)^+<1$, use (b). If $V_{\omega_0}(m)<0$ for some $\omega_0$, put $\zeta\coloneqq V(m)^++(1-\sum_\omega V_\omega(m)^+)e_{\omega_0}$, which is admissible in (a) by the joint bound at $m$. Then (a) gives $m'$ with $V_{\omega_0}(m')=\zeta_{\omega_0}\ge0>V_{\omega_0}(m)$ and $V(m')\ge V(m)$, so $m'$ dominates $m$. So an undominated $m$ has $V(m)\ge0$ and, by the joint bound and (b), $\sum_\omega V_\omega(m)=1$.
+
+Tie: for undominated $m$, take $\zeta\coloneqq V(m)$ in (a). Then $V(m')=V(m)$, so $m$ and $m'$ are \chg{equivalent}, and $m'$ is undominated.
+\end{proof}
+
+Every allocation of Rule~\ref{rule:alloc} satisfies the hypothesis of Proposition~\ref{prop:ND}, because both halves of the joint bound hold in each case (clause 2; see the proof of Proposition~\ref{prop:tie}). Proposition~\ref{prop:ND} itself uses only the joint bound and (DD1)--(DD4). The coherence of the models it describes needs more: both halves of the joint bound and the hypotheses of the equality theorem of the case (Proposition~\ref{prop:clause8}).
+
+\subsection{Equality theorems}
+
+\begin{theorem}\label{thm:EQK}
+Let $m$ be a model, and for each $\omega$ let $\mathfrak S_\omega(m)$ be a set of coherent anchors of $m$ at $\omega$, each $D_N$ credited with its chain credit $c_\omega(N)$. If $\sum_\omega\sup\{c_\omega(N):D_N\in\mathfrak S_\omega(m)\}=1$, with $\sup\varnothing\coloneqq0$, then $m$ is coherent.
+\end{theorem}
+\importproof{P27}
+
+\begin{lemma}\label{lem:GL6}
+Let $S\subseteq\Omega$ be nonempty, $M$ carried by $\cl S$, and $T\gb_dm$ for every $d\in S$. Then $m=T$.
+\end{lemma}
+\importproof{P28}
+
+\begin{theorem}\label{thm:CE}
+Assume \textup{(ZC)}, $\sum_\omega a_\omega\le1$, and that $M$ is carried by $\cl(A_T\cup\supp b)$. Then every model $m$ with $\sum_\omega E_\omega(m)=1$ is coherent.
+\end{theorem}
+\begin{proof}
+Let $W(m)\coloneqq\{\omega:T\gb_\omega m\}$.
+
+\emph{Two or more witnesses.} Let $|W(m)|\ge2$ and $k\in\Omega$; pick $d\in W(m)\setminus\{k\}$. A non-target family anchor $N$ of $m$ at $k$ is compatible with $T$ at $d$ (Lemma~\ref{lem:compat}), so $c_k(N)=0$ by (ZC). Hence $E_k(m)=a_k\one[k\in W(m)]$, and $\sum_\omega E_\omega(m)=a(W(m))\le\sum_\omega a_\omega\le1$. Equality forces $a_\omega=0$ off $W(m)$, that is $W(m)\supseteq A_T\cup\supp b\eqqcolon S$; Lemma~\ref{lem:GL6} gives $m=T$.
+
+\emph{Exactly one witness $d^\ast$.} At $\omega\neq d^\ast$, every family anchor of $m$ is non-target and compatible with $T$ at $d^\ast$, so has credit $0$; thus $E_\omega(m)=0$. At $d^\ast$, $E_{d^\ast}(m)=\max(a_{d^\ast},e)$ with $e$ the supremum of the chain credits of non-target anchors at $d^\ast$. If $e=1$, Theorem~\ref{thm:EQK} with $\mathfrak S_{d^\ast}$ the non-target anchors at $d^\ast$ and $\mathfrak S_\omega=\varnothing$ otherwise makes $m$ coherent. If $a_{d^\ast}=1$, then $a$ is the unit vector at $d^\ast$, carriage makes $M=\{\delta_{d^\ast}\}$, so the status of $T=D_{d^\ast}$ at $d^\ast$ is correct almost everywhere \chg{\Pone{Lemma~3.4}}, and $T\gb_{d^\ast}m$ forces $r_m(f)=\sgn f(d^\ast)$ a.e., that is $m=T$.
+
+\emph{No witness.} Every family anchor is non-target and carries its chain credit, so Theorem~\ref{thm:EQK} applies with $\mathfrak S_\omega$ the family anchors at $\omega$.
+\end{proof}
+
+\begin{theorem}\label{thm:CEsharp}
+Let $M$ be not finitely carried, $B\coloneqq\supp b$, $\sum_\omega a_\omega\le1$, and assume
+\textup{(H1)} $B\cap(A_T\cup\tilde U(M))=\varnothing$;
+\textup{(H2)} $b(d)<s^{\mathrm{fam}}_T(d)$ for every $d\in B$;
+\textup{(H3)} $M$ is carried by $\cl(A_T\cup B)$.
+Then every model $m$ with $\sum_\omega E_\omega(m)=1$ is coherent.
+\end{theorem}
+\importproof{P29}
+
+Theorem~\ref{thm:CEsharp} needs no zero-step cap; it uses (UD) of the map at non-isolated credit atoms $k$ with $\delta_k\notin M$, which $\Psis$ has (Lemma~\ref{lem:LUD}).
+
+\subsection{Tie exclusion in each case}
+
+\begin{proposition}\label{prop:tie}
+In each case of Rule~\ref{rule:alloc}, with the construction of that case, every model \chg{equivalent to} an undominated \chg{candidate} $D_N$, $N\in\Gs$, is coherent. That is, clause 6 holds.
+\end{proposition}
+\begin{proof}
+Let $m$ be \chg{equivalent to} an undominated $D_N$, $N\in\Gs$. In every case both halves of the joint bound hold (clause 2: Theorem~\ref{thm:zero}, Lemma~\ref{lem:freeassign}, Theorem~\ref{thm:caseII}(ii), Corollary~\ref{cor:JB}), so $\sum_\omega E_\omega(m)=1$ by Lemma~\ref{lem:C6R}. Then, case by case, with the same allocation:
+\begin{itemize}
+\item \emph{Case (0)}, $b=0$: every family anchor, the target included, is credited with its chain credit, and $E_\omega(m)=\max(0,\sup)$; Theorem~\ref{thm:EQK} applies with $\mathfrak S_\omega(m)$ the family anchors at $\omega$.
+\item \emph{Case (I)}, $b=\ell_T\rho_0$: (ZC) holds (Lemma~\ref{lem:Z0}); $\supp b=D_\rho$ is dense, so $M$ is carried by $\cl(A_T\cup\supp b)=\Omega$; $\sum_\omega a_\omega=1$. Theorem~\ref{thm:CE}.
+\item \emph{Case (II)}, $b=\ell_T\bar\pi$: (H1) is Theorem~\ref{thm:caseII}(vi), (H2) is (iv), (H3) is (iii), and $\sum_\omega a_\omega=1$ by (i). Theorem~\ref{thm:CEsharp}.
+\item \emph{Case (III)}, $b=b^\rho$: (ZC) holds (Proposition~\ref{prop:split}); $M$ is carried by $\cl(A_T\cup\supp b^\rho)$ (Lemma~\ref{lem:CARrho}); $\sum_\omega a_\omega=1$ (Lemma~\ref{lem:mass}). Theorem~\ref{thm:CE}. The assigned credit may sit at credit atoms, at universal atoms and at single points (for instance $b^\rho=\ell_T\delta_k$); Theorem~\ref{thm:CE} places no condition on where $b$ sits and needs no strict singleton slack, and its one-witness branch is covered whether $a_{d^\ast}<1$ or $a_{d^\ast}=1$.\qedhere
+\end{itemize}
+\end{proof}
+
+In case (III), Theorem~\ref{thm:CEsharp} is not available: (H1) fails when $b^\rho$ charges a credit atom, and (H2) can fail with equality (when $b^\rho$ is carried by one point, $s^{\mathrm{fam}}_T\equiv\ell_T$ under (ZC)). In case (II), Theorem~\ref{thm:CE} is not available, because (ZC) can fail there.
+
+\subsection{Dominance for the witness}
+
+\begin{proposition}\label{prop:clause8}
+In each case of Rule~\ref{rule:alloc}, with the construction of that case, clause 8 holds for $L^M$: every incoherent model is dominated by an undominated \chg{candidate} $D_N$, $N\in\Gs$, and every undominated model is \chg{equivalent to} an undominated \chg{candidate} $D_N$, $N\in\Gs$.
+\end{proposition}
+\begin{proof}
+In every case both halves of the joint bound hold (clause 2: Theorem~\ref{thm:zero}, Lemma~\ref{lem:freeassign}, Theorem~\ref{thm:caseII}(ii), Corollary~\ref{cor:JB}), so the joint bound holds at every model and Proposition~\ref{prop:ND} applies. Let $m$ be a model with $\sum_\omega V_\omega(m)^+\ge1$. Since $E_\omega\ge0$, $V_\omega^+\le(1-\eta)E_\omega+\eta\max(F_\omega,E'_\omega)^+$; summing and using the mixed half, $1\le(1-\eta)\sum_\omega E_\omega(m)+\eta$, so $\sum_\omega E_\omega(m)\ge1$, and the family half gives $\sum_\omega E_\omega(m)=1$. The case analysis in the proof of Proposition~\ref{prop:tie} uses of $m$ only that $\sum_\omega E_\omega(m)=1$; by the equality theorem of the case (Theorem~\ref{thm:EQK}, \ref{thm:CE} or \ref{thm:CEsharp}), with the case hypotheses checked there, $m$ is coherent. So every incoherent model $m$ has $\sum_\omega V_\omega(m)^+<1$, and Proposition~\ref{prop:ND}(b) dominates it by an undominated \chg{candidate}. Proposition~\ref{prop:ND}(c) ties every undominated model at every world with an undominated \chg{candidate}.
+\end{proof}
+
+\begin{remark}\label{rem:clause8}
+\chg{Clause 8 also follows from \cite{Konek-dominance}. By clause 1, $\Psis$ is a candidate map; by clauses 3--6 (Theorems~\ref{thm:zero}, \ref{thm:caseI}, \ref{thm:caseII}, \ref{thm:RI}), $L^M$ satisfies the six axioms, (Prot), (Cl) and (T) relative to $\Psis$; and an admissible reference measure satisfies (Q1) and (FR). The first part of clause 8 is then the second sentence of \Pone{Corollary~6.2}, and the second part is \Pone{Theorem~6.1}.}
+\end{remark}
+
+\begin{remark}[Selection and the direct route]\label{rem:aux}
+In the constructions, the scores serve only to verify the hypotheses of \chg{\cite[Theorem~6.1 and Corollary~6.2]{Konek-dominance}}; the verification of (T) uses Lemma~\ref{lem:DD}(a), through Lemma~\ref{lem:C6R}, together with the equality theorems. The two proofs of clause 8 compare as follows.
+\begin{enumerate}[label=(\roman*)]
+\item The selection argument of \cite{Konek-dominance} is what proves $\U_L\subseteq\C$ for every ranking that satisfies the six axioms and is admissible relative to a candidate map. Such a ranking need have no scores, no credits and no face realisation, so the argument of Proposition~\ref{prop:clause8} does not apply to it.
+\item For $L^M$, Proposition~\ref{prop:clause8} gives the undominated dominator and the exact description $\U_{L^M}=\{m:V(m)\ge0,\ \sum_\omega V_\omega(m)=1\}$ (Proposition~\ref{prop:ND}(c)).
+\item The proof of Proposition~\ref{prop:clause8} avoids the selection argument of \cite{Konek-dominance} and its use of the lemma of Knaster, Kuratowski and Mazurkiewicz \cite{KKM1929}. It does not avoid fixed-point topology: (DD1) rests on the surjectivity of face-preserving self-maps of a simplex, a fact of Brouwer--KKM type. It also uses the equality theorems, the same input as clause 6 (tie exclusion), and the upper semicontinuity behind clause 5, through (DD3).
+\item The description of $\U_{L^M}$ is a description by scores. It is not shown that every member of $\U_{L^M}$ is a \chg{candidate}; each undominated model is shown only to be \chg{equivalent to} an undominated \chg{candidate}. The coherence of the models in $\U_{L^M}$ needs both halves of the joint bound and the case hypotheses (Proposition~\ref{prop:tie}, or Lemma~\ref{lem:C6R} with Theorems~\ref{thm:EQK}, \ref{thm:CE}, \ref{thm:CEsharp} case by case), not the joint bound alone.
+\end{enumerate}
+\end{remark}
+
+%======================================================================
+\section{Measurability}\label{sec:meas}
+
+Throughout this section $\Omega$ is infinite and $T=D_M$ is a fixed target. The target is a fixed parameter: no proof uses measurability jointly in $M$.
+
+\subsection{The product space}
+
+\begin{definition}[The space $\Xi$]\label{def:Xi}
+$\Xi\coloneqq\Theta\times\Pi\times\Xi_{\mathrm{ch}}\times\Xi_{\mathrm{mag}}$, where $\Theta$ is the parameter space of the cover with law $P_\Theta$; $\Pi\coloneqq\{(r,r')\in D_\rho^2:r\neq r'\}$, countable and discrete, with the root law of Definition~\ref{def:experiment}; $\Xi_{\mathrm{ch}}$ is the standard Borel space of chain data (a sequence of cylinder partitions, block keys and node coins) with its product law, from which the rooted chain with given roots is coded; and $\Xi_{\mathrm{mag}}\coloneqq\{a\in C(\Cs):\min a>0\}$ with $\mu_{\mathrm{mag}}$. $P$ is the product law and $\bar P$ its completion; $P_{\mathrm{rest}}$ is the law of the last three factors, so that $P=P_\Theta\otimes P_{\mathrm{rest}}$ and the conditional law given $\theta$ is $P_{\mathrm{rest}}$ for every $\theta$. A realisation is a point of $\Xi$. Rival models stay on $(C(\Omega),\mu)$; only coherent benchmarks are lifted, and finite anchors are read through their versions at the lift of the finite set on which they are based.
+\end{definition}
+
+\begin{lemma}\label{lem:N}
+For Borel $E\subseteq\Xi$, $\theta\mapsto P_{\mathrm{rest}}(E_\theta)$ is Borel, and $P(E)=0$ iff $P_{\mathrm{rest}}(E_\theta)=0$ for $P_\Theta$-a.e.\ $\theta$. A $\bar P$-null set lies in a Borel $P$-null set. Hence, for one configuration fixed in advance, ``for good $\theta$, outside a null set of realisations'' and ``outside one $P$-null set'' are the same statement, whenever the good-$\theta$ conditions are countably many Borel conditions of full measure.
+\end{lemma}
+\begin{proof}
+Tonelli for the bounded Borel function $\one_E$ on a product of standard Borel probability spaces.
+\end{proof}
+
+The good-$\theta$ conditions used in Sections~\ref{sec:ranking}--\ref{sec:alloc} are of this kind: single covering of a countable set fixed in advance; $\theta\notin\Theta_0\coloneqq\bigcup_{r\in D_\rho\setminus A_T}\{\theta:P_{\mathrm{rest}}(\Delta_{\hat r}(\hat T_\theta)\ge1)>0\}$, which is Borel and null because $c_r(T)=0$ for $r\notin A_T$; $q(\Dbl_\theta)=0$ for one fixed $q$; and, in case (II), the lifted-density null set for the set $D$ (Lemma~\ref{lem:LD}), which is fixed before $\theta$.
+
+\begin{lemma}\label{lem:borel}
+The following are Borel on $\Xi$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $(\theta,x)\mapsto\ell_\theta(x)$ and $(\theta,\xi)\mapsto\pi_\theta(\xi)$ on the graph of the cover; the lifted roots; the chain order $\one\{y<z\}$ on $\Xi\times\Cs\times\Cs$; chain-set membership $\one\{Q\text{ is a chain set}\}$ for each clopen $Q$; the least and greatest points of the chain;
+\item the root events $\{R_i=r\}$; the identities $\{\text{least point}=\hat R_1\}$ and $\{\text{greatest point}=\hat R_2\}$, which contain $\Xi\setminus N_{\mathrm{sep}}$, where $N_{\mathrm{sep}}$, the event that no drawn partition separates the two lifted roots, is a Borel $P$-null set;
+\item for each fixed $N\in\Kc(\Omega)$, in particular for $M$ and every family member: every slice value of $D_{\hat N_\theta}$, the transition points and their projections to $\Omega$, the steps $\Delta_{\hat\omega}$, the one-sided slice values at $\hat\omega$, the order relations between transition points and lifted fixed worlds, and, for finite $F$, the traces $T_{p-1},T_p$ and the numbers $\chg{\chi^\pm}(A)$;
+\item the leaked events $\Lo,\Up$, which agree outside a $P$-null set with $\{\pi_\theta(\hat g^0)\notin A_T\}$ and $\{\pi_\theta(\hat g^1)\notin A_T\}$;
+\item for each clopen $Q$ and fixed $d$: $NN(Q)$, $NP(Q)$, $\hat G^\pm_d$ and $\hat H^\pm_d$;
+\item for each unconfused model $m'$ that looks only at finitely many worlds, with a fixed version, the lifted window and its raw and sorted increments.
+\end{enumerate}
+The sorted credit $\cf_\omega(m')$ does not depend on the version.
+\end{lemma}
+\begin{proof}
+(d) $\Lo=\bigcap_{\omega\in A_T}\{\hat g^0\neq\hat\omega\}$ is a countable intersection of Borel events by (c); for $\theta$ good for $A_T$, $\pi_\theta^{-1}(\omega)=\{\hat\omega\}$ for $\omega\in A_T$ and $\hat g^0\in\tilde\Omega_\theta$, so $\pi_\theta(\hat g^0)\in A_T$ iff $\hat g^0\in\ell_\theta(A_T)$. (e) For each $n$, the function $(N,g)\mapsto\max\{E_qg:q\in N,\ |\supp q|\le n\}$ (with $\max\varnothing=-\infty$) is upper semicontinuous on $\Kc(\Cs)\times C(\Cs)$, because probabilities supported on at most $n$ points form a weak$^\ast$-closed set and limits of points of Vietoris-convergent sets lie in the limit set; $NN(Q)$ is the union over $n$ of the events where this function, evaluated at $(\hat M_\theta,f_Q)$, is $\ge0$, and $\theta\mapsto\hat M_\theta$ is Borel. $\hat G^\pm_d$ are countable intersections over clopen $Q$ of Borel events, and $\hat H^\pm_d$ are complements of countable unions over the countable set $U(M)$ of order events. For the other items, and version independence: \toimport{P30}
+\end{proof}
+
+\subsection{The allocations as expectations}
+
+\begin{proposition}\label{prop:B}
+For $r\in D_\rho$, $b^\rho_r=\tfrac12\int_\Xi\bigl[\one\{R_1=r\}\one_{\Lo}+\one\{R_2=r\}\one_{\Up}\bigr]dP$, the integrand is bounded Borel, and $a_r=\tfrac12\E[\alpha_r]$ with $\alpha_r$ bounded Borel. Moreover $\ell_T=\tfrac12P(\Lo)+\tfrac12P(\Up)$, $\sum_rb^\rho_r=\ell_T$ and $\sum_\omega a_\omega=1$.
+\end{proposition}
+\begin{proof}
+Measurability is Lemma~\ref{lem:borel}, and the iterated integral equals the joint one by Lemma~\ref{lem:N}. $c_\omega(T)=\tfrac12\E[\one\{\pi_\theta(\hat g^0)=\omega\}+\one\{\pi_\theta(\hat g^1)=\omega\}]$; summing over the countable $A_T$ and exchanging sum and expectation by Tonelli, using that at most one $\omega$ has $\pi_\theta(\hat g^0)=\omega$, gives $\sum_\omega c_\omega(T)=\tfrac12\E[\one\{\pi_\theta(\hat g^0)\in A_T\}+\one\{\pi_\theta(\hat g^1)\in A_T\}]$, hence $\ell_T=\tfrac12P(\Lo)+\tfrac12P(\Up)$ by Lemma~\ref{lem:borel}(d). Since $\sum_r\one\{R_1=r\}=\sum_r\one\{R_2=r\}=1$ on every realisation, Tonelli gives $\sum_rb^\rho_r=\tfrac12P(\Lo)+\tfrac12P(\Up)=\ell_T$, and then $\sum_\omega a_\omega=(1-\ell_T)+\ell_T$.
+\end{proof}
+
+In cases (0) and (I) the assigned part is a deterministic vector.
+
+\begin{lemma}\label{lem:betameas}
+$\beta(D')$ is the expectation of a bounded Borel function for every finite $D'$; for countable $D$, $\beta(D)$ is the same expectation with the union over $D$, by monotone convergence; $\beta$ is monotone and submodular; and the strict greedy mixture $\bar\pi$, hence the allocation of case \textup{(II)}, is a deterministic vector computed from countably many values of $\beta$.
+\end{lemma}
+\begin{proof}
+The integrand $\one_{\Lo}\one_{\bigcup_{d\in D'}\hat E^-_d}+\one_{\Up}\one_{\bigcup_{d\in D'}\hat E^+_d}$ is bounded Borel by Lemma~\ref{lem:borel}(d), (e). For each $\theta$, $D'\mapsto P_{\mathrm{rest}}$ of a union of events indexed by $D'$ is a coverage function, hence monotone and submodular, and averaging over $\theta$ preserves both. The last statement is Definition~\ref{def:greedy}.
+\end{proof}
+
+\subsection{Suprema after integration}
+
+\begin{lemma}\label{lem:S}
+Fix a model $m$ and a world $\omega$. $E'_\omega(m)$ is the supremum of a set of real numbers, each the $P$-expectation of a bounded Borel function attached to one family anchor at $\omega$: $\tfrac12\Delta_{\hat\omega}(\hat N_\theta)$ for $N\neq M$; $\tfrac12\alpha_\omega$ for $M$ at $\omega\in\supp b^\rho$ in case \textup{(III)}; and $\tfrac12\Delta_{\hat\omega}(\hat T_\theta)$ plus the deterministic $b_\omega$ otherwise. $F_\omega(m)$ is the supremum of the numbers $\cf_\omega(m')$, each the expectation of a bounded Borel function of $(\theta,a)$, which for every fixed sort sequence is at most $\tfrac12$ the conditional expectation of the corresponding sorted increment. $F_\omega(m)\in[-1,1]$ and $V_\omega(m)\in[-1,1]$. $\sum_\omega E_\omega(m)$ and $\sum_\omega\max(F_\omega,E'_\omega)(m)^+$ are suprema, over configurations, of sums of these numbers. No supremum over anchors occurs inside an expectation.
+\end{lemma}
+\begin{proof}
+Definitions~\ref{def:credit}, \ref{def:fdcredit}, \ref{def:LM} with Proposition~\ref{prop:B} and Lemma~\ref{lem:borel}(f). The minimum over the countably many sort sequences is a countable infimum of Borel functions, hence Borel. The anti-dictator gives $F_\omega\ge-1$. Choices at different worlds are independent, so the supremum of a sum is the sum of the suprema.
+\end{proof}
+
+\begin{lemma}\label{lem:SAI}
+Let $\mathcal I$ be any index set. For each $\iota\in\mathcal I$ let $f^\iota_1,\dots,f^\iota_{n_\iota}$ be bounded Borel functions on $\Xi$ with $\sum_if^\iota_i\le\kappa$ outside a $P$-null set that may depend on $\iota$, and let $\gamma^\iota_i\le\E f^\iota_i$. Then $\sup_\iota\sum_i\gamma^\iota_i\le\kappa$. The same holds with all inequalities reversed.
+\end{lemma}
+\begin{proof}
+Integrate each almost sure inequality separately, then take a supremum of real numbers.
+\end{proof}
+
+Every per-realisation inequality of this paper passes to the ranking in this way: Lemmas~\ref{lem:chainbound}(a), \ref{lem:caplemmas}(e), \ref{lem:FCrho}, \ref{lem:levelcount} and \ref{lem:LLplus}, the inequality for finite anchors in the proof of Lemma~\ref{lem:freeassign}, and the auxiliary comparisons of Lemma~\ref{lem:chainbound}(b), are each needed only almost surely for each configuration (or model that looks only at finitely many worlds, with its version) fixed in advance, and Lemmas~\ref{lem:S} and \ref{lem:SAI} carry them to credits and then to the suprema defining the scores.
+
+\begin{remark}[No common null set]\label{rem:formb}
+None of these inequalities holds outside one null set for all configurations simultaneously. For inequalities involving finite anchors, per-realisation window values depend on the version: at any prescribed realisation a version of the same model can be given arbitrary window values, which breaks the mixed chain bound, Lemma~\ref{lem:LLplus}, Lemma~\ref{lem:FCrho} and Lemma~\ref{lem:caplemmas}(e) at that realisation. For Lemma~\ref{lem:LLplus} it fails even with coherent anchors only: for $\Omega=\{k\}\sqcup\Cs$ with $k$ isolated and $M=\cl\,\mathrm{conv}(\Delta_{\Cs}\cup\{\tfrac12\delta_k+\tfrac12\lambda\})$ ($\lambda$ the coin-flip measure), on an event of positive probability the configuration that anchors $T$ at $k$, at the leaked lower transition point, and at the second root (chosen after seeing the realisation) has total $3$. For each configuration fixed in advance this event is null. The order ``configuration first, realisation afterwards'' is therefore essential, and it is the order used throughout.
+\end{remark}
+
+\subsection{Countable reductions}
+
+Where a proof needs one null set for several objects, or a supremum inside an integral, the family is countable and fixed before the randomness, and a countable union of null sets suffices: the near-optimal anchor list inside Theorem~\ref{thm:EQK} (chosen before $\theta$; coherent anchors only, so the lifted compatibility holds for every magnitude); the countable dense subset in Lemma~\ref{lem:GL6}; the sequence $P_n\to u$ with summable scales in Theorem~\ref{thm:sat}; the sequence of face parameters in Lemma~\ref{lem:DD}; the countable sets $A_T$, $D_\rho$, $\Iso(\Omega)$ in Lemma~\ref{lem:basic}(c) and Lemma~\ref{lem:borel}(d); and, in case (II), the lifted-density property for the set $D$, which depends only on $A_T$, $\tilde U(M)$ and $k$ and is fixed before $\theta$. In Lemma~\ref{lem:CARrho}, $q_0$, $O$, $r$ and $r_2$ are chosen before $\theta$; the cylinders $V$, $G$ depend on $\theta$ without any measurability requirement, because the conclusion is that the fixed Borel function $\theta\mapsto P_{\mathrm{rest}}((\Lo\cap\{R_1=r\})_\theta)$ is positive at every good $\theta$. Lemma~\ref{lem:CARrho} is not an inequality passed to suprema.
+
+\subsection{Clause 9}
+
+\begin{theorem}\label{thm:C9}
+For $L^M$ with the construction of each case of Rule~\ref{rule:alloc}, every credit and every expectation used is the integral of a bounded Borel function on $\Xi$; the target credit $a$ and the leak are well defined, with $\sum_\omega a_\omega=1$ when $\ell_T>0$ and $a=c(T)$ when $\ell_T=0$; the sorted credits are independent of versions; and the scores $E_\omega,E'_\omega,F_\omega,V_\omega$ are suprema of such integrals and are never integrated. So clause 9 holds in each case.
+\end{theorem}
+\begin{proof}
+Family credits: Lemma~\ref{lem:borel}(c). Target credit: Proposition~\ref{prop:B} in case (III), deterministic $b$ in cases (0), (I), Lemma~\ref{lem:betameas} in case (II); full mass in cases (I), (II) is Theorems~\ref{thm:caseI}, \ref{thm:caseII}(i). Sorted credits: Lemma~\ref{lem:borel}(f). Scores: Lemma~\ref{lem:S}. Every term integrated in the proofs of Sections~\ref{sec:alloc}--\ref{sec:ties} is one of these functions or an indicator of an event of Lemma~\ref{lem:borel}, and each exceptional set is Borel or lies inside a Borel null set (Lemma~\ref{lem:N}). No measurable selection is used beyond the one inside the lifted-response formula for coherent benchmarks.
+\end{proof}
+
+%======================================================================
+\section{Proofs of the main results}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:witness}}]
+By Proposition~\ref{prop:split} exactly one of the cases (0)--(III) applies, and Theorems~\ref{thm:zero}, \ref{thm:caseI}, \ref{thm:caseII} and \ref{thm:RI} give clauses 1--8 for that case's construction; Theorem~\ref{thm:C9} gives clause 9. Clause 1 makes $\Psis$ a candidate map for $M$ at $u$; clause 3 gives the eight conditions, which contain the six axioms; clause 4 gives (Prot) and the undominatedness of $T$; clause 5 is (Cl); clause 6 is (T). So $L^M$ is admissible relative to $\Psis$ in the sense of \Pone{Definition~5.3}, and admissible for $T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:B}}]
+\emph{Finite $\Omega$.} If $|\Omega|\ge2$, take $L_T\coloneqq L_\F$ of Theorem~\ref{thm:finite} with $\Psi(p)\coloneqq K_p$ and $u\coloneqq\one/n$; it satisfies the eight conditions and is admissible for $T$, by Proposition~\ref{prop:finite-admissible}. If $|\Omega|=1$, take the ranking of the paragraph after Proposition~\ref{prop:finite-admissible}, with $\Psi\equiv\{\delta_x\}$ and $u=\delta_x$. This gives (a) and (b); (c) concerns infinite $\Omega$ only.
+
+\emph{Infinite $\Omega$.} Let $L_T\coloneqq L^M$ with Rule~\ref{rule:alloc}, $\Psi\coloneqq\Psis$, and $u$ the fixed probability of full support of Section~\ref{sec:map}. By Theorem~\ref{thm:witness}, clauses 1--9 hold and $L^M$ is admissible for $T$. Clause 3 is (a); admissibility, with clause 4, is (b). For (c), clause 7 gives, for every $P$, a world $\omega$ with $V_\omega(T)>V_\omega(D_P)$, that is $T\prec_\omega D_P$ (Definition~\ref{def:scored}).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:all}}]
+If \chg{$L\in\Lf^+$}, it satisfies the eight conditions, which contain the six axioms, and it is admissible relative to a candidate map (Definition~\ref{def:admissible}); so \chg{$L\in\Lf$}. If \chg{$L\in\Lf$, \Pone{Corollary~6.2} gives $\U_L\subseteq\C$, since $L$ satisfies (T)}; an admissible $\mu$ satisfies (Q1) and (FR). Every coherent model is $D_M$ for some $M\in\Kc(\Omega)$ (Proposition~\ref{prop:coherent-credal}), and by Theorem~\ref{thm:B}(b) it lies in $\U_{L_T}$ with \chg{$L_T\in\Lf^+$. Hence $\C\subseteq\bigcup_{L\in\Lf^+}\U_L\subseteq\bigcup_{L\in\Lf}\U_L\subseteq\C$}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KKM1929} B.~Knaster, C.~Kuratowski, S.~Mazurkiewicz, Ein Beweis des Fixpunktsatzes f\"ur $n$-dimensionale Simplexe, \emph{Fund.\ Math.} 14 (1929) 132--137.
+\bibitem{Konek-dominance} J.~Konek, Dominance and coherence for desirable gambles on compact spaces, in preparation.
+\bibitem{Konek-finite} J.~Konek, Coherence and dominance for desirable gambles, manuscript.
+\end{thebibliography}
+
+\end{document}
